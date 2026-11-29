@@ -153,6 +153,91 @@ class Solution {
 
 ---
 
+## [34.在排序数组中查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array)
+
+难度：⭐️⭐️⭐️
+
+给你一个按照非递减顺序排列的整数数组 `nums`，和一个目标值 `target`。请你找出给定目标值在数组中的开始位置和结束位置。
+如果数组中不存在目标值 `target`，返回 `[-1, -1]`。
+
+你必须设计并实现时间复杂度为 O(log n) 的算法解决此问题。
+
+**示例 1：**
+
+> 输入：nums = [5,7,7,8,8,10], target = 8  
+> 输出：[3,4]  
+
+**示例 2：**
+
+> 输入：nums = [5,7,7,8,8,10], target = 6  
+> 输出：[-1,-1]  
+
+**示例 3：**
+
+> 输入：nums = [], target = 0  
+> 输出：[-1,-1]  
+
+**提示：**
+
+- 0 <= nums.length <= 10<sup>5</sup>
+- -10<sup>5</sup> <= nums[i] <= 10<sup>5</sup>
+- nums 是一个非递减数组
+- -10<sup>5</sup> <= target <= 10<sup>5</sup>
+
+**解法一**  两次二分
+
+要求时间复杂度为 logn，显然需要用二分查找。关键点在于找到相等的元素后，为了找左边界需要将右边界继续向左压缩，为了找右边界需要将左边界继续向右压缩。
+
+时间复杂度：O(logn)  
+空间复杂度：O(1)  
+
+<details>
+<summary>二分查找</summary>
+
+```java
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int left, right;
+
+        int first = -1;
+        int last = -1;
+        
+        left = 0;
+        right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (target == nums[mid]) {
+                first = mid;
+                right = mid - 1; // 继续向左扩展
+            } else if (target < nums[mid]) {
+                right = mid - 1;
+            } else {
+                left = mid + 1;
+            }
+        }
+
+        left = 0;
+        right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (target == nums[mid]) {
+                last = mid;
+                left = mid + 1; // 继续向右扩展
+            } else if (target > nums[mid]) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return new int[] {first, last};           
+    }
+}
+```
+
+</details>
+
+---
+
 ## [35.搜索插入位置](https://leetcode.cn/problems/search-insert-position)
 
 难度：⭐
