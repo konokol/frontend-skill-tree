@@ -2,7 +2,7 @@
 
 ## [5.最长回文子串](https://leetcode.cn/problems/longest-palindromic-substring/description)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给你一个字符串 `s`，找到 `s` 中最长的 **回文** 子串。
 
@@ -57,7 +57,7 @@
 
 ## [32.最长有效括号](https://leetcode.cn/problems/longest-valid-parentheses)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Hard ⭐️⭐️⭐️⭐️
 
 给你一个只包含 `'('` 和 `')'` 的字符串，找出最长有效（格式正确且连续）括号子串的长度。
 
@@ -236,7 +236,7 @@ class Solution {
 
 ## [53. 最大子数组和](https://leetcode.cn/problems/maximum-subarray)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个整数数组 nums ，请你找出一个具有最大和的连续子数组（子数组最少包含一个元素），返回其最大和。
 
@@ -322,7 +322,7 @@ class Solution {
 
 ## [70. 爬楼梯](https://leetcode.cn/problems/climbing-stairs)
 
-难度：⭐️
+难度: Easy ⭐️
 
 假设你正在爬楼梯。需要 n 阶你才能到达楼顶。
 
@@ -354,7 +354,7 @@ class Solution {
 
 ## [118.杨辉三角](https://leetcode.cn/problems/pascals-triangle/description)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定一个非负整数 numRows，生成「杨辉三角」的前 numRows 行。
 
@@ -392,7 +392,7 @@ class Solution {
 
 ## [139.单词拆分](https://leetcode.cn/problems/word-break/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个字符串 `s` 和一个字符串列表 `wordDict` 作为字典。如果可以利用字典中出现的一个或多个单词拼接出 `s` 则返回 `true`。
 
@@ -456,7 +456,7 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 ## [152.乘积最大的子数组](https://leetcode.cn/problems/maximum-product-subarray/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个整数数组 `nums` ，请你找出数组中乘积最大的非空连续 **子数组**（该子数组中至少包含一个数字），并返回该子数组所对应的乘积。
 
@@ -512,7 +512,7 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 ## [198.打家劫舍](https://leetcode.cn/problems/house-robber)
 
-难度：⭐⭐
+难度: Medium ⭐⭐
 
 你是一个专业的小偷，计划偷窃沿街的房屋。每间房内都藏有一定的现金，影响你偷窃的唯一制约因素就是相邻的房屋装有相互连通的防盗系统，如果两间相邻的房屋在同一晚上被小偷闯入，系统会自动报警。
 
@@ -623,7 +623,7 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 ## [279.完全平方数](https://leetcode.cn/problems/perfect-squares)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个整数 `n` ，返回 **和** 为 `n` 的完全平方数的最少数量 。
 
@@ -732,7 +732,7 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 
 ## [300.最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个整数数组 `nums` ，找到其中最长严格递增子序列的长度。
 
@@ -805,7 +805,7 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 
 ## [322.零钱兑换](https://leetcode.cn/problems/coin-change/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个整数数组 `coins` ，表示不同面额的硬币；以及一个整数 `amount` ，表示总金额。
 
@@ -850,7 +850,7 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 
 ## [416.分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给你一个 只包含正整数 的 **非空** 数组 `nums` 。请你判断是否可以将这个数组分割成两个子集，使得两个子集的元素和相等。
 

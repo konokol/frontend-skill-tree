@@ -4,7 +4,7 @@
 
 ## [31. 下一个排列](https://leetcode.cn/problems/next-permutation)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 整数数组的一个 排列  就是将其所有成员以序列或线性顺序排列。
 
@@ -107,7 +107,7 @@ y
 
 ## [75.颜色分类](https://leetcode.cn/problems/sort-colors/description)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给定一个包含红色、白色和蓝色、共 `n` 个元素的数组 `nums` ，原地 对它们进行排序，使得相同颜色的元素相邻，并按照红色、白色、蓝色顺序排列。
 
@@ -229,7 +229,7 @@ y
 
 ## [136.只出现一次的数字](https://leetcode.cn/problems/single-number)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给你一个 **非空** 整数数组 `nums` ，除了某个元素只出现一次以外，其余每个元素均出现两次。找出那个只出现了一次的元素。
 
@@ -258,7 +258,7 @@ y
 
 ## [169.多数元素](https://leetcode.cn/problems/majority-element)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定一个大小为 n 的数组 nums ，返回其中的多数元素。多数元素是指在数组中出现次数 大于 ⌊ n/2 ⌋ 的元素。
 
@@ -398,7 +398,7 @@ class Solution{
 
 ## [287.寻找重复数](https://leetcode.cn/problems/find-the-duplicate-number)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定一个包含 `n + 1` 个整数的数组 `nums` ，其数字都在 `[1, n]` 范围内（包括 `1` 和 `n`），可知至少存在一个重复的整数。
 

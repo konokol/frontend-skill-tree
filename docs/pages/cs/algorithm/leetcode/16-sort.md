@@ -2,7 +2,7 @@
 
 ## [33.搜索排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 整数数组 `nums` 按升序排列，数组中的值 互不相同 。
 
@@ -49,7 +49,7 @@
 
 ## [34.排序数组中查找元素首尾位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给你一个按照非递减顺序排列的整数数组 nums，和一个目标值 target。请你找出给定目标值在数组中的开始位置和结束位置。
 
@@ -94,7 +94,7 @@
 
 ## [35.搜索插入的位置](https://leetcode.cn/problems/search-insert-position)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定一个排序数组和一个目标值，在数组中找到目标值，并返回其索引。如果目标值不存在于数组中，返回它将会被按顺序插入的位置。
 
@@ -127,7 +127,7 @@
 
 ## [74. 搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix/description)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给你一个满足下述两条属性的 `m x n` 整数矩阵：
 
@@ -202,7 +202,7 @@
 
 ## [153.寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 已知一个长度为 `n` 的数组，预先按照升序排列，经由 `1` 到 `n` 次 旋转 后，得到输入数组。例如，原数组 `nums = [0,1,2,4,5,6,7]` 在变化后可能得到：
 若旋转 4 次，则可以得到 `[4,5,6,7,0,1,2]`

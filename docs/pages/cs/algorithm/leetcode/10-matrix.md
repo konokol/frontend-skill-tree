@@ -4,7 +4,7 @@
 
 ## [48.旋转图像](https://leetcode.cn/problems/rotate-image)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定一个 `n × n` 的二维矩阵 `matrix` 表示一个图像。请你将图像顺时针旋转 `90` 度。
 
@@ -97,7 +97,7 @@
 
 ## [54.螺旋矩阵](https://leetcode.cn/problems/spiral-matrix)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个 `m` 行 `n` 列的矩阵 `matrix` ，请按照 顺时针螺旋顺序 ，返回矩阵中的所有元素。
 
@@ -188,7 +188,7 @@
 
 ## [73. 矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定一个 `m x n` 的矩阵，如果一个元素为 `0` ，则将其所在行和列的所有元素都设为 `0` 。请使用 原地 算法。
 
@@ -317,7 +317,7 @@ class Solution {
 
 ## [74.搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个满足下述两条属性的 `m x n` 整数矩阵：
 
@@ -447,7 +447,7 @@ class Solution {
 
 ## [240.搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix-ii)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 编写一个高效的算法来搜索 `m x n` 矩阵 `matrix` 中的一个目标值 `target` 。该矩阵具有以下特性：
 
@@ -545,7 +545,7 @@ class Solution {
 
 ## [289.生命游戏](https://leetcode.cn/problems/game-of-life)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 根据 [百度百科](https://baike.baidu.com/item/%E5%BA%B7%E5%A8%81%E7%94%9F%E5%91%BD%E6%B8%B8%E6%88%8F/22668799?fromtitle=%E7%94%9F%E5%91%BD%E6%B8%B8%E6%88%8F&fromid=2926434) ， 生命游戏 ，简称为 **生命** ，是英国数学家约翰·何顿·康威在 1970 年发明的细胞自动机。
 

@@ -4,7 +4,7 @@
 
 ## [11.盛水最多的容器](https://leetcode.cn/problems/container-with-most-water)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给定一个长度为 `n` 的整数数组 `height` 。有 `n` 条垂线，第 `i` 条线的两个端点是 `(i, 0)` 和 `(i, height[i])` 。
 
@@ -70,7 +70,7 @@ class Solution {
 
 ## [42.接雨水](https://leetcode.cn/problems/trapping-rain-water/description)
 
-难度：⭐️⭐️⭐️
+难度: Hard ⭐️⭐️⭐️
 
 给定 n 个非负整数表示每个宽度为 1 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。
 

@@ -2,7 +2,7 @@
 
 ## [56. 合并区间](https://leetcode.cn/problems/merge-intervals)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 以数组 `intervals` 表示若干个区间的集合，其中单个区间为 `intervals[i] = [starti, endi]` 。请你合并所有重叠的区间，并返回 一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。
 
@@ -36,7 +36,7 @@
 
 ## [435. 无重叠区间](https://leetcode.cn/problems/non-overlapping-intervals/description/)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定一个区间的集合 `intervals` ，其中 `intervals[i] = [starti, endi]` 。返回 需要移除区间的最小数量，使剩余区间互不重叠 。
 

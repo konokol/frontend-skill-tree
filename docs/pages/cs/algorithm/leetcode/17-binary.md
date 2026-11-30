@@ -4,7 +4,7 @@
 
 ## [4.寻找两个正序数组的中位数](https://leetcode.cn/problems/median-of-two-sorted-arrays)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Hard ⭐️⭐️⭐️⭐️
 
 给定两个大小分别为 `m` 和 `n` 的正序（从小到大）数组 `nums1` 和 `nums2`。请你找出并返回这两个正序数组的 **中位数** 。
 
@@ -155,7 +155,7 @@ class Solution {
 
 ## [34.在排序数组中查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个按照非递减顺序排列的整数数组 `nums`，和一个目标值 `target`。请你找出给定目标值在数组中的开始位置和结束位置。
 如果数组中不存在目标值 `target`，返回 `[-1, -1]`。
@@ -240,7 +240,7 @@ class Solution {
 
 ## [35.搜索插入位置](https://leetcode.cn/problems/search-insert-position)
 
-难度：⭐
+难度: Easy ⭐
 
 给定一个排序数组和一个目标值，在数组中找到目标值，并返回其索引。如果目标值不存在于数组中，返回它将会被按顺序插入的位置。
 
@@ -303,7 +303,7 @@ class Solution {
 
 ## [162.寻找峰值](https://leetcode.cn/problems/find-peak-element)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 峰值元素是指其值严格大于左右相邻值的元素。
 

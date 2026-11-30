@@ -4,7 +4,7 @@
 
 ## [49.字母异位词分组](https://leetcode.cn/problems/group-anagrams)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个字符串数组，请你将 字母异位词 组合在一起。可以按任意顺序返回结果列表。**字母异位词** 是由重新排列源单词的所有字母得到的一个新单词。
 
@@ -53,6 +53,8 @@
 ---
 
 ## [128. 最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence)
+
+难度: Medium ⭐⭐
 
 给定一个未排序的整数数组 nums ，找出数字连续的最长序列（不要求序列元素在原数组中连续）的长度。
 
@@ -198,7 +200,7 @@ class Solution {
 
 ## [202. 快乐数](https://leetcode.cn/problems/happy-number)
 
-难度：⭐⭐
+难度: Easy ⭐⭐
 
 编写一个算法来判断一个数 `n` 是不是快乐数。
 
@@ -316,7 +318,7 @@ class Solution {
 
 ## [205. 同构字符串](https://leetcode.cn/problems/isomorphic-strings)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定两个字符串 `s` 和 `t` ，判断它们是否是同构的。  
 如果 `s` 中的字符可以按某种映射关系替换得到 `t` ，那么这两个字符串是同构的。  
@@ -363,7 +365,7 @@ class Solution {
 
 ## [242. 有效的字母异位词](https://leetcode.cn/problems/valid-anagram)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定两个字符串 `s` 和 `t` ，编写一个函数来判断 `t` 是否是 `s` 的 字母异位词。字母异位词是通过重新排列不同单词或短语的字母而形成的单词或短语，并使用所有原字母一次。
 
@@ -429,7 +431,7 @@ class Solution {
 
 ## [290. 单词规律](https://leetcode.cn/problems/word-pattern)
 
-难度：⭐️
+难度: Easy ⭐️
 
 给定一种规律 `pattern` 和一个字符串 `s` ，判断 `s` 是否遵循相同的规律。  
 这里的 “遵循” 指完全匹配，例如， `pattern` 里的每个字母和字符串 `s` 中的每个非空单词之间存在着双向连接的对应规律。

@@ -2,7 +2,7 @@
 
 ## [215. 数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定整数数组 nums 和整数 k，请返回数组中第 k 个最大的元素。
 
@@ -50,7 +50,7 @@
 
 ## [347.前K个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给你一个整数数组 `nums` 和一个整数 `k` ，请你返回其中出现频率前 `k` 高的元素。你可以按 **任意顺序** 返回答案。
 

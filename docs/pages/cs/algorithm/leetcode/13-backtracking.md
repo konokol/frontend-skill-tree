@@ -4,7 +4,7 @@
 
 ## [22.括号生成](https://leetcode.cn/problems/generate-parentheses)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 数字 `n` 代表生成括号的对数，请你设计一个函数，用于能够生成所有可能的并且 **有效的** 括号组合。
 
@@ -68,7 +68,7 @@ class Solution {
 
 ## [39.组合总数](https://leetcode.cn/problems/combination-sum/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个 **无重复元素** 的整数数组 `candidates` 和一个目标整数 `target` ，找出 `candidates` 中可以使数字和为目标数 `target` 的 所有 **不同组合** ，并以列表形式返回。你可以按 **任意顺序** 返回这些组合。
 
@@ -139,7 +139,7 @@ class Solution {
 
 ## [46.全排列](https://leetcode.cn/problems/permutations)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给定一个不含重复数字的数组 nums ，返回其 所有可能的全排列 。你可以 按任意顺序 返回答案。
 
@@ -183,7 +183,7 @@ class Solution {
 
 ## [51.N皇后](https://leetcode.cn/problems/n-queens)
 
-难度：⭐️⭐️⭐️⭐️⭐️
+难度: Hard ⭐️⭐️⭐️⭐️⭐️
 
 按照国际象棋的规则，皇后可以攻击与之处在同一行或同一列或同一斜线上的棋子。
 
@@ -331,7 +331,7 @@ class Solution {
 
 ## [78.子集](https://leetcode.cn/problems/subsets/)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给你一个整数数组 `nums` ，数组中的元素 互不相同 。返回该数组所有可能的子集（幂集）。
 
@@ -376,7 +376,7 @@ class Solution {
 
 ## [79.单词搜索](https://leetcode.cn/problems/word-search/description)
 
-难度：⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给定一个 `m x n` 二维字符网格 `board` 和一个字符串单词 `word` 。如果 `word` 存在于网格中，返回 `true` ；否则，返回 `false` 。
 
@@ -497,7 +497,7 @@ class Solution {
 
 ## [131. 分割回文串](https://leetcode.cn/problems/palindrome-partitioning/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个字符串 `s`，请你将 `s` 分割成一些 **子串**，使每个子串都是 **回文串** 。返回 `s` 所有可能的分割方案。
 

@@ -4,7 +4,7 @@
 
 ## [45.跳跃游戏II](https://leetcode.cn/problems/jump-game-ii)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定一个长度为 `n` 的 `0` 索引整数数组 `nums`。初始位置为 `nums[0]`。
 
@@ -65,7 +65,7 @@ class Solution {
 
 ## [55.跳跃游戏](https://leetcode.cn/problems/jump-game)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 给你一个非负整数数组 `nums` ，你最初位于数组的 **第一个下标** 。数组中的每个元素代表你在该位置可以跳跃的最大长度。
 
@@ -122,7 +122,7 @@ class Solution {
 
 ## [121.买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/description)
 
-难度：⭐️⭐️
+难度: Easy ⭐️⭐️
 
 给定一个数组 `prices` ，它的第 `i` 个元素 `prices[i]` 表示一支给定股票第 `i` 天的价格。
 
@@ -173,7 +173,7 @@ class Solution {
 
 ## [763.划分字母区间](https://leetcode.cn/problems/partition-labels/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个字符串 `s` 。我们要把这个字符串划分为尽可能多的片段，同一字母最多出现在一个片段中。例如，字符串 `"ababcc"` 能够被分为 `["abab", "cc"]`，但类似 `["aba", "bcc"]` 或 `["ab", "ab", "cc"]` 的划分是非法的。
 

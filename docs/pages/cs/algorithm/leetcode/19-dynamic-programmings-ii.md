@@ -2,7 +2,7 @@
 
 ## [5.最长回文子串](https://leetcode.cn/problems/longest-palindromic-substring)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给你一个字符串 `s`，找到 `s` 中最长的 回文 子串。
 
@@ -111,7 +111,7 @@ class Solution{
 
 ## [62. 不同路径](https://leetcode.cn/problems/unique-paths/description)
 
-难度：⭐️⭐️
+难度: Medium ⭐️⭐️
 
 一个机器人位于一个 m x n 网格的左上角 （起始点在下图中标记为 “Start” ）。
 
@@ -217,7 +217,7 @@ class Solution {
 
 ## [64.最小路径和](https://leetcode.cn/problems/minimum-path-sum)
 
-难度：⭐⭐⭐
+难度: Medium ⭐⭐⭐
 
 给定一个包含非负整数的 `m x n` 网格 `grid` ，请找出一条从左上角到右下角的路径，使得路径上的数字总和为最小。
 
@@ -323,7 +323,7 @@ class Solution {
 
 ## [72. 编辑距离](https://leetcode.cn/problems/edit-distance/description)
 
-难度: ⭐️⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️⭐️
 
 给你两个单词 `word1` 和 `word2，` 请返回将 `word1` 转换成 `word2` 所使用的最少操作数  。
 
@@ -470,7 +470,7 @@ exection -> execution (插入 'u')
 
 ## [1143.最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/description)
 
-难度：⭐️⭐️⭐️
+难度: Medium ⭐️⭐️⭐️
 
 给定两个字符串 `text1` 和 `text2`，返回这两个字符串的最长 **公共子序列** 的长度。如果不存在 **公共子序列** ，返回 `0` 。
 
