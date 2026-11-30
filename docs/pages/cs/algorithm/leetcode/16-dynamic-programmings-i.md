@@ -825,7 +825,26 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 
 给你一个 只包含正整数 的 **非空** 数组 `nums` 。请你判断是否可以将这个数组分割成两个子集，使得两个子集的元素和相等。
 
+**示例 1：**
+
+> 输入：nums = [1,5,11,5]  
+> 输出：true  
+> 解释：数组可以分割成 [1, 5, 5] 和 [11] 。  
+
+**示例 2：**
+
+> 输入：nums = [1,2,3,5]  
+> 输出：false  
+> 解释：数组不能分割成两个元素和相等的子集。  
+
+**提示：**
+
+- 1 <= nums.length <= 200
+- 1 <= nums[i] <= 100
+
 **解法一** 动态规划 + 二维数组
+
+转化为 0-1 背包问题，从数组中选出若干个数，能否使这些数的和恰好是所有元素和的一半。
 
 先排除特殊无解的情况：
 
@@ -845,11 +864,15 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
    - 不选 `nums[i]` 时，往前回溯一步，看其是否可以达到 `target`，即取 `dp[i - 1][j]`
 2. 当 `nums[i] > j` 时，表示第i个数已经超过了 `target`，必然是不可选的，只能往前回溯一步，看是否能满足条件，即取 `dp[i - 1][j]`
 
+时间复杂度：O(n*target)  
+空间复杂度：O(n*target)  
+
 <details>
   <summary>二维数组</summary>
 
-  ```java
-      public boolean canPartition(int[] nums) {
+```java
+class Solution {
+    public boolean canPartition(int[] nums) {
         if (nums.length < 2) {
             return false;
         }
@@ -883,10 +906,54 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
         }
         return dp[nums.length - 1][target];
     }
-  ```
+}
+```
+
 </details>
 
 **解法二** 动态规划 + 一维数组
 
-解法一中，使用二维数组有额外的空间复杂度，2种条件中都只用到了dp[i - 1]的值，可以使用一维数组节省空间复杂度，但是需要注意第二层循环需要从大到小便利。
+解法一中，使用二维数组有额外的空间复杂度，两种条件中都只用到了 `dp[i - 1]` 的值，可以使用一维数组节省空间复杂度，但是需要注意第二层循环需要从大到小遍历。
 
+时间复杂度：O(n*target)  
+空间复杂度：O(target)
+
+<details>
+  <summary>二维数组</summary>
+
+```java
+class Solution {
+    public boolean canPartition(int[] nums) {
+        int sum = 0;
+        int max = 0;
+
+        for (int n: nums) {
+            sum+= n;
+            max = Math.max(n, max);
+        }
+
+        if (sum % 2 == 1) {
+            // 和为奇数
+            return false;
+        }
+
+        int target = sum / 2;
+        if (max > target) {
+            // 有一个数超过了 50%
+            return false;
+        }
+
+        boolean[] dp = new boolean[target + 1];
+        dp[0] = true;
+
+        for (int i: nums) {
+            for (int j = target; j >= i; j--) {
+                dp[j] = dp[j] || dp[j - i];
+            }
+        }
+        return dp[target];
+    }
+}
+```
+
+</details>
