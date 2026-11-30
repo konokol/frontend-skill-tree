@@ -6,7 +6,6 @@
 
 给你一个字符串 `s`，找到 `s` 中最长的 **回文** 子串。
 
-
 示例 1：
 
 输入：`s = "babad"`
@@ -54,6 +53,7 @@
 
 </details>
 
+---
 
 ## [32.最长有效括号](https://leetcode.cn/problems/longest-valid-parentheses)
 
@@ -61,23 +61,28 @@
 
 给你一个只包含 `'('` 和 `')'` 的字符串，找出最长有效（格式正确且连续）括号子串的长度。
 
-示例 1：
+**示例 1：**
 
-输入：`s = "(()"`
-输出：`2`
-解释：最长有效括号子串是 `"()"`
+> 输入：`s = "(()"`  
+> 输出：`2`  
+> 解释：最长有效括号子串是 `"()"`  
 
-示例 2：
+**示例 2：**
 
-输入：`s = ")()())"`
-输出：`4`
-解释：最长有效括号子串是 `"()()"`
+> 输入：`s = ")()())"`  
+> 输出：`4`  
+> 解释：最长有效括号子串是 `"()()"`  
 
-示例 3：
+**示例 3：**
 
-输入：`s = "()(())"`
-输出：`6`
-解释：最长有效括号子串是 `"()(())"`
+> 输入：`s = "()(())"`  
+> 输出：`6`  
+> 解释：最长有效括号子串是 `"()(())"`  
+
+提示：
+
+- 0 <= s.length <= 3 * 10<sup>4</sup>
+- s[i] 为 '(' 或 ')'
 
 **解法一** 动态规划
 
@@ -89,43 +94,144 @@
 
 在2和3中，需注意边界情况，不要越界。
 
+时间复杂度：O(n)  
+空间复杂度：O(n)  
+
 <details>
   <summary>动态规划</summary>
 
-  ```java
-      public int longestValidParentheses(String s) {
-        int[] dp = new int[s.length()];
+```java
+class Solution {
+    public int longestValidParentheses(String s) {
         int max = 0;
+        int[] dp = new int[s.length()];
+
+        char[] strs = s.toCharArray();
         for (int i = 1; i < s.length(); i++) {
-            if (s.charAt(i) == ')') {
-                if (s.charAt(i - 1) == '(') {
+            if (strs[i] == ')') {
+                if (strs[i - 1] == '(') {
                     // ...()
-                    if (i >= 2) {
+                    if (i - 2 >= 0) {
                         dp[i] = dp[i - 2] + 2;
                     } else {
                         dp[i] = 2;
                     }
+                    
                 } else {
                     // ...))
-                    int lastLeft = i - dp[i - 1];
-                    if (lastLeft > 0 && s.charAt(lastLeft - 1) == '(') {
-                        if (lastLeft >= 2) {
-                            dp[i] = dp[i - 1] + dp[lastLeft - 2] + 2;
+                    int left = i - dp[i - 1];// (i - 1) - dp[i - 1] + 1;
+                    if (left - 1 >= 0 && strs[left - 1] == '(') {
+                        if (left - 2 >= 0) {
+                            dp[i] = dp[i - 1] + dp[left - 2] + 2;
                         } else {
                             dp[i] = dp[i - 1] + 2;
                         }
                     }
                 }
-                max = Math.max(dp[i], max);
             }
+            max = Math.max(max, dp[i]);
         }
         return max;
     }
-  ```
+}
+```
+
 </details>
 
 **解法二** 栈
 
+在栈中保存最后一个无法匹配的右括号下标，初始放一个 -1。遍历字符串：
+
+- 遇到 `(`，直接入栈
+- 遇到 `)`，先出栈匹配一个 `(`
+    - 栈为空，说明当前右括号无法匹配，把当前下标直接入栈；
+    - 栈非空，当前有效长度为 `i - stack.peek()`，更新最大长度。
+
+时间复杂度：O(n)  
+空间复杂度：O(n)  
+
+<details>
+<summary>栈</summary>
+
+```java
+class Solution {
+    public int longestValidParentheses(String s) {
+        int max = 0;
+        int cur = 0;
+        Deque<Integer> stack = new LinkedList<>();
+        stack.push(-1);
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    max = Math.max(i - stack.peek(), max);
+                }
+            }
+        }
+        return max;
+    }
+}
+```
+
+</details>
+
+**解法三** 贪心（双计数器）
+
+先从左往右扫描，分别记录左右括号的数量，当遇到右括号数量更多时，说明不匹配了，将数量置零，当左右括号的数量一样时，说明正好匹配，更新max的值。再次从右往左遍历，一样的算法，再算一次max。
+
+时间复杂度：O(n)  
+空间复杂度：O(1)  
+
+<details>
+<summary>双计数器</summary>
+
+```java
+class Solution {
+    public int longestValidParentheses(String s) {
+        int max = 0;
+        int left = 0;
+        int right = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+            if (left == right) {
+                max = Math.max(max, right * 2);
+            } else if (right > left) {
+                left = 0;
+                right = 0;
+            }
+        }
+
+        left = 0;
+        right = 0;
+        for (int i = s.length() - 1; i >= 0; i--) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+            if (left == right) {
+                max = Math.max(max, left * 2);
+            } else if (left > right) {
+                left = 0;
+                right = 0;
+            }
+        }
+        return max;
+    }
+}
+```
+
+</details>
 ---
 
 ## [53. 最大子数组和](https://leetcode.cn/problems/maximum-subarray)
