@@ -2,7 +2,7 @@
 
 ---
 
-## [45.跳跃游戏II](https://leetcode.cn/problems/partition-labels/description)
+## [45.跳跃游戏II](https://leetcode.cn/problems/jump-game-ii)
 
 难度：⭐️⭐️⭐️
 
@@ -63,7 +63,7 @@ class Solution {
 
 ---
 
-## [55.跳跃游戏](https://leetcode.cn/problems/jump-game/description)
+## [55.跳跃游戏](https://leetcode.cn/problems/jump-game)
 
 难度：⭐️⭐️
 
@@ -117,6 +117,8 @@ class Solution {
   ```
 
 </details>
+
+---
 
 ## [121.买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/description)
 

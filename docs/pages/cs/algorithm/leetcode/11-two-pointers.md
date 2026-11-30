@@ -16,10 +16,10 @@
 
 示例 1：
 
-![](https://aliyun-lc-upload.oss-cn-hangzhou.aliyuncs.com/aliyun-lc-upload/uploads/2018/07/25/question_11.jpg)
+![1](https://aliyun-lc-upload.oss-cn-hangzhou.aliyuncs.com/aliyun-lc-upload/uploads/2018/07/25/question_11.jpg)
 
 > 输入：[1,8,6,2,5,4,8,3,7]  
-> 输出：49   
+> 输出：49
 > 解释：图中垂直线代表输入数组 [1,8,6,2,5,4,8,3,7]。在此情况下，容器能够容纳水（表示为蓝色部分）的最大值为 49。  
 
 **示例 2：**
@@ -63,6 +63,7 @@ class Solution {
     }
 }
 ```
+
 </details>
 
 ---
@@ -110,6 +111,7 @@ public int trap(int[] height) {
     return water;
 }
 ```
+
 </details>
 
 **解法二** 动态规划
@@ -147,6 +149,7 @@ public int trap(int[] height) {
     return water;
 }
 ```
+
 </details>
 
 **解法三** 单调栈
@@ -178,5 +181,5 @@ public int trap(int[] height) {
     return water;
 }
 ```
-</details>
 
+</details>

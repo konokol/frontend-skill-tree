@@ -1,5 +1,7 @@
 # 栈
 
+---
+
 ## [20.有效的括号](https://leetcode.cn/problems/valid-parentheses)
 
 难度：⭐️
@@ -93,7 +95,7 @@
 - 任意多个连续的斜杠（即，`'//'` 或 `'///'`）都被视为单个斜杠 `'/'`。
 - 任何其他格式的点（例如，`'...'` 或 `'....'`）均被视为有效的文件/目录名称。
 
-返回的 简化路径 必须遵循下述格式： 
+返回的 简化路径 必须遵循下述格式：
 
 - 始终以斜杠 `'/'` 开头。
 - 两个目录名之间必须只有一个斜杠 `'/'` 。
@@ -143,7 +145,7 @@
 - path 由英文字母，数字，'.'，'/' 或 '_' 组成。
 - path 是一个有效的 Unix 风格绝对路径。
 
-**解法一** 栈 
+**解法一** 栈
 
 使用栈，题目中输入都是合法的路径，根据 `/` 分割字符串，遇到 `..` 出栈一次，遇到 `.` 则不做任何处理，其他情况都入栈，最后将栈中字符用 `/` 拼接起来。
 
@@ -151,7 +153,7 @@
 
 <details>
 <summary>栈</summary>
-    
+
 ```java
 class Solution {
     public String simplifyPath(String path) {
@@ -179,6 +181,7 @@ class Solution {
     }
 }
 ```
+
 </details>
 
 ---
@@ -193,7 +196,7 @@ class Solution {
 
 **示例 1:**
 
-![](https://assets.leetcode.com/uploads/2021/01/04/histogram.jpg)
+![1](https://assets.leetcode.com/uploads/2021/01/04/histogram.jpg)
 
 > 输入：heights = [2,1,5,6,2,3]  
 > 输出：10  
@@ -201,11 +204,11 @@ class Solution {
 
 **示例 2：**
 
-![](https://assets.leetcode.com/uploads/2021/01/04/histogram-1.jpg)
+![2](https://assets.leetcode.com/uploads/2021/01/04/histogram-1.jpg)
 
 > 输入： heights = [2,4]  
 > 输出： 4  
- 
+
 **提示：**
 
 - 1 <= heights.length <=10<sup>5</sup>
@@ -220,7 +223,7 @@ class Solution {
 
 <details>
 <summary>单调栈</summary>
-    
+
 ```java
     public int largestRectangleArea(int[] heights) {
         int[] left = new int[heights.length];
@@ -250,11 +253,12 @@ class Solution {
         return max;
     }
 ```
+
 </details>
 
 <details>
     <summary>单调栈 + 常数优化</summary>
-    
+
 ```java
     public int largestRectangleArea(int[] heights) {
         Deque<Integer> deque = new ArrayDeque<>();
@@ -271,6 +275,7 @@ class Solution {
         return max;
     }
 ```
+
 </details>
 
 ---

@@ -44,8 +44,8 @@
         return -1;
     }
   ```
-</details>
 
+</details>
 
 ## [34.排序数组中查找元素首尾位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array)
 
@@ -89,6 +89,7 @@
         return new int[]{-1, -1};
     }
   ```
+
 </details>
 
 ## [35.搜索插入的位置](https://leetcode.cn/problems/search-insert-position)
@@ -121,6 +122,7 @@
         return left;
     }
   ```
+
 </details>
 
 ## [74. 搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix/description)
@@ -166,6 +168,7 @@
         return false;
     }
   ```
+
 </details>
 
 **解法二** Z字形遍历
@@ -192,6 +195,7 @@
         return false;
     }
   ```
+
 </details>
 
 ---
@@ -234,5 +238,5 @@
         return nums[left];
     }
   ```
-</details>
 
+</details>
