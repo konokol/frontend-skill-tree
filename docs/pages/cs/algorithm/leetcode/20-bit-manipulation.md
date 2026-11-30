@@ -15,7 +15,6 @@
 
 > **输入：** a = "1010", b = "1011"  
 > **输出：** "10101"
- 
 
 **提示：**
 
@@ -23,14 +22,13 @@
 - a 和 b 仅由字符 '0' 或 '1' 组成
 - 字符串如果不是 "0" ，就不含前导零
 
-
 **解法一**：循环
 
 使用循环，每次1位，左移然后按位与。
 
 <details>
     <summary> 按位处理 </summary>
-    
+
 ```java
     public String addBinary(String a, String b) {
         int m = a.length();
@@ -54,4 +52,5 @@
     }
 
 ```
+
 </details>
