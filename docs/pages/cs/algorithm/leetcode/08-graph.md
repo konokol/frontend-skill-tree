@@ -2,7 +2,7 @@
 
 ## [200.岛屿数量](https://leetcode.cn/problems/number-of-islands)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给你一个由 '1'（陆地）和 '0'（水）组成的的二维网格，请你计算网格中岛屿的数量。
 
@@ -145,7 +145,7 @@ class Solution {
 
 ## [207. 课程表](https://leetcode.cn/problems/course-schedule)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 你这个学期必须选修 `numCourses` 门课程，记为 `0` 到 `numCourses - 1` 。
 
@@ -301,7 +301,7 @@ class Solution {
 
 ## [208. 实现 Trie (前缀树)](https://leetcode.cn/problems/implement-trie-prefix-tree)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 [Trie](https://baike.baidu.com/item/%E5%AD%97%E5%85%B8%E6%A0%91/9825209?fr=aladdin)（发音类似 "try"）或者说 前缀树 是一种树形数据结构，用于高效地存储和检索字符串数据集中的键。这一数据结构有相当多的应用情景，例如自动补全和拼写检查。
 
@@ -372,7 +372,7 @@ class Solution {
 
 ## [994. 腐烂的橘子](https://leetcode.cn/problems/rotting-oranges)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 在给定的 `m x n` 网格 `grid` 中，每个单元格可以有以下三个值之一：
 

@@ -4,7 +4,7 @@
 
 ## [15. 三数之和](https://leetcode.cn/problems/3sum)  
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给你一个整数数组 `nums` ，判断是否存在三元组 `[nums[i], nums[j], nums[k]]` 满足 `i != j`、`i != k` 且 `j != k` ，同时还满足 `nums[i] + nums[j] + nums[k] == 0` 。请你返回所有和为 `0` 且不重复的三元组。
 
@@ -63,7 +63,7 @@
 
 ## [27.移除数组中指定元素](https://leetcode.cn/problems/remove-element/description/)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给你一个数组 `nums` 和一个值 `val`，你需要 原地 移除所有数值等于 `val` 的元素。元素的顺序可能发生改变。然后返回 `nums` 中与 `val` 不同的元素的数量。
 
@@ -150,7 +150,7 @@
 
 ## [33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 整数数组 `nums` 按升序排列，数组中的值 **互不相同** 。
 
@@ -224,7 +224,7 @@
 
 ## [41.缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你一个未排序的整数数组 `nums` ，请你找出其中没有出现的最小的正整数。
 
@@ -339,7 +339,7 @@
 
 ## [88.合并2个有序数组](https://leetcode.cn/problems/merge-sorted-array/description)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给你两个按 非递减顺序 排列的整数数组 `nums1` 和 `nums2`，另有两个整数 `m` 和 `n` ，分别表示 `nums1` 和 `nums2` 中的元素数目。
 
@@ -393,7 +393,7 @@
 
 ## [189. 轮转数组](https://leetcode.cn/problems/rotate-array)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定一个整数数组 `nums`，将数组中的元素向右轮转 `k` 个位置，其中 `k` 是非负数。
 
@@ -480,7 +480,7 @@
 
 ## [215. 数组中第 K 个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定整数数组 `nums` 和整数 `k`，请返回数组中第 `k` 个最大的元素。
 
@@ -553,7 +553,7 @@
 
 ## [238. 除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 **解法一** 左右数组
 
@@ -627,7 +627,7 @@
 
 ## [560. 和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给你一个整数数组 nums 和一个整数 k ，请你统计并返回 该数组中和为 k 的子数组的个数 。
 

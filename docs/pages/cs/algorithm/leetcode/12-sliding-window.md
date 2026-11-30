@@ -4,7 +4,7 @@
 
 ## [3. 无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定一个字符串 s ，请你找出其中不含有重复字符的 **最长** 子串 的长度。
 
@@ -46,7 +46,7 @@
 
 ## [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring)
 
-难度: Hard ⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️
 
 给定两个字符串 `s` 和 `t`，长度分别是 `m` 和 `n`，返回 `s` 中的 **最短窗口** 子串，使得该子串包含 `t` 中的每一个字符（包括重复字符）。如果没有这样的子串，返回空字符串 `""`。
 
@@ -208,7 +208,7 @@ class Solution {
 
 ## [239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你一个整数数组 `nums`，有一个大小为 `k` 的滑动窗口从数组的最左侧移动到数组的最右侧。你只可以看到在滑动窗口内的 `k` 个数字。滑动窗口每次只向右移动一位。
 
@@ -248,7 +248,7 @@ class Solution {
 
 ## [438. 字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定两个字符串 `s` 和 `p`，找到 `s` 中所有 `p` 的 异位词 的子串，返回这些子串的起始索引。不考虑答案输出的顺序。
 

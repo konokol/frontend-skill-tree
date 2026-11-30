@@ -4,7 +4,7 @@
 
 ## [94.二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给定一个二叉树的根节点 `root` ，返回它的 **中序** 遍历。
 
@@ -121,7 +121,7 @@ class Solution {
 
 ## [98.验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给你一个二叉树的根节点 `root` ，判断其是否是一个有效的二叉搜索树。
 
@@ -302,7 +302,7 @@ class Solution {
 
 给你一个二叉树的根节点 `root` ， 检查它是否轴对称。
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 **解法一** 递归
 
@@ -376,7 +376,7 @@ class Solution {
 
 ## [102.二叉树的层次遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给你二叉树的根节点 `root` ，返回其节点值的 层序遍历 。 （即逐层地，从左到右访问所有节点）。
 
@@ -487,7 +487,7 @@ class Solution {
 
 ## [104.二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给定一个二叉树 root ，返回其最大深度。
 
@@ -544,7 +544,7 @@ class Solution {
 
 ## [105.从前序与中序遍历序列构造二叉树](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定两个整数数组 `preorder` 和 `inorder` ，其中 `preorder` 是二叉树的先序遍历， `inorder` 是同一棵树的中序遍历，请构造二叉树并返回其根节点。
 
@@ -622,7 +622,7 @@ class Solution {
 
 ## [106.从中序与后序遍历序列构造二叉树](https://leetcode.cn/problems/construct-binary-tree-from-inorder-and-postorder-traversal)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定两个整数数组 inorder 和 postorder ，其中 inorder 是二叉树的中序遍历， postorder 是同一棵树的后序遍历，请你构造并返回这颗 二叉树 。
 
@@ -693,7 +693,7 @@ class Solution {
 
 ## [108.有序数组转二叉搜索树](https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给你一个整数数组 `nums` ，其中元素已经按 升序 排列，请你将其转换为一棵 平衡 二叉搜索树。
 
@@ -727,7 +727,7 @@ class Solution {
 
 ## [114.二叉树展开为链表](https://leetcode.cn/problems/flatten-binary-tree-to-linked-list)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给你二叉树的根结点 `root` ，请你将它展开为一个单链表：
 
@@ -864,7 +864,7 @@ class Solution {
 
 ## [124.二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 二叉树中的 路径 被定义为一条节点序列，序列中每对相邻节点之间都存在一条边。同一个节点在一条路径序列中 至多出现一次 。该路径 至少包含一个 节点，且不一定经过根节点。
 
@@ -913,7 +913,7 @@ class Solution {
 
 ## [199.二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给定一个二叉树的 根节点 `root`，想象自己站在它的右侧，按照从顶部到底部的顺序，返回从右侧所能看到的节点值。
 
@@ -1059,7 +1059,7 @@ class Solution {
 
 ## [226.翻转二叉树](https://leetcode.cn/problems/invert-binary-tree)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给你一棵二叉树的根节点 root ，翻转这棵二叉树，并返回其根节点。
 
@@ -1156,7 +1156,7 @@ class Solution {
 
 ## [230.二叉搜索树中第 K 小的元素](https://leetcode.cn/problems/kth-smallest-element-in-a-bst)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给定一个二叉搜索树的根节点 `root` ，和一个整数 `k` ，请你设计一个算法查找其中第 `k` 小的元素（从 `1` 开始计数）。
 
@@ -1331,7 +1331,7 @@ Morris 遍历的思路：
 
 ## [236.二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给定一个二叉树, 找到该树中两个指定节点的最近公共祖先。
 
@@ -1408,7 +1408,7 @@ Morris 遍历的思路：
 
 ## [437.路径总和](https://leetcode.cn/problems/path-sum-iii)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给定一个二叉树的根节点 `root` ，和一个整数 `targetSum` ，求该二叉树里节点值之和等于 `targetSum` 的 **路径** 的数目。
 
@@ -1515,7 +1515,7 @@ class Solution {
 
 ## [450.删除二叉搜索树中的节点](https://leetcode.cn/problems/delete-node-in-a-bst)
 
-难度: Medium ⭐️⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️⭐️
 
 给定一个二叉搜索树的根节点 root 和一个值 key，删除二叉搜索树中的 key 对应的节点，并保证二叉搜索树的性质不变。返回二叉搜索树（有可能被更新）的根节点的引用。
 
@@ -1642,7 +1642,7 @@ class Solution {
 
 ## [530.二叉搜索树的最小绝对差](https://leetcode.cn/problems/minimum-absolute-difference-in-bst)
 
-难度: Easy ⭐⭐
+难度: 🟢 Easy ⭐⭐
 
 给你一个二叉搜索树的根节点 `root` ，返回 树中任意两不同节点值之间的最小差值。差值是一个正数，其数值等于两值之差的绝对值。
 
@@ -1783,7 +1783,7 @@ class Solution {
 
 ## [543.二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree)
 
-难度: Easy ⭐️⭐️
+难度: 🟢 Easy ⭐️⭐️
 
 给你一棵二叉树的根节点，返回该树的 **直径** 。
 

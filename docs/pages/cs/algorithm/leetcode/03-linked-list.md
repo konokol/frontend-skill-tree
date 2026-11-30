@@ -4,7 +4,7 @@
 
 ## [2. 两数相加](https://leetcode.cn/problems/add-two-numbers)
 
-难度: Medium ⭐️
+难度: 🟡 Medium ⭐️
 
 给你两个 **非空** 的链表，表示两个非负的整数。它们每位数字都是按照 **逆序** 的方式存储的，并且每个节点只能存储 **一位** 数字。
 
@@ -79,7 +79,7 @@
 
 ## [21. 合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/description/)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 将两个升序链表合并为一个新的 升序 链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。
 
@@ -154,7 +154,7 @@
 
 ## [23.合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你一个链表数组，每个链表都已经按升序排列。
 
@@ -302,7 +302,7 @@
 
 ## [24.两两交换链表中的节点](https://leetcode.cn/problems/swap-nodes-in-pairs)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给你一个链表，两两交换其中相邻的节点，并返回交换后链表的头节点。你必须在不修改节点内部的值的情况下完成本题（即，只能进行节点交换）。
 
@@ -363,7 +363,7 @@
 
 ## [25.K个一组翻转链表](https://leetcode.cn/problems/reverse-nodes-in-k-group)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你链表的头节点 `head` ，每 `k` 个节点一组进行翻转，请你返回修改后的链表。
 
@@ -502,7 +502,7 @@ class Solution {
 
 ## [138.随机链表的复制](https://leetcode.cn/problems/copy-list-with-random-pointer)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给你一个长度为 `n` 的链表，每个节点包含一个额外增加的随机指针 `random` ，该指针可以指向链表中的任何节点或空节点。
 
@@ -598,7 +598,7 @@ class Solution {
 
 ## [141.环形链表I](https://leetcode.cn/problems/linked-list-cycle)
 
-难度: Easy ⭐
+难度: 🟢 Easy ⭐
 
 给你一个链表的头节点 head ，判断链表中是否有环。
 
@@ -698,7 +698,7 @@ public boolean hasCycle(ListNode head) {
 
 ## [142.环形链表II](https://leetcode.cn/problems/linked-list-cycle-ii)
 
-难度: Medium ⭐⭐
+难度: 🟡 Medium ⭐⭐
 
 给定一个链表的头节点  `head` ，返回链表开始入环的第一个节点。 *如果链表无环，则返回 null。*
 
@@ -786,7 +786,7 @@ head ──a──> 环入口 ──b──> 相遇点
 
 ## [146.LRU缓存](https://leetcode.cn/problems/lru-cache/description)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 请你设计并实现一个满足  LRU (最近最少使用) 缓存 约束的数据结构。
 实现 `LRUCache` 类：
@@ -898,7 +898,7 @@ head ──a──> 环入口 ──b──> 相遇点
 
 ## [148.排序链表](https://leetcode.cn/problems/sort-list)
 
-难度: Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️⭐️
 
 给你链表的头结点 `head` ，请将其按 **升序** 排列并返回 **排序后的链表** 。
 
@@ -994,7 +994,7 @@ class Solution {
 
 ## [160.相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/description)
 
-难度: Easy ⭐️
+难度: 🟢 Easy ⭐️
 
 给你两个单链表的头节点 headA 和 headB ，请你找出并返回两个单链表相交的起始节点。如果两个链表不存在相交节点，返回 null 。
 
@@ -1064,7 +1064,7 @@ class Solution{
 
 ## [234. 回文链表](https://leetcode.cn/problems/palindrome-linked-list)
 
-难度: Easy ⭐️⭐️
+难度: 🟢 Easy ⭐️⭐️
 
 给你一个单链表的头节点 head ，请你判断该链表是否为回文链表。如果是，返回 true ；否则，返回 false 。
 

@@ -4,7 +4,7 @@
 
 ## [3.无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters)
 
-难度: Medium ⭐️⭐️
+难度: 🟡 Medium ⭐️⭐️
 
 给定一个字符串 `s` ，请你找出其中不含有重复字符的 **最长子串** 的长度。
 
@@ -94,7 +94,7 @@
 
 ## [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你一个字符串 `s` 、一个字符串 `t` 。返回 `s` 中涵盖 `t` 所有字符的最小子串。如果 `s` 中不存在涵盖 `t` 所有字符的子串，则返回空字符串 `""` 。
 

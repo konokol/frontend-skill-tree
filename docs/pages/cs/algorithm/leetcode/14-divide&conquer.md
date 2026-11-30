@@ -4,7 +4,7 @@
 
 ## [23.合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists)
 
-难度: Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
 
 给你一个链表数组，每个链表都已经按升序排列。
 
@@ -152,7 +152,7 @@
 
 ## [108. 将有序数组转换为二叉搜索树](https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree)
 
-难度: Easy ⭐️⭐️
+难度: 🟢 Easy ⭐️⭐️
 
 给你一个整数数组 nums ，其中元素已经按 **升序** 排列，请你将其转换为一棵 **平衡** 二叉搜索树。
 
