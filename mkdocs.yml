@@ -68,7 +68,11 @@ nav:
       - 通信 (Channel): pages/kotlin/2-coroutines/5-channel.md
       - 协程进阶: pages/kotlin/2-coroutines/6-coroutine-advance.md
       - 最佳实践: pages/kotlin/2-coroutines/9-best-practice.md
-    - Flow: pages/kotlin/3-flow/0-flow.md
+    - Flow: 
+      - Flow基础: pages/kotlin/3-flow/1-flow-basic.md
+      - Flow操作符: pages/kotlin/3-flow/2-flow-operators.md
+      - Flow高级特性: pages/kotlin/3-flow/3-flow-advanced.md
+      - Flow背压: pages/kotlin/3-flow/4-flow-backpressure.md
     - 序列化: pages/kotlin/4-parcelize/0-parcelize.md
     - 元编程与编译期工程:
       - KSP (Kotlin Symbol Processing): pages/kotlin/5-compile-engineering/1-ksp.md
