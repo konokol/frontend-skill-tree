@@ -1,5 +1,7 @@
 # 贪心算法
 
+---
+
 ## [45.跳跃游戏II](https://leetcode.cn/problems/partition-labels/description)
 
 难度：⭐️⭐️⭐️
@@ -8,35 +10,58 @@
 
 每个元素 `nums[i]` 表示从索引 `i` 向后跳转的最大长度。换句话说，如果你在 `nums[i]` 处，你可以跳转到任意 `nums[i + j]` 处:
 
-- 0 <= j <= nums[i] 
-- i + j < n
+- `0 <= j <= nums[i]`
+- `i + j < n`
   
 返回到达 `nums[n - 1]` 的最小跳跃次数。生成的测试用例可以到达 `nums[n - 1]`。
 
+**示例 1:**
+
+> 输入: nums = [2,3,1,1,4]  
+> 输出: 2  
+> 解释: 跳到最后一个位置的最小跳跃数是 2。  
+> 从下标为 0 跳到下标为 1 的位置，跳 1 步，然后跳 3 步到达数组的最后一个位置。  
+
+**示例 2:**
+
+> 输入: nums = [2,3,0,1,4]  
+> 输出: 2  
+
+**提示:**
+
+- 1 <= nums.length <= 10<sup>4</sup>
+- 0 <= nums[i] <= 1000
+- 题目保证可以到达 n - 1
+
 **解法一** 正向查找
 
-贪心算法，记录每次可以到达的最远位置，记为边界，从左往右遍历，遇到边界，次数+1。注意只需要遍历到n-1的位置。
+贪心算法，记录每次可以到达的最远位置，记为边界，从左往右遍历，遇到边界，次数+1。注意只需要遍历到 n-1 的位置。
 
 <details>
   <summary>正向查找</summary>
 
-  ```java
+```java
+class Solution {
     public int jump(int[] nums) {
         int max = 0;
-        int step = 0;
+        int steps = 0;
         int end = 0;
+        
         for (int i = 0; i < nums.length - 1; i++) {
-            max = Math.max(nums[i] + i, max);
+            max = Math.max(max, i + nums[i]);
             if (i == end) {
-                step++;
                 end = max;
+                steps++;
             }
         }
-        return step;
+        return steps;
     }
-  ```
+}
+```
+
 </details>
 
+---
 
 ## [55.跳跃游戏](https://leetcode.cn/problems/jump-game/description)
 
@@ -49,6 +74,30 @@
 **解法一** 贪心算法
 
 记录可以到达的最远的距离，如果最远的距离小于当前位置，说明当前位置不可达，返回false。否则更新最远位置。
+
+**示例 1：**
+
+> 输入：nums = [2,3,1,1,4]  
+> 输出：true  
+> 解释：可以先跳 1 步，从下标 0 到达下标 1, 然后再从下标 1 跳 3 步到达最后一个下标。  
+
+**示例 2：**
+
+> 输入：nums = [3,2,1,0,4]  
+> 输出：false  
+> 解释：无论怎样，总会到达下标为 3 的位置。但该下标的最大跳跃长度是 0 ， 所以永远不可能到达最后一个下标。  
+
+**提示：**
+
+- 1 <= nums.length <= 10<sup>4</sup>
+- 0 <= nums[i] <= 10<sup>5</sup>
+
+**解法一** 贪心
+
+只需要记录每个位置可以到达的最远距离即可，遍历过程中不断更新最远距离，如果发现有一个最远距离到不到某一个下标，则后续的位置永远到不了。
+
+时间复杂度：O(n)  
+空间复杂度：O(1)  
 
 <details>
   <summary>贪心</summary>
@@ -66,6 +115,7 @@
 
     }
   ```
+
 </details>
 
 ## [121.买卖股票的最佳时机](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/description)
@@ -100,9 +150,11 @@
     }
   ```
 
-    一种更简单的写法：
-    
-  ```java
+ 一种更简单的写法：
+
+```java
+class Solution {
+
       public int maxProfit(int[] prices) {
         int min = prices[0];
         int profit = 0;
@@ -112,7 +164,8 @@
         }
         return profit;
     }
-  ```
+}
+```
 
 </details>
 
@@ -135,7 +188,8 @@
 <details>
   <summary>贪心</summary>
 
-  ```java
+```java
+class Solution {
     public List<Integer> partitionLabels(String s) {
         char[] arr = s.toCharArray();
         int[] last = new int[26];
@@ -155,6 +209,7 @@
         }
         return ans;
     }
-  ```
-</details>
+}
+```
 
+</details>
