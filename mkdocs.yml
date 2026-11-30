@@ -65,13 +65,13 @@ nav:
       - 挂起函数: pages/kotlin/2-coroutines/2-suspend-function.md
       - 取消与超时: pages/kotlin/2-coroutines/3-cancel-timeout.md
       - 异常处理: pages/kotlin/2-coroutines/4-exception.md
-      - 通信: pages/kotlin/2-coroutines/5-channel.md
-      - 协程进阶与源码: pages/kotlin/2-coroutines/6-coroutine-advance.md
+      - 通信 (Channel): pages/kotlin/2-coroutines/5-channel.md
+      - 协程进阶: pages/kotlin/2-coroutines/6-coroutine-advance.md
       - 最佳实践: pages/kotlin/2-coroutines/9-best-practice.md
     - Flow: pages/kotlin/3-flow/0-flow.md
     - 序列化: pages/kotlin/4-parcelize/0-parcelize.md
     - 元编程与编译期工程:
-      - KSP（Kotlin Symbol Processing）: pages/kotlin/5-compile-engineering/1-ksp.md
+      - KSP (Kotlin Symbol Processing): pages/kotlin/5-compile-engineering/1-ksp.md
       - 编译器插件与 IR: pages/kotlin/5-compile-engineering/2-plugin-ir.md
       - Gradle Kotlin DSL: pages/kotlin/5-compile-engineering/3-dsl.md
     - KMP:
@@ -80,7 +80,7 @@ nav:
       - Compose Multiplatform 底层: pages/kotlin/6-kmp/3-cmp.md
     - Kotlin/Native:
       - K/N 现代内存模型: pages/kotlin/7-kotlin-native/1-kn-memory-model.md
-      - iOS（Swift/OC）互操作: pages/kotlin/7-kotlin-native/2-ios-interop.md
+      - iOS (Swift/OC) 互操作: pages/kotlin/7-kotlin-native/2-ios-interop.md
       - 原生体验增强工具: pages/kotlin/7-kotlin-native/3-advanced-tools.md
       - C-Interop: pages/kotlin/7-kotlin-native/4-c-interop.md
 

@@ -160,7 +160,7 @@
 8. `NonCancellable` 作用？
 9. 协程取消是协作式的吗？
 10. 如何将协程切换到主线程？协程是怎么在多线程间切换上下文的？  
-11. CoroutineDispatcher 有哪些常用实现？它们适合什么场景？  
+11. `CoroutineDispatcher` 有哪些常用实现？它们适合什么场景？  
 12. 什么是 `CoroutineContext`？你是否自定义过上下文元素？  
 13. 协程作用域 `CoroutineScope`是什么？为什么建议在适当作用域中启动协程？  
 14. `supervisorScope` 和 `coroutineScope` 的区别？  
@@ -210,7 +210,7 @@
 5. 冷流（cold flow）与热流（hot flow）的区别？  
 6. 什么是 `SharedFlow` 和 `StateFlow`？它们的区别？  
 7. `StateFlow` 和 `LiveData` 区别？
-8. 如何取消 Flow 的收集？  
+8. 如何取消 `Flow` 的收集？  
 9. Flow 的背压策略如何控制？  
 10. 什么是 `Channel`? 与 `Flow` 的区别？  
 11. 如何用 `Channel` 实现并发消息处理？
