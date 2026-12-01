@@ -142,8 +142,8 @@
 4. `noinline` 和 `crossinline` 区别？  
 5. `reified` 作用？  
 6. `reified` 限制？  
-7. 什么是 Kotlin 逆变 `in`、协变  `out`?  
-8. 为什么协变限制写入，逆变限制读取 ?
+7. 什么是 Kotlin 逆变 `in`、协变 `out`?  
+8. 为什么协变限制写入，逆变限制读取?
 9. `List<out T>` 为什么协变？  
 10. `MutableList` 型变？  
 11. 泛型擦除是什么？  
