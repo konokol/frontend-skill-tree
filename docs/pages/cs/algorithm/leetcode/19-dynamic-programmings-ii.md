@@ -106,7 +106,6 @@ class Solution{
 ```
 
 </details>
-
 ---
 
 ## [62. 不同路径](https://leetcode.cn/problems/unique-paths/description)
@@ -238,10 +237,10 @@ class Solution {
 
 **提示：**
 
-- m == grid.length
-- n == grid[i].length
-- 1 <= m, n <= 200
-- 0 <= grid[i][j] <= 200
+- `m == grid.length`
+- `n == grid[i].length`
+- `1 <= m`, `n <= 200`
+- `0 <= grid[i][j] <= 200`
 
 **解法一** 动态规划
 
@@ -318,7 +317,6 @@ class Solution {
 ```
 
 </details>
-
 ---
 
 ## [72. 编辑距离](https://leetcode.cn/problems/edit-distance/description)
@@ -467,6 +465,7 @@ exection -> execution (插入 'u')
 ```
 
 </details>
+---
 
 ## [1143.最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/description)
 
@@ -518,6 +517,9 @@ exection -> execution (插入 'u')
 
 由于动态规划遍历的过程中，只用到了前一次的值，和编辑距离类似，可以使用一维滚动数组优化空间复杂度。取较小的值作为数组长度，可以更省空间。
 
+<details>
+<summary>滚动数组</summary>
+
 ```java
     public int longestCommonSubsequence(String text1, String text2) {
         if (text1.length() > text2.length()) {
@@ -544,3 +546,6 @@ exection -> execution (插入 'u')
         return dp[n];
     }
 ```
+
+</details>
+---

@@ -242,23 +242,22 @@ class Solution {
 
 子数组是数组中的一个连续部分。
 
-
 **示例 1：**
 
 > 输入：nums = [-2,1,-3,4,-1,2,1,-5,4]  
-> 输出：6   
-> 解释：连续子数组 [4,-1,2,1] 的和最大，为 6 。 
+> 输出：6
+> 解释：连续子数组 [4,-1,2,1] 的和最大，为 6 。
 
 **示例 2：**
 
 > 输入：nums = [1]  
-> 输出：1   
+> 输出：1
 
 **示例 3：**
 
 > 输入：nums = [5,4,-1,7,8]  
 > 输出：23  
- 
+
 **提示：**
 
 - 1 <= nums.length <= 10<sup>5</sup>
@@ -293,6 +292,7 @@ class Solution {
     }
 }   
 ```
+
 </details>
 
 由于 `dp` 只用到了上一个元素，所以也可以只用一个变量保存上一次的结果。
@@ -316,8 +316,8 @@ class Solution {
     }
 } 
 ```
-</details>
 
+</details>
 ---
 
 ## [70. 爬楼梯](https://leetcode.cn/problems/climbing-stairs)
@@ -330,12 +330,14 @@ class Solution {
 
 **解法一** 动态规划
 
-状态转移方程是一个斐波拉契数列，f(n) = f(n-1) + f(n-2)，其中f(0) = 0, f(1) = 1。
+状态转移方程是一个斐波拉契数列，`f(n) = f(n-1) + f(n-2)`，其中 `f(0) = 0`, `f(1) = 1`。
 
 <details>
   <summary>斐波拉契数列</summary>
   
-  ```java
+```java
+class Solution{
+
     public int climbStairs(int n) {
         int l1 = 0;
         int l2 = 1;
@@ -347,10 +349,14 @@ class Solution {
         }
         return sum;
     }
-  ```
+}
+```
+
 </details>
 
 **解法二** 矩阵快速幂
+
+---
 
 ## [118.杨辉三角](https://leetcode.cn/problems/pascals-triangle/description)
 
@@ -369,7 +375,8 @@ class Solution {
 <details>
   <summary>动态规划</summary>
 
-  ```java
+```java
+class Solution {
     public List<List<Integer>> generate(int numRows) {
          List<List<Integer>> ans = new ArrayList<>(numRows);
          // f(n)[i] = f(n - 1)[i] + f(n-1)[i-1]
@@ -387,10 +394,162 @@ class Solution {
          }
          return ans;
     }
-  ```
-</details>
+}
+```
 
-## [139.单词拆分](https://leetcode.cn/problems/word-break/description)
+</details>
+---
+
+## [123.买卖股票的最佳时机 III](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iii)
+
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
+
+给定一个数组，它的第 i 个元素是一支给定的股票在第 i 天的价格。
+
+设计一个算法来计算你所能获取的最大利润。你最多可以完成 两笔 交易。
+
+注意：你不能同时参与多笔交易（你必须在再次购买前出售掉之前的股票）。
+
+**示例 1:**
+
+> 输入：prices = [3,3,5,0,0,3,1,4]  
+> 输出：6  
+> 解释：在第 4 天（股票价格 = 0）的时候买入，在第 6 天（股票价格 = 3）的时候卖出，这笔交易所能获得利润 = 3-0 = 3 。  
+> 随后，在第 7 天（股票价格 = 1）的时候买入，在第 8 天 （股票价格 = 4）的时候卖出，这笔交易所能获得利润 = 4-1 = 3 。
+
+**示例 2：**
+
+> 输入：prices = [1,2,3,4,5]  
+> 输出：4  
+> 解释：在第 1 天（股票价格 = 1）的时候买入，在第 5 天 （股票价格 = 5）的时候卖出, 这笔交易所能获得利润 = 5-1 = 4 。  
+> 注意你不能在第 1 天和第 2 天接连购买股票，之后再将它们卖出。  
+> 因为这样属于同时参与了多笔交易，你必须在再次购买前出售掉之前的股票。
+
+**示例 3：**
+
+> 输入：prices = [7,6,4,3,1]  
+> 输出：0  
+> 解释：在这个情况下, 没有交易完成, 所以最大利润为 0。  
+
+**示例 4：**
+
+> 输入：prices = [1]  
+> 输出：0  
+
+**提示：**
+
+- 1 <= prices.length <= 10<sup>5</sup>
+- 0 <= prices[i] <= 105
+
+**解法一** 动态规划
+
+最多可以交易 2 次，每天结束后，交易的情况有：
+
+- 未操作
+- 只买入了一次，前提是之前没交易过
+- 完成了一次完整交易，当日卖出，前提是之前只买入了一次
+- 买入了两次，前提是完成了一次完整了交易，即买入一次，卖出一次
+- 完整完成了两次交易，前提是已经完成一次交易后，又买入了一次
+
+用 5 个变量分别表示这几种状态下，收益的最大值，依次递推。
+
+时间复杂度：O(n)  
+空间复杂度：O(1)
+
+<details>
+<summary>动态规划</summary>
+
+```java
+class Solution {
+    public int maxProfit(int[] prices) {
+        int buy0 = 0; // 未操作
+        int buy1 = -prices[0]; // 买入 1 次
+        int sell1 = 0; // 卖出 1 次
+        int buy2 = -prices[0]; // 买入 2 次
+        int sell2 = 0; // 卖出 2 次
+
+        for (int i = 1; i < prices.length; i++) {
+            buy1 = Math.max(buy1, buy0 - prices[i]);
+            sell1 = Math.max(sell1, buy1 + prices[i]);
+            buy2 = Math.max(buy2, sell1 - prices[i]);
+            sell2 = Math.max(sell2, buy2 + prices[i]);
+        }
+        return Math.max(sell1, sell2);
+    }
+}
+```
+
+<details>
+---
+
+## [188.买卖股票的最佳时机 IV](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iv)
+
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
+
+给你一个整数数组 `prices` 和一个整数 `k` ，其中 `prices[i]` 是某支给定的股票在第 `i` 天的价格。
+
+设计一个算法来计算你所能获取的最大利润。你最多可以完成 `k` 笔交易。也就是说，你最多可以买 `k` 次，卖 `k` 次。
+
+注意：你不能同时参与多笔交易（你必须在再次购买前出售掉之前的股票）。  
+
+**示例 1：**
+
+> 输入：k = 2, prices = [2,4,1]  
+> 输出：2  
+> 解释：在第 1 天 (股票价格 = 2) 的时候买入，在第 2 天 (股票价格 = 4) 的时候卖出，这笔交易所能获得利润 = 4-2 = 2 。  
+
+**示例 2：**
+
+> 输入：k = 2, prices = [3,2,6,5,0,3]  
+> 输出：7  
+> 解释：在第 2 天 (股票价格 = 2) 的时候买入，在第 3 天 (股票价格 = 6) 的时候卖出, 这笔交易所能获得利润 = 6-2 = 4 。
+> 随后，在第 5 天 (股票价格 = 0) 的时候买入，在第 6 天 (股票价格 = 3) 的时候卖出, 这笔交易所能获得利润 = 3-0 = 3 。
+
+**提示：**
+
+- 1 <= k <= 100
+- 1 <= prices.length <= 1000
+- 0 <= prices[i] <= 1000
+
+**解法一** 动态规划
+
+和交易 2 次的解法类似，只不过将 5 个变量改成数组。每天结束后的交易情况，`buy[i]` 表示恰好完成 i 次买入，`sell[i]` 表示恰好完成 i 次卖出，`buy[i]` 的值可以从上一天递推出来，`sell[i]` 的值可以从当天递推出来。
+
+注意：为了防止值被覆盖，`buy[]` 和 `sell[]` 需要倒序遍历。
+
+时间复杂度：O(n * k)  
+空间复杂度：O(k)  
+
+<details>
+<summary>动态规划</summary>
+
+```java
+class Solution {
+    public int maxProfit(int k, int[] prices) {
+        if (prices.length == 0) {
+            return 0;
+        }
+        int[] buy = new int[k + 1];
+        int[] sell = new int[k + 1];
+        for (int i = 0; i <= k; i++) {
+            buy[i] = -prices[0];
+            sell[i] = 0;
+        }
+
+        for (int i = 1; i < prices.length; i++) {
+            for (int j = k; j > 0; j--) {
+                buy[j] = Math.max(buy[j], sell[j - 1] - prices[i]);
+                sell[j] = Math.max(sell[j], buy[j] + prices[i]);
+            }
+        }
+        return sell[k];
+    }
+}
+```
+
+<details>
+
+## [139.单词拆分](https://leetcode.cn/problems/word-break)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
 
@@ -435,6 +594,7 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
   <summary>动态规划</summary>
 
 ```java
+class Solution {
     public boolean wordBreak(String s, List<String> wordDict) {
         // dp[i] = dp[j] && wordDict.contains(s[j, i])
         Set<String> dict = new HashSet<>(wordDict);
@@ -450,9 +610,11 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
         }
         return dp[s.length()];
     }
+}
 ```
 
 </details>
+---
 
 ## [152.乘积最大的子数组](https://leetcode.cn/problems/maximum-product-subarray/description)
 
@@ -482,7 +644,8 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 **解法一** 动态规划 + 滚动数组
 
-乘积最大的子数组需要考虑负数相乘为正数的情况，max[i]和min[i]分表示以下标i结尾的子数组的最大值和最小值，状态转移方程为： 
+乘积最大的子数组需要考虑负数相乘为正数的情况，max[i]和min[i]分表示以下标i结尾的子数组的最大值和最小值，状态转移方程为：
+
 - `max[i] = max(nums[i], nums[i] * max[i - 1], nums[i] * min[i-1])`
 - `min[i] = min(nums[i], nums[i] * max[i - 1], nums[i] * min[i-1])`
 
@@ -491,7 +654,9 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 <details>
   <summary>动态规划 + 滚动数组</summary>
 
-  ```java
+```java
+class Solution {
+
       public int maxProduct(int[] nums) {
         int max = nums[0];
         int min = nums[0];
@@ -505,9 +670,10 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
         }
         return ans;
     }
+}
   ```
-</details>
 
+</details>
 ---
 
 ## [198.打家劫舍](https://leetcode.cn/problems/house-robber)
@@ -529,9 +695,8 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 > 输入：[2,7,9,3,1]  
 > 输出：12  
-> 解释：偷窃 1 号房屋 (金额 = 2), 偷窃 3 号房屋 (金额 = 9)，接着偷窃 5 号房屋 (金额 = 1)。
+> 解释：偷窃 1 号房屋 (金额 = 2), 偷窃 3 号房屋 (金额 = 9)，接着偷窃 5 号房屋 (金额 = 1)。  
 > 偷窃到的最高金额 = 2 + 9 + 1 = 12 。
- 
 
 **提示：**
 
@@ -540,15 +705,16 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 
 **解法一** 动态规划
 
-用dp[][]数组表示到第i家时，偷或者不偷可以偷盗到的最大值，答案为数组的最后一组值。
+用 `dp[][]` 数组表示到第 i 家时，偷或者不偷可以偷盗到的最大值，答案为数组的最后一组值。
 
 时间复杂度：O(n)  
 空间复杂度：O(2n)  
 
 <details>
-  <summary>二维数组</summary>
+<summary>二维数组</summary>
 
-  ```java
+```java
+class Solution {
     public int rob(int[] nums) {
         int[][] dp = new int[nums.length][2];
         int max = 0;
@@ -564,7 +730,9 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
         int[] ans = dp[nums.length - 1];
         return Math.max(ans[0], ans[1]);
     }
-  ```
+}
+```
+
 </details>
 
 用二维数组空间复杂度更高，可以精简空间使用一维数组，第i个位置，回溯到 i-1 和 i-2 的位置。
@@ -575,7 +743,8 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 <details>
   <summary>一维数组</summary>
 
-  ```java
+```java
+class Solution {
     public int rob(int[] nums) {
         if (nums.length == 1) {
             return nums[0];
@@ -591,7 +760,9 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
         }
         return dp[nums.length - 1];
     }
-  ```
+}
+```
+
 </details>
 
 基于上一种写法，还可以继续优化空间复杂度，只用 2 个 int 记录 i-1 和 i-2 的值。
@@ -602,7 +773,9 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 <details>
   <summary>两个数字</summary>
 
-  ```java
+```java
+class Solution {
+
     public int rob(int[] nums) {
         if (nums.length == 1) {
             return nums[0];
@@ -616,9 +789,10 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
         }
         return last0;
     }
-  ```
-</details>
+}
+```
 
+</details>
 ---
 
 ## [279.完全平方数](https://leetcode.cn/problems/perfect-squares)
@@ -632,15 +806,15 @@ dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程�
 **示例 1：**
 
 > 输入：n = 12  
-> 输出：3   
+> 输出：3
 > 解释：12 = 4 + 4 + 4  
 
 **示例 2：**
 
-> 输入：n = 13   
+> 输入：n = 13
 > 输出：2  
 > 解释：13 = 4 + 9  
- 
+
 **提示：**
 
 - 1 <= n <= 10<sup>4</sup>
@@ -655,7 +829,9 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 <details>
   <summary>动态规划</summary>
 
-  ```java
+```java
+class Solution {
+
     public int numSquares(int n) {
         int[] f = new int[n + 1];
         for (int i = 1; i <= n; i++) {
@@ -667,7 +843,9 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
         }
         return f[n];
     }
-  ```
+}
+```
+
 </details>
 
 **解法二**：BFS
@@ -693,6 +871,8 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
   <summary>BFS</summary>
 
   ```java
+  class Solution {
+
     public int numSquares(int n) {
         Deque<Integer> queue = new LinkedList<>();
         int level = 0;
@@ -718,7 +898,9 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
         }
         return level;
     }
-  ```
+}
+```
+
 </details>
 
 **解法三**：四平方和定理
@@ -730,22 +912,24 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 
 ---
 
-## [300.最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/description)
+## [300.最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
 
 给你一个整数数组 `nums` ，找到其中最长严格递增子序列的长度。
 
-子序列 是由数组派生而来的序列，删除（或不删除）数组中的元素而不改变其余元素的顺序。例如，`[3,6,2,7] `是数组 `[0,3,1,6,2,2,7]` 的子序列。
+子序列 是由数组派生而来的序列，删除（或不删除）数组中的元素而不改变其余元素的顺序。例如，`[3,6,2,7]` 是数组 `[0,3,1,6,2,2,7]` 的子序列。
 
 **解法一** 动态规划
 
-用dp[i]表示子数组nums[0,i]的答案，状态转移方程为`dp[i] = max(..., dp[j])`，其中需要满足`num[i] > nums[j]`。
+用 dp[i] 表示子数组 nums[0,i] 的答案，状态转移方程为 `dp[i] = max(..., dp[j])`，其中需要满足 `num[i] > nums[j]`。
 
 <details>
   <summary>动态规划</summary>
 
-  ```java
+```java
+class Solution {
+
     public int lengthOfLIS(int[] nums) {
         int[] dp = new int[nums.length];
         dp[0] = 1;
@@ -762,7 +946,9 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
         }
         return ans;
     }
-  ```
+}
+```
+
 </details>
 
 **解法二** 贪心 + 二分查找
@@ -773,9 +959,10 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 2. 当nums[i] <= max[len]时，不需要更新长度，找到第一个比nums[i]更小的元素，将它下一个元素替换成nums[i]
 
 <details>
-  <summary>贪心 + 二分查找</summary>
+<summary>贪心 + 二分查找</summary>
 
-  ```java
+```java
+class Solution {
     public int lengthOfLIS(int[] nums) {
         int[] range = new int[nums.length];
         int length = 1;
@@ -799,9 +986,11 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
         }
         return length;
     }
-  ```
-</details>
+}
+```
 
+</details>
+---
 
 ## [322.零钱兑换](https://leetcode.cn/problems/coin-change/description)
 
@@ -847,6 +1036,8 @@ f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 
 **解法二** 回溯
 
 当 amount 的值非常大时，回溯法会超时，不建议用此方法。
+
+---
 
 ## [416.分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum)
 
