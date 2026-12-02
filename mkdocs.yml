@@ -148,7 +148,13 @@ nav:
     - 打包流程: pages/android/6-tools/01-apk-build.md
     - apk的安装: pages/android/6-tools/02-apk-install.md
   - 新特性: 
-    - Android L~O: pages/android/99-new-feature/l~p.md
+    - Android 5.0~8.1: pages/android/99-new-feature/5~8.md
+    - Android 9~11: pages/android/99-new-feature/9~11.md
+    - Android 12~13: pages/android/99-new-feature/12~13.md
+    - Android 14~15: pages/android/99-new-feature/14~15.md
+    - Android 16~17: pages/android/99-new-feature/16~17.md
+
+
     
 - 跨平台技术:
   - 概述: pages/cross-platform/index.md
