@@ -234,7 +234,7 @@ public int trap(int[] height) {
 空间复杂度：O(1)  
 
 <details>
-<summary>代码</summary>
+<summary>逆序双指针</summary>
 
 ```java
 class Solution {
