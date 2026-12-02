@@ -1,10 +1,11 @@
 # Android相关问题
 
 ## Activity相关
+
 1. Activity启动流程  
 2. onSaveInstanceState(), onRestoreInstanceState调用时机  
 3. Activity的启动模式（Launch Mode）和使用场景  
-4. Activity A跳转Activity B，再按返回键，生命周期执行顺序  
+4. Activity A 跳转Activity B，再按返回键，生命周期执行顺序  
 5. 横竖屏切换、HOME键、返回键、锁屏与解锁，跳转透明Activity，启动一个Theme为Dialog的Activity，弹出Dialog的Activity生命周期  
 6. onStart和onResume, onPause和onStop的区别  
 7. Activity之间传递数据的方式Intent是否有大小限制，如果传递数量偏大，有哪些方案  
@@ -36,6 +37,7 @@
 4. 本地广播和全局广播的区别  
 
 ## ContentProvider相关问题
+
 1. 什么是ContentProvider，及其使用场景  
 2. ContentProvider、ContentResolver、ContentObserver之间的关系  
 3. ContentProvider的实现原理  
@@ -48,9 +50,9 @@
 2. 子线程中能不能直接new一个Handler，为什么主线程可以?  
 3. Handler导致的内存泄漏原因以及解决方案?  
 4. 一个线程可以有几个Handler，几个Looper，几个MessageQueue对象?  
-5. Message对象创建方式有哪些，分别有哪些区别?   
-6. Handler有哪些发送消息的方法?    
-7. Handler的post与sendMessage区别和应用场景?   
+5. Message对象创建方式有哪些，分别有哪些区别?  
+6. Handler有哪些发送消息的方法?
+7. Handler的post与sendMessage区别和应用场景?
 8. Handler postDelay后消息队列有什么变化，假设先postDelay 10s，再postDelay 1s，怎么处理这2条消息  
 9. MessageQueue是什么数据结构  
 10. Handler怎么做到一个线程对应一个Looper，如何保证自由一个MessageQueue ThreadLocal在Handler机制中的作用是什么  
@@ -113,6 +115,7 @@
 11. requestDisallowInterceptTouchEvent的调用时机  
 
 ## Binder机制相关问题  
+
 1. Android中进程和线程的关系和区别  
 2. 为何需要进行IPC，多进程通信可能会出现什么问题  
 3. Android中IPC方式有几种，各种方式优缺点  
@@ -132,7 +135,7 @@
 17. Activity的bindService流程  
 18. 不通过AIDL，手动编码来实现Binder通信  
 
-## Window&WindowManager相关问题  
+## Window&WindowManager相关问题
 
 1. 什么是Window  
 2. 什么是WindowManager  
@@ -141,13 +144,15 @@
 5. DecorView什么时候被WindowManager添加到Window中  
 
 ## AMS  
+
 1. ActivityManagerService是什么？什么时候开始初始化？有什么作用？
 2. ActivityThread是什么？ApplicationThread是什么？他们的区别是什么？
-3. Instrumentation是什么？和ActivityThread是什么关系？    
+3. Instrumentation是什么？和ActivityThread是什么关系？
 4. ActivityRecord、TaskRecord、ActivityStack、ActivityStackSupervisor、ProcessRecord之间的关系  
 5. ActivityManager、ActivityManagerService、ActivityManagerNative、ActivityManagerProxy的关系  
 
 ## Fragment相关问题
+
 1. Fragment的生命周期  
 2. Activity与Fragment的通信方式，Fragment之间如何进行通信  
 3. 为什么使用Fragment.setArguments(Bundle)传递参数  
@@ -157,6 +162,7 @@
 7. Fragment嵌套问题
 
 ## WebView相关问题
+
 1. 如何提高WebView的加载速度  
 2. WebView与JS交互手段  
 3. WebView漏洞  
@@ -171,6 +177,7 @@
 6. RecyclerView性能优化  
 
 ## 模块化&组件化  
+
 1. 什么是模块化  
 2. 什么是组件化  
 3. 组件化的优点和方案  
@@ -179,6 +186,7 @@
 6. Application动态加载  
 
 ## 动画相关问题
+
 1. 动画类型  
 2. 补间动画和属性动画的区别  
 3. ObjectAnimator和ValueAnimator的区别  
@@ -198,12 +206,14 @@
 9. 屏幕分辨率适配方案  
 
 ## 性能优化相关问题  
+
 1. 内存优化  
 2. 启动优化  
 3. 布局优化  
 4. 卡顿优化  
 
-## 系统启动相关问题 
+## 系统启动相关问题
+
 1. Android系统启动流程  
 2. SystemServer、ServiceManager、SystemServiceManager的关系  
 3. Zygote进程为什么要交给SystemServer，而是专门设计一个Zygote  

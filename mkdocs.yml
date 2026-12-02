@@ -108,19 +108,21 @@ nav:
     - Android虚拟机: pages/android/1-basic/30-virtual-machine.md
   - 性能:
     - 理论基础: pages/android/2-performance/00-perf.md
+    - 性能优化工具: pages/android/2-performance/00-tools.md
     - 启动优化: pages/android/2-performance/01-startup.md
     - 包大小: pages/android/2-performance/02-apksize.md
     - 图片优化: pages/android/2-performance/03-image.md
     - ANR: pages/android/2-performance/04-anr.md
-    - crash: pages/android/2-performance/05-crash.md
+    - Crash: pages/android/2-performance/05-crash.md
     - 内存优化: pages/android/2-performance/06-memory.md
-    - 性能优化工具: pages/android/2-performance/09-tools.md
+    - 网络优化: pages/android/2-performance/07-network.md
+    - 电量优化: pages/android/2-performance/08-battery.md
     - 热修复: pages/android/2-performance/10-hotfix.md
-    - 插件化: pages/android/2-performance/11-plugins.md
     - 进程保活: pages/android/2-performance/21-keep-alive.md
   - 架构:
     - Jetpack: pages/android/3-arch/0-jetpack.md
     - 组件化: pages/android/3-arch/10-componentization.md
+    - 插件化: pages/android/3-arch/11-plugins.md
   - 三方框架:
     - EventBus: pages/android/4-thirdpart/01-eventbus.md
     - ButterKnife: pages/android/4-thirdpart/02-butterknife.md
@@ -132,10 +134,15 @@ nav:
     - Retrofit: pages/android/4-thirdpart/07-retrofit.md
     - RxJava: pages/android/4-thirdpart/08-rxjava.md
   - Framework:
-    - 源码阅读计划: pages/android/5-framework/00-android-source-code.md
+    - 源码阅读: pages/android/5-framework/00-android-source-code.md
     - 系统启动流程: pages/android/5-framework/01-system-boot.md
-    - Activity的启动流程: pages/android/5-framework/02-activity-source-code.md
+    - Activity的启动流程: pages/android/5-framework/02-activity.md
+    - WMS 与渲染管线: pages/android/5-framework/03-window.md
+    - 包管理机制: pages/android/5-framework/04-package.md
+    - 事件机制: pages/android/5-framework/05-input.md
+    - 渲染机制: pages/android/5-framework/06-render.md
     - Binder通信机制: pages/android/5-framework/09-binder.md
+    - Android虚拟机: pages/android/5-framework/10-art.md
   - 工具与工程:
     - Android打包: pages/android/6-tools/00-tools.md
     - 打包流程: pages/android/6-tools/01-apk-build.md
