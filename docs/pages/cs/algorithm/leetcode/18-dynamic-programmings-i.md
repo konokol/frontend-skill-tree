@@ -482,73 +482,6 @@ class Solution {
 <details>
 ---
 
-## [188.买卖股票的最佳时机 IV](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iv)
-
-难度: 🔴 Hard ⭐️⭐️⭐️⭐️
-
-给你一个整数数组 `prices` 和一个整数 `k` ，其中 `prices[i]` 是某支给定的股票在第 `i` 天的价格。
-
-设计一个算法来计算你所能获取的最大利润。你最多可以完成 `k` 笔交易。也就是说，你最多可以买 `k` 次，卖 `k` 次。
-
-注意：你不能同时参与多笔交易（你必须在再次购买前出售掉之前的股票）。  
-
-**示例 1：**
-
-> 输入：k = 2, prices = [2,4,1]  
-> 输出：2  
-> 解释：在第 1 天 (股票价格 = 2) 的时候买入，在第 2 天 (股票价格 = 4) 的时候卖出，这笔交易所能获得利润 = 4-2 = 2 。  
-
-**示例 2：**
-
-> 输入：k = 2, prices = [3,2,6,5,0,3]  
-> 输出：7  
-> 解释：在第 2 天 (股票价格 = 2) 的时候买入，在第 3 天 (股票价格 = 6) 的时候卖出, 这笔交易所能获得利润 = 6-2 = 4 。
-> 随后，在第 5 天 (股票价格 = 0) 的时候买入，在第 6 天 (股票价格 = 3) 的时候卖出, 这笔交易所能获得利润 = 3-0 = 3 。
-
-**提示：**
-
-- 1 <= k <= 100
-- 1 <= prices.length <= 1000
-- 0 <= prices[i] <= 1000
-
-**解法一** 动态规划
-
-和交易 2 次的解法类似，只不过将 5 个变量改成数组。每天结束后的交易情况，`buy[i]` 表示恰好完成 i 次买入，`sell[i]` 表示恰好完成 i 次卖出，`buy[i]` 的值可以从上一天递推出来，`sell[i]` 的值可以从当天递推出来。
-
-注意：为了防止值被覆盖，`buy[]` 和 `sell[]` 需要倒序遍历。
-
-时间复杂度：O(n * k)  
-空间复杂度：O(k)  
-
-<details>
-<summary>动态规划</summary>
-
-```java
-class Solution {
-    public int maxProfit(int k, int[] prices) {
-        if (prices.length == 0) {
-            return 0;
-        }
-        int[] buy = new int[k + 1];
-        int[] sell = new int[k + 1];
-        for (int i = 0; i <= k; i++) {
-            buy[i] = -prices[0];
-            sell[i] = 0;
-        }
-
-        for (int i = 1; i < prices.length; i++) {
-            for (int j = k; j > 0; j--) {
-                buy[j] = Math.max(buy[j], sell[j - 1] - prices[i]);
-                sell[j] = Math.max(sell[j], buy[j] + prices[i]);
-            }
-        }
-        return sell[k];
-    }
-}
-```
-
-<details>
-
 ## [139.单词拆分](https://leetcode.cn/problems/word-break)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
@@ -674,6 +607,75 @@ class Solution {
   ```
 
 </details>
+---
+
+## [188.买卖股票的最佳时机 IV](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iv)
+
+难度: 🔴 Hard ⭐️⭐️⭐️⭐️
+
+给你一个整数数组 `prices` 和一个整数 `k` ，其中 `prices[i]` 是某支给定的股票在第 `i` 天的价格。
+
+设计一个算法来计算你所能获取的最大利润。你最多可以完成 `k` 笔交易。也就是说，你最多可以买 `k` 次，卖 `k` 次。
+
+注意：你不能同时参与多笔交易（你必须在再次购买前出售掉之前的股票）。  
+
+**示例 1：**
+
+> 输入：k = 2, prices = [2,4,1]  
+> 输出：2  
+> 解释：在第 1 天 (股票价格 = 2) 的时候买入，在第 2 天 (股票价格 = 4) 的时候卖出，这笔交易所能获得利润 = 4-2 = 2 。  
+
+**示例 2：**
+
+> 输入：k = 2, prices = [3,2,6,5,0,3]  
+> 输出：7  
+> 解释：在第 2 天 (股票价格 = 2) 的时候买入，在第 3 天 (股票价格 = 6) 的时候卖出, 这笔交易所能获得利润 = 6-2 = 4 。
+> 随后，在第 5 天 (股票价格 = 0) 的时候买入，在第 6 天 (股票价格 = 3) 的时候卖出, 这笔交易所能获得利润 = 3-0 = 3 。
+
+**提示：**
+
+- 1 <= k <= 100
+- 1 <= prices.length <= 1000
+- 0 <= prices[i] <= 1000
+
+**解法一** 动态规划
+
+和交易 2 次的解法类似，只不过将 5 个变量改成数组。每天结束后的交易情况，`buy[i]` 表示恰好完成 i 次买入，`sell[i]` 表示恰好完成 i 次卖出，`buy[i]` 的值可以从上一天递推出来，`sell[i]` 的值可以从当天递推出来。
+
+注意：为了防止值被覆盖，`buy[]` 和 `sell[]` 需要倒序遍历。
+
+时间复杂度：O(n * k)  
+空间复杂度：O(k)  
+
+<details>
+<summary>动态规划</summary>
+
+```java
+class Solution {
+    public int maxProfit(int k, int[] prices) {
+        if (prices.length == 0) {
+            return 0;
+        }
+        int[] buy = new int[k + 1];
+        int[] sell = new int[k + 1];
+        for (int i = 0; i <= k; i++) {
+            buy[i] = -prices[0];
+            sell[i] = 0;
+        }
+
+        for (int i = 1; i < prices.length; i++) {
+            for (int j = k; j > 0; j--) {
+                buy[j] = Math.max(buy[j], sell[j - 1] - prices[i]);
+                sell[j] = Math.max(sell[j], buy[j] + prices[i]);
+            }
+        }
+        return sell[k];
+    }
+}
+```
+
+<details>
+
 ---
 
 ## [198.打家劫舍](https://leetcode.cn/problems/house-robber)

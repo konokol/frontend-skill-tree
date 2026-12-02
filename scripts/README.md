@@ -67,6 +67,30 @@ mkdocs gh-deploy
 
 以下命令均在项目根目录执行。
 
+### 拉取 LeetCode 题目
+
+输入题号并在终端预览项目格式的 Markdown：
+
+```bash
+python scripts/leetcode.py 1
+```
+
+将题目按题号插入 `leetcode` 目录下已有的分类文件：
+
+```bash
+python scripts/leetcode.py 1 --output 01-array.md
+```
+
+脚本会获取中文标题、官方难度、题目描述、示例和提示，并生成留空的解题思路与代码块。随后在目标文件中手动填写解法和粘贴代码即可。
+
+默认代码语言为 Java，星级按照官方难度设置为 1 至 4 星，也可以手动指定：
+
+```bash
+python scripts/leetcode.py 1 --output 01-array.md --language kotlin --stars 2
+```
+
+脚本会自动找到正确的题号位置；如果目标文件已经存在同一道题，则停止写入，避免重复添加。
+
 ### 生成 MkDocs 导航
 
 扫描 `docs/pages` 并重新生成 `mkdocs.yml` 中的导航：
