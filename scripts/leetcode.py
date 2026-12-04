@@ -41,6 +41,9 @@ DIFFICULTY_STYLE = {
     "HARD": ("Hard", "🔴", 4),
 }
 SUPERSCRIPT_TRANSLATION = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
+EXAMPLE_START = "\x00EXAMPLE_START\x00"
+EXAMPLE_END = "\x00EXAMPLE_END\x00"
+MARKDOWN_LINE_BREAK = "  "
 
 
 class LeetCodeError(RuntimeError):
@@ -60,6 +63,7 @@ class ProjectHTMLParser(HTMLParser):
         self.table_rows: list[list[str]] | None = None
         self.table_row: list[str] | None = None
         self.table_cell: list[str] | None = None
+        self.div_stack: list[bool] = []
 
     def _target(self) -> list[str]:
         if self.pre_parts is not None:
@@ -109,7 +113,14 @@ class ProjectHTMLParser(HTMLParser):
             self.table_row = []
         elif tag in {"th", "td"} and self.table_row is not None:
             self.table_cell = []
-        elif tag in {"p", "div"}:
+        elif tag == "div":
+            classes = (attributes.get("class") or "").split()
+            is_example = "example-block" in classes
+            self.div_stack.append(is_example)
+            self._ensure_newlines(2)
+            if is_example:
+                self._append(f"{EXAMPLE_START}\n")
+        elif tag == "p":
             self._ensure_newlines(2)
         elif tag == "br":
             self._append("\n")
@@ -151,8 +162,8 @@ class ProjectHTMLParser(HTMLParser):
         if tag == "pre" and self.pre_parts is not None:
             content = "".join(self.pre_parts).strip()
             self.pre_parts = None
-            lines = content.splitlines()
-            quoted = "\n".join(f"> {line.rstrip()}  " if line else ">" for line in lines)
+            lines = [line.rstrip() for line in content.splitlines() if line.strip()]
+            quoted = "\n".join(f"> {line}{MARKDOWN_LINE_BREAK}" for line in lines)
             self.parts.append(f"{quoted}\n\n")
         elif tag in {"th", "td"} and self.table_cell is not None:
             if self.table_row is not None:
@@ -171,7 +182,13 @@ class ProjectHTMLParser(HTMLParser):
                 rendered = ["| " + " | ".join(row) + " |" for row in normalized]
                 rendered.insert(1, "| " + " | ".join(["---"] * width) + " |")
                 self.parts.append("\n".join(rendered) + "\n\n")
-        elif tag in {"p", "div"}:
+        elif tag == "div":
+            is_example = self.div_stack.pop() if self.div_stack else False
+            if is_example:
+                self._ensure_newlines(1)
+                self._append(EXAMPLE_END)
+            self._ensure_newlines(2)
+        elif tag == "p":
             self._ensure_newlines(2)
         elif tag in {"strong", "b"}:
             self._close_inline("**")
@@ -207,6 +224,17 @@ class ProjectHTMLParser(HTMLParser):
         result = re.sub(r"(\S\*\*)(?=[_`])", r"\1 ", result)
         result = re.sub(r"(\*\*(?:输入|输出|解释)：\*\*)(?=\S)", r"\1 ", result)
         result = re.sub(
+            rf"{re.escape(EXAMPLE_START)}\n?(.*?){re.escape(EXAMPLE_END)}",
+            self._quote_example,
+            result,
+            flags=re.DOTALL,
+        )
+        result = re.sub(
+            r"(?m)^(?!>\s)(\*\*(?:输入|输出|解释)[：:]\*\*.*)$",
+            r"> \1  ",
+            result,
+        )
+        result = re.sub(
             r"`([^`\n]+)`",
             lambda match: "`"
             + re.sub(
@@ -219,6 +247,17 @@ class ProjectHTMLParser(HTMLParser):
         )
         result = re.sub(r"\n{3,}", "\n\n", result)
         return result.strip()
+
+    @staticmethod
+    def _quote_example(match: re.Match[str]) -> str:
+        lines = [line.rstrip() for line in match.group(1).strip().splitlines() if line.strip()]
+        quoted = []
+        for line in lines:
+            if line.startswith(">"):
+                quoted.append(f"{line}{MARKDOWN_LINE_BREAK}")
+            else:
+                quoted.append(f"> {line}{MARKDOWN_LINE_BREAK}")
+        return "\n".join(quoted)
 
 
 def graphql(session: requests.Session, query: str, variables: dict[str, Any]) -> dict[str, Any]:
@@ -301,8 +340,8 @@ def build_markdown(question: dict[str, Any], language: str, stars: int | None) -
 
 <!-- 在此填写解题思路 -->
 
-时间复杂度：  
-空间复杂度：  
+时间复杂度：O(?){MARKDOWN_LINE_BREAK}
+空间复杂度：O(?){MARKDOWN_LINE_BREAK}
 
 <details>
 <summary>代码</summary>
@@ -353,14 +392,19 @@ def insert_markdown(
         content = (
             original[: following.start()]
             + block
-            + "\n\n---\n\n"
+            + "\n---\n\n"
             + original[following.start() :]
         )
         path.write_text(content, encoding="utf-8")
         return
 
-    separator = "" if original.endswith("\n\n") else "\n" if original.endswith("\n") else "\n\n"
-    path.write_text(f"{original}{separator}{markdown}", encoding="utf-8")
+    original = original.rstrip()
+    if original.endswith("---"):
+        block = markdown.removeprefix("---\n\n")
+        content = f"{original}\n\n{block}"
+    else:
+        content = f"{original}\n{markdown}"
+    path.write_text(content, encoding="utf-8")
 
 
 def positive_question_id(value: str) -> str:

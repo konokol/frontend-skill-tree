@@ -1,5 +1,96 @@
 # 图论
 
+## [130. 被围绕的区域](https://leetcode.cn/problems/surrounded-regions)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+给你一个 `m x n` 的矩阵 `board` ，由若干字符 `'X'` 和 `'O'` 组成，**捕获** 所有 **被围绕的区域**：
+
+- **连接：**一个单元格与水平或垂直方向上相邻的单元格连接。
+- **区域：连接所有** `'O'` 的单元格来形成一个区域。
+- **围绕：**如果一个区域中的所有 `'O'` 单元格都不在棋盘的边缘，则该区域被包围。这样的区域 **完全** 被 `'X'` 单元格包围。
+
+通过 **原地** 将输入矩阵中的所有 `'O'` 替换为 `'X'` 来 **捕获被围绕的区域**。你不需要返回任何值。
+
+**示例 1：**
+
+> **输入：** board = [['X','X','X','X'],['X','O','O','X'],['X','X','O','X'],['X','O','X','X']]  
+> **输出：** [['X','X','X','X'],['X','X','X','X'],['X','X','X','X'],['X','O','X','X']]  
+> **解释：**  
+> ![图片](https://pic.leetcode.cn/1718167191-XNjUTG-image.png)  
+> 在上图中，底部的区域没有被捕获，因为它在 board 的边缘并且不能被围绕。  
+
+**示例 2：**
+
+> **输入：** board = [['X']]  
+> **输出：** [['X']]  
+
+**提示：**
+
+- `m == board.length`
+- `n == board[i].length`
+- `1 <= m, n <= 200`
+- `board[i][j]` 为 `'X'` 或 `'O'`
+
+**解法一** 深度遍历
+
+反向思维，既然能延伸到边缘的 O 区域是不能被包围的，那么从矩阵四条边的 O 触发，深度遍历，将能访问到的 O 都标记成 Y。访问完之后，所有被标记成 Y 的区域都应该保留成 O，是 O 的位置都是被包围的应该改成 X，直接遍历即可。
+
+时间复杂度：O(mn)  
+空间复杂度：O(mn)  
+
+<details>
+<summary>深度遍历</summary>
+
+```java
+class Solution {
+    public void solve(char[][] board) {
+        int m = board.length;
+        int n = board[0].length;
+        
+        for (int i = 0; i < m; i++) {
+            dfs(board, i, 0); // left
+            dfs(board, i, n - 1); // right
+        }
+        for (int j = 0; j < n; j++) {
+            dfs(board, 0, j); // top
+            dfs(board, m - 1, j); // bottom
+        }
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (board[i][j] == 'Y') {
+                    board[i][j] = 'O';
+                } else if (board[i][j] == 'O') {
+                    board[i][j] = 'X';
+                }
+            }
+        }
+    }
+
+    private void dfs(char[][] board, int r, int c) {
+        if (r < 0 || c < 0 || r >= board.length || c >= board[0].length) {
+            return;
+        }
+        if (board[r][c] != 'O') {
+            return;
+        }
+        board[r][c] = 'Y';
+        dfs(board, r - 1, c);
+        dfs(board, r, c - 1);
+        dfs(board, r + 1, c);
+        dfs(board, r, c + 1);
+    }
+}
+```
+
+</details>
+
+**解法二** 广度优先遍历
+
+思路和解法一一样，只是广度优先遍历的时候不用递归，用栈。
+
+---
+
 ## [200.岛屿数量](https://leetcode.cn/problems/number-of-islands)
 
 难度: 🟡 Medium ⭐️⭐️
