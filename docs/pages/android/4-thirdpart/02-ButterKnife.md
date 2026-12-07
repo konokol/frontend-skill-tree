@@ -135,7 +135,7 @@ public class FancyFragment_ViewBinding implements Unbinder {
 
  这个FancyFragment_ViewBinding类是怎么生成的呢？毫无疑问肯定是根据注解生成的了，具体怎么生成，以后有时间在看源码。  
 
-## 3. 总结
+## 总结
 
 经过上面的分析，整个ButterKnife的原理也就清晰了。编译时，对有注解的target类生成_ViewBinding类，这个类的属性中保存了target对象，构造方法中，通过调用findViewById找到View，并给target类有注解的View赋值。
 

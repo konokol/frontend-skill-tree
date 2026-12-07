@@ -9,6 +9,7 @@
 - Drawees 设计允许多种方式处理图片的呈现
 
 ## ImagePipeline
+
 ### 加载图像流程
 
 1. 检查内存缓存，如有，返回
@@ -20,14 +21,22 @@
 ### 缓存
 
 #### 1. Bitmap缓存
+
 Bitmap缓存存储Bitmap对象，这些Bitmap对象可以立刻用来显示或者用于后处理
+
 在5.0以下系统，Bitmap缓存位于ashmem，这样Bitmap对象的创建和释放将不会引发GC，更少的GC会使你的APP运行得更加流畅。
+
 5.0及其以上系统，相比之下，内存管理有了很大改进，所以Bitmap缓存直接位于Java的heap上。
+
 当应用在后台运行时，该内存会被清空。
+
 #### 2. 未解码图片的内存缓存
+
 这个缓存存储的是原始压缩格式的图片。从该缓存取到的图片在使用之前，需要先进行解码。
 如果有调整大小，旋转，或者WebP编码转换工作需要完成，这些工作会在解码之前进行。
+
 #### 3. 磁盘缓存
+
 和未解码的内存缓存相似，磁盘缓存存储的是未解码的原始压缩格式的图片，在使用之前同样需要经过解码等处理。
 和磁盘缓存不一样，APP在后台时，内容是不会被清空的。即使关机也不会。用户可以随时用系统的设置菜单中进行清空缓存操作。
 
@@ -41,12 +50,21 @@ Bitmap缓存存储Bitmap对象，这些Bitmap对象可以立刻用来显示或�
 ### Glide，Picasso和Fresco比较
 
 #### Glide与Picasso的区别
- Glide.with(context).load(url).into(imageview);
+
+```java
+Glide.with(context)
+    .load(url)
+    .into(imageview);
+```
+
 1. 优于Fresco，默认使用RGB_565，比ARGB_8888更省内存；
 2. Glide缓存ImageView大小的图，Picasso缓存全尺寸的；
 3. Glide支持Gif图加载
 4. 自带二级缓存；
 
-*参考*</br>
-[Fresco](https://www.fresco-cn.org/docs/intro-image-pipeline.html)</br>
+---
+
+*参考*  
+
+[Fresco](https://www.fresco-cn.org/docs/intro-image-pipeline.html)  
 [Android图片加载框架比较----Glide,Picasso,Fresco](http://blog.csdn.net/hong_geek/article/details/49849339)
