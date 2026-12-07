@@ -59,7 +59,7 @@ class Solution {
 </details>
 ---
 
-## [33.搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array)
+## [33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
 
@@ -280,7 +280,7 @@ class Solution {
 </details>
 ---
 
-## [88.合并2个有序数组](https://leetcode.cn/problems/merge-sorted-array/description)
+## [88. 合并2个有序数组](https://leetcode.cn/problems/merge-sorted-array/description)
 
 难度: 🟢 Easy ⭐️
 
@@ -773,3 +773,4 @@ class Solution {
 ```
 
 </details>
+---
