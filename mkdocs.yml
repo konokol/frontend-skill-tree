@@ -40,9 +40,9 @@ nav:
     - 结构型模式: pages/java/6-design-pattern/02-structural-pattern.md
     - 行为型模式: pages/java/6-design-pattern/03-behavioral-pattern.md
   - JVM:
-    - 内存模型: pages/java/5-jvm/00-java-memory-model.md
-    - 类加载: pages/java/5-jvm/01-classload.md
-    - 垃圾回收(GC): pages/java/5-jvm/02-gc.md
+    - 内存模型: pages/java/5-jvm/00-jmm.md
+    - 垃圾回收(GC): pages/java/5-jvm/01-gc.md
+    - 类加载: pages/java/5-jvm/02-classload.md
   - Java各版本新特性:
     - Java 8 流: pages/java/99-new-features/stream.md
     - Java 8 Lambda表达式: pages/java/99-new-features/lambda.md
