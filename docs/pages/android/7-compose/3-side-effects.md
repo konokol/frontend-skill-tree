@@ -2,7 +2,7 @@
 
 ## 为什么需要副作用 API？（对比 React 的 useEffect 依赖数组）
 
-## 五大核心副作用场景速查表
+## 五大核心副作用场景
 
 - LaunchedEffect：协程任务（网络请求、动画触发、Snackbar 弹出）。
 - DisposableEffect：资源清理（BroadcastReceiver 注册/销毁、LifecycleObserver 绑定）。

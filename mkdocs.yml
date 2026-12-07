@@ -147,6 +147,13 @@ nav:
     - Android打包: pages/android/6-tools/00-tools.md
     - 打包流程: pages/android/6-tools/01-apk-build.md
     - apk的安装: pages/android/6-tools/02-apk-install.md
+  - Compose:
+    - 核心概念: pages/android/7-compose/1-concepts.md
+    - 状态与重组机制: pages/android/7-compose/2.state-recomposition.md
+    - 副作用: pages/android/7-compose/3-side-effects.md
+    - 布局、修饰符与列表: pages/android/7-compose/4-layout-system.md
+    - 编译期与底层架构: pages/android/7-compose/5-internals-performance.md
+    - 混合开发与渐进式迁移: pages/android/7-compose/6-interoperability.md
   - 新特性: 
     - Android 5.0~8.1: pages/android/99-new-feature/5~8.md
     - Android 9~11: pages/android/99-new-feature/9~11.md
