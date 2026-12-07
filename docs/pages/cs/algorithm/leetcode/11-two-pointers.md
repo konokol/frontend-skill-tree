@@ -229,7 +229,33 @@ for (int i = 0; i < k; i++) {
 - `0 <= nums[i] <= 50`
 - `0 <= val <= 100`
 
-**解法一** 快慢指针
+**解法一** 暴力解法
+
+[不推荐] 直接2层循环，遇到重复的元素，把后面的元素都覆盖到前面。
+
+<details>
+  <summary>暴力遍历</summary>
+  
+  ```java
+    public int removeElement(int[] nums, int val) {
+        int k = 0;
+        for (int i = 0; i < nums.length - k;) {
+            if (nums[i] != val) {
+                i++;
+                continue;
+            }
+            k++;
+            for (int j = i; j < nums.length - 1; j++) {
+                nums[j] = nums[j + 1];
+            }
+        }
+        return nums.length - k;
+    }
+  ```
+
+</details>
+
+**解法二** 快慢指针
 
 快慢指针，遇到和 val 相同的元素，快指针移动，否则慢指针移动。
 
@@ -258,7 +284,7 @@ class Solution {
 
 </details>
 
-**解法二** 左右指针
+**解法三** 左右指针
 
 由于题目中说可以改变数组的顺序，可以使用左右指针。
 
