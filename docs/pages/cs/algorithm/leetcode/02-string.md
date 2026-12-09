@@ -106,6 +106,151 @@ c:  [5,5]
 </details>
 ---
 
+## [14. 最长公共前缀](https://leetcode.cn/problems/longest-common-prefix)
+
+难度: 🟢 Easy ⭐⭐
+
+编写一个函数来查找字符串数组中的最长公共前缀。
+
+如果不存在公共前缀，返回空字符串 `""`。
+
+**示例 1：**
+
+> **输入：** strs = ["flower","flow","flight"]  
+> **输出：** "fl"  
+
+**示例 2：**
+
+> **输入：** strs = ["dog","racecar","car"]  
+> **输出：** ""  
+> **解释：** 输入不存在公共前缀。  
+
+**提示：**
+
+- `1 <= strs.length <= 200`
+- `0 <= strs[i].length <= 200`
+- `strs[i]` 如果非空，则仅由小写英文字母组成
+
+**解法一** 纵向扫描
+
+对所有的字符串逐字符扫描，遇到不同的字符或者某个字串结束之后结束。
+
+[1](https://assets.leetcode.cn/solution-static/14/14_fig2.png?x-oss-process=image%2Fformat%2Cwebp)
+
+时间复杂度：O(mn)  
+空间复杂度：O(1)  
+
+<details>
+<summary>纵向扫描</summary>
+
+```java
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        String base = strs[0];
+        for (int end = 0; end < base.length(); end++) {
+            char c = base.charAt(end);
+            for (int i = 1; i < strs.length; i++) {
+                if (end >= strs[i].length() || strs[i].charAt(end) != c) {
+                    return base.substring(0, end);
+                }
+            }
+        }
+        return base;
+    }
+}
+```
+
+</details>
+
+**解法二** 横向扫描
+
+将字符串两两互相比较，计算出最长前缀的长度，不断压缩。中间过程如果是 0 了，直接返回空串。
+
+时间复杂度：O(mn)  
+空间复杂度：O(1)  
+
+<details>
+<summary>纵向扫描</summary>
+
+```java
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        int length = strs[0].length();
+        for (int i = 1; i < strs.length; i++) {
+            if (length == 0) {
+                return "";
+            } else {
+                length = commonPrefix(strs[i - 1], strs[i], length);
+            }
+        }
+        return strs[0].substring(0, length);
+    }
+
+    private int commonPrefix(String s, String t, int max) {
+        if (s.length() > t.length()) {
+            return commonPrefix(t, s, max);
+        }
+        int index = 0;
+        max = Math.min(max, s.length());
+        while (index < max && s.charAt(index) == t.charAt(index)) {
+            index++;
+        }
+        return index;
+    }
+}
+```
+
+</details>
+
+**解法三** 分治
+
+直接将字符串分成两段，逐步递归比较。
+
+时间复杂度：O(m·n·logn)  
+空间复杂度：O(logn)  
+
+<details>
+<summary>分治</summary>
+
+```java
+class Solution {
+
+    public String longestCommonPrefix(String[] strs) {
+        int length = longestCommonPrefix(strs, 0, strs.length - 1);
+        if (length == 0) {
+            return "";
+        }
+        return strs[0].substring(0, length);
+    }
+
+    public int longestCommonPrefix(String[] strs, int start, int end) {
+        if (start == end) {
+            return strs[start].length();
+        }
+        int mid = start + (end - start) / 2;
+        int left = longestCommonPrefix(strs, start, mid);
+        int right = longestCommonPrefix(strs, mid + 1, end);
+        return commonPrefix(strs[start], strs[end], Math.min(left, right));
+    }
+
+    private int commonPrefix(String s, String t, int max) {
+        if (s.length() > t.length()) {
+            return commonPrefix(t, s, max);
+        }
+        int index = 0;
+        max = Math.min(max, s.length());
+        while (index < max && s.charAt(index) == t.charAt(index)) {
+            index++;
+        }
+        return index;
+    }
+}
+```
+
+</details>
+
+---
+
 ## [76. 最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring)
 
 难度: 🔴 Hard ⭐⭐⭐⭐
