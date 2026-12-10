@@ -91,6 +91,148 @@ class Solution {
 
 ---
 
+## [133. 克隆图](https://leetcode.cn/problems/clone-graph)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+给你无向 **[连通](https://baike.baidu.com/item/连通图/6460995?fr=aladdin)**图中一个节点的引用，请你返回该图的 [**深拷贝**](https://baike.baidu.com/item/深拷贝/22785317?fr=aladdin)（克隆）。
+
+图中的每个节点都包含它的值 `val`（`int`） 和其邻居的列表（`list[Node]`）。
+
+>
+```java
+class Node {  
+    public int val;  
+    public List<Node> neighbors;  
+}  
+```
+>
+
+**测试用例格式：**
+
+简单起见，每个节点的值都和它的索引相同。例如，第一个节点值为 1（`val = 1`），第二个节点值为 2（`val = 2`），以此类推。该图在测试用例中使用邻接列表表示。
+
+**邻接列表** 是用于表示有限图的无序列表的集合。每个列表都描述了图中节点的邻居集。
+
+给定节点将始终是图中的第一个节点（值为 1）。你必须将 **给定节点的拷贝** 作为对克隆图的引用返回。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/01/133_clone_graph_question.png)
+
+> **输入：** adjList = [[2,4],[1,3],[2,4],[1,3]]  
+> **输出：** [[2,4],[1,3],[2,4],[1,3]]  
+> **解释：**  
+> 图中有 4 个节点。  
+> 节点 1 的值是 1，它有两个邻居：节点 2 和 4 。  
+> 节点 2 的值是 2，它有两个邻居：节点 1 和 3 。  
+> 节点 3 的值是 3，它有两个邻居：节点 2 和 4 。  
+> 节点 4 的值是 4，它有两个邻居：节点 1 和 3 。  
+
+**示例 2：**
+
+![图片](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/02/01/graph.png)
+
+> **输入：** adjList = [[]]  
+> **输出：** [[]]  
+> **解释：** 输入包含一个空列表。该图仅仅只有一个值为 1 的节点，它没有任何邻居。  
+
+**示例 3：**
+
+> **输入：** adjList = []  
+> **输出：** []  
+> **解释：** 这个图是空的，它不含任何节点。  
+
+**提示：**
+
+- 这张图中的节点数在 `[0, 100]` 之间。
+- `1 <= Node.val <= 100`
+- 每个节点值 `Node.val` 都是唯一的，
+- 图中没有重复的边，也没有自环。
+- 图是连通图，你可以从给定节点访问到所有节点。
+
+**解法一** 深度优先遍历
+
+思路和随机链表的复制一样，也是通过用哈希表把源节点和拷贝节点存起来，递归复制。
+
+时间复杂度：O(N + E)，N 表示边的数量  
+空间复杂度：O(N)  
+
+<details>
+<summary>深度优先遍历</summary>
+
+```java
+class Solution {
+
+    private Map<Node, Node> cache = new HashMap<>();
+
+    public Node cloneGraph(Node node) {
+        if (node == null) {
+            return null;
+        }
+        if (cache.containsKey(node)) {
+            return cache.get(node);
+        }
+        Node root = new Node(node.val);
+        cache.put(node, root);
+        for (Node neighbor: node.neighbors) {
+            root.neighbors.add(cloneGraph(neighbor));
+        }
+        return root;
+    }
+}
+```
+
+</details>
+
+**解法一** 广度优先遍历
+
+广度遍历和深度遍历的思路一样，只不过遍历的时候用队列，遍历每个节点后，如果发现它的邻接节点没访问过，入队。
+
+时间复杂度：O(N + E)，N 表示边的数量  
+空间复杂度：O(N)  
+
+<details>
+<summary>广度优先遍历</summary>
+
+```java
+class Solution {
+
+    public Node cloneGraph(Node node) {
+        
+        if (node == null) {
+            return null;
+        }
+        Map<Node, Node> cache = new HashMap<>();
+        Queue<Node> queue = new LinkedList<>();
+        Node root = new Node(node.val);
+        cache.put(node, root);
+        queue.offer(node);
+        while (!queue.isEmpty()) {
+            Node n = queue.poll();
+            Node copy = cache.get(n);
+            for (Node neighbor : n.neighbors) {
+                Node copyNeighbor;
+                if (!cache.containsKey(neighbor)) {
+                    copyNeighbor = new Node(neighbor.val);
+                    cache.put(neighbor, copyNeighbor);
+                    queue.offer(neighbor);
+                } else {
+                    copyNeighbor = cache.get(neighbor);
+                }
+                copy.neighbors.add(copyNeighbor);
+            }
+        }
+        return root;
+        
+    }
+}
+```
+
+</details>
+
+---
+
 ## [200.岛屿数量](https://leetcode.cn/problems/number-of-islands)
 
 难度: 🟡 Medium ⭐️⭐️

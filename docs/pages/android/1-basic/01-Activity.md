@@ -42,7 +42,6 @@ Activity是Android的四大组件之一，也是唯一可以和用户直接交�
 
    onStop时，Activity对用户就已经不可见了，已经完全进入后台了。在onStop时，应当释放一些对用户不可见时无用的资源，比如停止动画，将精确定位切换成粗略定位。在onStop中，还可以执行一些CPU密集型的关闭操作，如读写数据库。
 
-
 - **onDestroy**
 
    onDestroy是Activity被销毁时执行的生命周期方法，不论是主动结束Activity还是异常情况下Activity被销毁，都会走到这个方法。
@@ -50,7 +49,6 @@ Activity是Android的四大组件之一，也是唯一可以和用户直接交�
 - **onRestart**
 
    当从Activity离开，走完onStop后，如果再次返回到当前Activity，则会走到onRestart。
-
 
 ### 异常生命周期
 
@@ -173,10 +171,9 @@ Action指定了操作行为，Intent中有一些默认的行为，比如android.
 
 datta和action的匹配规则一样。data中可以指定启动的uri匹配规则，以及mineType。
 
-
 ## Activity的启动流程
 
-参考[Activity启动流程源码](../5-framework/02-activity-source-code.md)
+参考[Activity启动流程源码](../5-framework/02-activity.md)
 
 ## *参考*
 
