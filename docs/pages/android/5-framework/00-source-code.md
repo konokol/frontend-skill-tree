@@ -5,6 +5,8 @@
 [XRef Android](https://xrefandroid.com)  
 [Android Open Source Project](https://source.android.google.cn/)  
 [android.googlesource.com](https://android.googlesource.com/platform/frameworks/base)  
+[aosp-mirror-neo](https://github.com/aosp-mirror-neo)  
+[msft-mirror-aosp](https://github.com/msft-mirror-aosp/platform.frameworks.base)  
 
 ## 阅读的深度
 
@@ -30,7 +32,7 @@
 
 ## 阅读顺序
 
-1、应用启动流程  
+1、系统启动流程  
 2、Activity的启动流程与生命周期管理  
 3、Window的机制  
 4、View的工作流程与事件体系  

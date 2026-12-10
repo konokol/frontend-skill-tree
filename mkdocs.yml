@@ -134,7 +134,7 @@ nav:
     - Retrofit: pages/android/4-thirdpart/07-retrofit.md
     - RxJava: pages/android/4-thirdpart/08-rxjava.md
   - Framework:
-    - 源码阅读: pages/android/5-framework/00-android-source-code.md
+    - 源码阅读: pages/android/5-framework/00-source-code.md
     - 系统启动流程: pages/android/5-framework/01-system-boot.md
     - Activity的启动流程: pages/android/5-framework/02-activity.md
     - WMS 与渲染管线: pages/android/5-framework/03-window.md
