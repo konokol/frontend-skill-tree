@@ -8,6 +8,14 @@ Activity 的启动涉及到 **发起方 APP**、**system_server**、**Zygote进�
 
 ![启动流程](../../../img/activity-launch.jpg)
 
+### 架构演进总览
+
+- **Android 9**：引入 **`ClientTransaction` 事务模型**，收口 `IApplicationThread` 几十个零散接口为统一的 `scheduleTransaction`，减少 Binder 通信频次，并在客户端通过 `TransactionExecutor` 状态机自动补全缺失生命周期。
+- **Android 10**：将 Activity 及容器调度从臃肿的 AMS 剥离至 **`ATMS`（ActivityTaskManagerService）**，归入 `com.android.server.wm` 包下，隔离全局锁竞争。
+- **Android 11 / 12**：废弃双层平行树与桥接类，合并为单一的 **`WindowContainer` 树**（`ActivityStack` 与 `TaskRecord` 合并为 `Task`）。
+- **Android 12L / 13+**：为支持折叠屏平行视界（Activity Embedding），在 `Task` 下引入 **`TaskFragment` 并发容器**（取代早期 `ActivityStack` 的调度职责），允许同 Task 左右两屏同时处于 `RESUMED`；同时将过渡动画下放至 `SystemUI` 进程（**Shell Transitions**），启动屏升级为标准化 **`SplashScreen`**。
+- **Android 14 / 15+**：将后台启动限制（BAL）独立重构为 **`BackgroundActivityStartController`**，收紧 `PendingIntent` 后台拉起授权。
+
 ### 客户端发起请求
 
 **【1】APP 进程：Context 中发起请求。**

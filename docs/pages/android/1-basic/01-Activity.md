@@ -2,77 +2,117 @@
 
 ## 基本概念
 
-Activity是Android的四大组件之一，也是唯一可以和用户直接交互的组件，它承载着和用户交互的界面，每个Activity都附着在一个全屏或者非全屏的窗口上。Activity充当了应用于用户的入口点，用户与应用交互时，都是直接和Activity打交道。
+Activity 是 Android 四大组件之一，也是唯一可以直接与用户交互的组件。每个 Activity 都附着在一个全屏或非全屏窗口上，承载应用的交互界面。
 
-传统桌面的应用与用户互动往往是通过唯一的入口，移动端交互则不同，从一个应用中，可以很容易进到另一个应用的任何一个页面而无需启动整个应用，这个打开的页面就是一个单独的Activity。
-
-一个应用中可以有多个Activity，这些Activity都需要在AndroidManifest文件中注册，多个Activity协同工作共同完成和用户的交互，但是不同的Activity之间也具有极弱的关联关系。不同的Activity通过Intent交互，从一个Activity启动另一个Activity，只需要通过Intent传入类名即可，甚至隐式启动Activity时，类名也不需要。
+一个应用中可以有多个 Activity，这些 Activity 都需要在 `AndroidManifest.xml` 中注册。多个 Activity 协同完成与用户的交互，但彼此之间关联较弱。不同的 Activity 通过 `Intent` 交互：显式启动时传入目标类名，隐式启动时甚至不需要指定类名。
 
 ## 生命周期
 
 ### 正常生命周期
 
-![Activity生命周期](../../../img/activity_lifecycle.png)
+![Activity 生命周期](../../../img/activity-lifecycle.png)
 
-- **onCreate**
+- **`onCreate()`**  
+   `onCreate()` 是生命周期的第一个方法，每个 Activity 实例只会调用一次，一般用于执行初始化工作。  
+   它接收一个 `Bundle` 参数。如果 Activity 是销毁后重建，`Bundle` 中会保存部分上次销毁时的数据，可用于恢复状态。  
 
-   onCreate是生命周期的第一个方法，每个Activity对象只会调用一次onCreate，一般会在onCreate中做一些初始化相关的工作。
+- **`onStart()`**  
+   `onStart()` 在 Activity 即将进入前台、向用户可见时调用，标志着“可见生命周期”的开始。  
+   此时界面还无法响应用户交互，从源码来看，`ViewRootImpl` 挂载与首帧渲染要到 `onResume()` 阶段才会触发。  
+   正常启动时，系统会紧接着执行 `onResume()`，因此 `onStart()` 必须快速完成，不能执行耗时操作，以免拖慢首帧显示。  
 
-   onCreate参数中有一个Bundle参数，如果Activity是被销毁重建的，则Bundle中会存有一些上次被销毁时的数据，重建时可以利用这些数据做一些恢复工作。
+- **`onResume()`**  
+   进入 `onResume()` 后，Activity 位于前台栈顶并可与用户交互。  
+   只要没有发生页面跳转、弹窗遮挡或应用退到后台，它就会保持在该状态。多窗口模式下存在版本差异：
+    - Android 7.0～9：遵循“单 Resume 原则”，分屏时只有获得焦点的窗口处于 `onResume()`，另一个完全可见但无焦点的窗口处于 `onPause()`。
+    - Android 10 及以上：引入 Multi-Resume，多窗口下所有可见的栈顶 Activity 都可同时处于 `onResume()`，但同一时刻仍只有一个窗口拥有输入焦点。焦点切换时，系统会回调 `onTopResumedActivityChanged(boolean)`，常用于相机、麦克风等独占资源的互斥控制。
 
-- **onStart**
+- **`onPause()`**  
+   `onPause()` 表示 Activity 失去交互能力，例如失去焦点或即将被部分遮挡。该阶段适合执行轻量级资源释放工作，如注销传感器监听、暂停动画等。  
+   启动新 Activity 时，必须等待原页面的 `onPause()` 执行完毕，新页面的创建与 `onResume()` 才会继续推进；ATMS 还设有 500 ms 的超时兜底。因此不能在 `onPause()` 中执行网络请求、大规模数据库读写等耗时操作。  
+   页面是否继续进入 `onStop()`，取决于它是否完全不可见：  
+    - 覆盖透明主题或对话框样式（`Theme.Dialog`）的新 Activity 时，原 Activity 虽然失去焦点并进入 `onPause()`，但画面仍然可见，因此不会触发 `onStop()`。
+    - 普通 `Dialog` 或 `PopupWindow` 属于当前 Activity 的子窗口，不会触发 Activity 的 `onPause()`；生命周期仍停留在 `onResume()`，仅回调 `onWindowFocusChanged(false)`。
 
-   onStart是用户即将进入前台时调用的方法，此时Activity已经对用户可见了，但是还不能交互。onStart会快速的走完，接着马上走onResume，Activity不会一直停在onStart不动，因此不可以在onStart中做特别耗时的操作。
+- **`onStop()`**  
+   进入 `onStop()` 后，Activity 对用户已经不可见并完全进入后台。此时应释放后台不再需要的系统资源，例如停止动画、注销广播接收器，或将高耗电的精确定位切换为粗略定位。  
+   与对耗时极其敏感的 `onPause()` 相比，`onStop()` 通常在新页面完成首帧渲染后，由主线程空闲消息 `IdleHandler` 触发，不会阻塞页面跳转。数据持久化可在该阶段异步触发；但 `onStop()` 仍运行在主线程，重度 I/O 或 CPU 密集型任务仍需切换到子线程或交由 `WorkManager` 执行。  
+   从 Android 9 开始，系统用于保存瞬时状态的 `onSaveInstanceState()` 统一调整到 `onStop()` 之后执行。  
 
-- **onResume**
+- **`onDestroy()`**  
+   `onDestroy()` 是 Activity 实例销毁前执行的最后一个生命周期方法，主要用于释放与页面绑定的内存引用，例如取消协程或异步任务、移除 `Handler` 延迟消息、解绑监听器等。
+   并非所有销毁都会触发 `onDestroy()`：
+    - 会触发：主动调用 `finish()`、用户按返回键退出，以及屏幕旋转、折叠屏切换等配置变化引起的重建销毁。
+    - 不会触发：系统通过 LMK 直接杀死后台进程、用户从最近任务列表移除应用或应用发生 Crash。此时进程会直接终止，因此重要数据不能依赖 `onDestroy()` 持久化。
 
-   走到onResume时，Activity才真正的完全处于前台，此时用户就可以和应用交互了，如果用户一直不交互，Activity会一直停留在onResume的状态。
-  
-   值得注意的是，Android 7.0之后，在多窗口模式下，只有获取到焦点的Activity才是onResume的状态，所以即使当前的Activity是完全可见的，没有焦点时也处于onPause状态。但是在一些折叠屏手机上，会有多个Activity都处于onResume的状态，只是其中只有一个Activity有焦点。
-
-- **onPause**
-
-   onPause标志着Activity进入了后台，和onStart一样，此时也不能和用户交互。在onPause中一般用来做一些轻量级资源回收工作，比如释放系统资源，释放传感器资源等。
-
-   如果启动另一个Activity，onPause执行完了之后才会执行下个Activity的onResume，所以一般也不应该在onPause中执行特别耗时的操作。
-
-   和onStart稍有区别的是，在多窗口模式下，或者Activity上盖了一个透明主题的Activity、或者覆盖了一个Dialog，Activity在走完onPause之后，是不会走onStop的。
-
-- **onStop**
-
-   onStop时，Activity对用户就已经不可见了，已经完全进入后台了。在onStop时，应当释放一些对用户不可见时无用的资源，比如停止动画，将精确定位切换成粗略定位。在onStop中，还可以执行一些CPU密集型的关闭操作，如读写数据库。
-
-- **onDestroy**
-
-   onDestroy是Activity被销毁时执行的生命周期方法，不论是主动结束Activity还是异常情况下Activity被销毁，都会走到这个方法。
-
-- **onRestart**
-
-   当从Activity离开，走完onStop后，如果再次返回到当前Activity，则会走到onRestart。
+- **`onRestart()`**  
+   Activity 执行完 `onStop()` 后，如果再次返回且实例未被系统回收，就会执行 `onRestart() -> onStart() -> onResume()`，重新回到前台。  
+   `onRestart()` 通常用于重新初始化在 `onStop()` 中释放的资源，例如重新注册广播接收器、恢复高精度定位或刷新页面数据。
 
 ### 异常生命周期
 
-🌰🌰🌰：onPause和onStop不执行
+**1. `onPause()` 和 `onStop()` 不执行**
 
-如果在onStart中直接调用finish()方法，由于Activity还没到前台，onPause和onStop也就不会执行。
+如果在 `onStart()` 中直接调用 `finish()`，Activity 尚未进入前台，因此不会执行 `onPause()` 和 `onStop()`。
 
-🌰🌰🌰：onDestroy方法不执行
+**2. `onDestroy()` 不执行**
 
-一般情况下，onDestroy方法都是会执行的，但是当任务栈中存在多个未销毁的Activity时，通过最近任务杀死进程，只有处于栈顶的Activity才会走onDestroy方法。
+系统直接终止进程时，不会执行 `onDestroy()`，常见场景包括：
 
-🌰🌰🌰： 主动finishActivity，10s之后才执行onDestroy
+1. 系统因资源不足回收应用进程。
+2. 在系统设置中强行停止应用，或执行 `adb shell am force-stop`。
+3. Java 或 JNI 层发生未捕获异常，导致进程退出。
+4. 发生 ANR 后，进程被系统或用户终止。
+5. 调用 `Process.killProcess(pid)` 或 `System.exit(0)` 直接结束进程。
 
-调用finish()方法会导致系统触发Activity的onDestry()，但是调用finish()之后，只是先主线程的消息队列发送一条销毁Activity的消息，因此不会马上触发onDestroy()。比如有场景，从ActivityA启动ActivityB，并同时finish()掉ActivityA，同时ActivityB中通过Handler post消息持续播放动画，此时由于消息队列一直在处理前台的ActivityB的消息，会导致处于后台的ActivityA的销毁的消息一直等不到执行的机会，但是系统并不会让后台的Activity一直不销毁，占用系统资源，因此有一个兜底的10s时间，超时后即会销毁。同样的，如果Activity的转场动画时间很长，也同样有机会触发超时。
+如果在 `onCreate()` 中直接调用 `finish()`，生命周期会从 `onCreate()` 直接进入 `onDestroy()`，跳过其他回调。
+
+**3. 主动调用 `finish()` 后，10 秒才执行 `onDestroy()`**
+
+调用 `finish()` 时，不会直接在本地主线程销毁 Activity，而是跨进程通知 ATMS 将当前页面标记为 `FINISHING`。在 Activity A 启动 Activity B 并结束自身的场景中，为了优先保障 B 的首帧渲染，ATMS 会延后执行 A 的 `onStop()` 和 `onDestroy()`：
+
+1. 正常情况：B 完成首帧绘制后，通过主线程 `MessageQueue` 的 `IdleHandler` 通知 `system_server`。ATMS 随后下发 `DestroyActivityItem`，完成 A 的销毁。
+2. 延迟原因：如果 B 通过 `Handler.post()` 持续向主线程发送高频消息，`MessageQueue` 始终忙碌，无法触发 `IdleHandler`，ATMS 就收不到正常销毁信号。
+3. 超时兜底：`ActivityTaskSupervisor` 会设置 10 秒的 `DESTROY_TIMEOUT_MSG` 定时器。超时后，ATMS 强制下发销毁事务。
+
+> 正确做法：页面转场期间，应避免使用 `Handler.post` 死循环驱动属性动画。优先使用基于 `Choreographer` 硬件 VSYNC 调度的 `ValueAnimator` 或 `ObjectAnimator`，或者在页面跳转前主动停止旧页面的循环任务。
 
 ## 状态保存与恢复
 
-一般Activity在2大类场景下需要进行状态的保存与恢复，内存不足导致Activity被杀死和配置变化导致的Activity重建。
+### 两种场景
 
-**状态保存**
+**1. 内存不足导致进程被杀死**：
 
-Activity中提供了onSaveInstanceState()方法来保存状态，该方法在onStop之前调用，将需要保存的数据写入bundle中，既可完成数据的保存。
+当系统内存不足时，Linux 内核的 LMK 会根据进程优先级（`oom_adj` 评分）从低到高查杀进程：
 
-在API 21之后，Activity的onSaveInstanceState()增加了一个重载的方法：
+| 被系统杀死概率 | 进程层级 | 对应 Activity 状态与说明 |
+| :--- | :--- | :--- |
+| 最小 | 前台进程（Foreground） | 处于栈顶并与用户交互（`onCreate()`、`onStart()`、`onResume()`） |
+| 较小 / 中 | 可见进程（Visible） | 失去焦点但画面仍部分或全部可见（处于 `onPause()`，如被透明 Activity 遮挡） |
+| 大 | 后台进程（Background） | 已退入后台且画面完全不可见（已执行 `onStop()`，进入后台缓存池） |
+| 最大 | 空进程（Empty） | 栈内所有 Activity 均已销毁，进程内无活跃组件，仅作为启动缓存 |
+
+**2. 配置变化（Configuration Change）导致重建**：
+
+横竖屏旋转、折叠屏展开或折叠、分屏尺寸调整、系统语言或深色模式切换时，系统默认会销毁并重建 Activity，以重新加载匹配的资源。可通过 `AndroidManifest.xml` 中的 `android:configChanges` 控制行为，两种行为互斥：
+
+- 默认行为（未配置或未命中）：执行完整销毁重建链 `onPause() -> onStop() -> onSaveInstanceState() -> onDestroy() -> onCreate() -> onStart() -> onRestoreInstanceState() -> onResume()`，不回调 `onConfigurationChanged()`。
+- 拦截重建（显式声明配置项）：例如配置 `android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"` 后，Activity 不再销毁重建，系统仅回调 `onConfigurationChanged(Configuration newConfig)` 供开发者刷新 UI，也不会触发 `onSaveInstanceState()`。
+
+### 状态保存
+
+当 Activity 面临非主动销毁时，系统会回调 `onSaveInstanceState()`，允许开发者将瞬时状态写入 `Bundle`，并在重建时通过 `onCreate(Bundle)` 或 `onRestoreInstanceState(Bundle)` 恢复。
+
+**调用时机**：
+
+- Android 9（API 28）之前：在 `onStop()` 之前执行。
+- Android 9 及以上：在 `onStop()` 之后执行，即 `onPause() -> onStop() -> onSaveInstanceState()`。
+
+*用户按返回键或调用 `finish()` 主动销毁页面时，不会触发该方法。*
+
+**跨设备重启持久化（API 21+）**：
+
+API 21 起，Activity 增加了 `onSaveInstanceState()` 的重载方法：
 
 ```java
 public void onSaveInstanceState(@NonNull Bundle outState,
@@ -80,102 +120,162 @@ public void onSaveInstanceState(@NonNull Bundle outState,
   onSaveInstanceState(outState);
 }
 ```
-在清单文件中对Activity增加属性```android:persistableMode="persistAcrossReboots"```之后，Activity具有了持久化保存数据的能力，设备重启之后首次再打开Activity，被持久化的参数就传到onCreate方法的Bundle参数中。
 
-Activity的onSaveInstanceState方法中，使用委托的方式，通过调用Window的```saveHierarchyState```方法保存视图结构，这里的Window通常是PhoneWindow，PhoneWindow又继续调用其ContentView的```saveHierarchyState```方法来委托其子View保存其状态。子View如需保存其状态，必须要有id，且必须设置属性```android:=android:saveEnabled="true"```。
+在 `AndroidManifest.xml` 中为 Activity 配置 `android:persistableMode="persistAcrossReboots"`，并重写双参数版本的 `onSaveInstanceState()` 后，数据会被序列化写入磁盘。设备重启后首次打开该 Activity 时，持久化数据会传给双参数版本的 `onCreate()` 和 `onRestoreInstanceState()`。
 
-**状态恢复**
+**视图树自动保存机制**：
 
-状态恢复的方法有2个，一个是onCreate方法，一个是onRestoreInstanceState。
+`Activity.onSaveInstanceState()` 默认委托 `Window`（`PhoneWindow`）的 `saveHierarchyState()`，再通过 `mContentParent` 递归调用子 View 的 `dispatchSaveInstanceState()`。子 View 自动保存状态需要满足两个条件：
 
-onCreate方法的参数中有一个Bundle方法，Bundle非空时，可以利用Bundle中的数据恢复状态。
+1. 配置唯一的 `android:id`，作为 `SparseArray` 存储状态的 Key。
+2. 开启 `android:saveEnabled="true"`；`EditText` 等系统控件默认开启。
 
-onSaveInstanceState方法在onCreate方法之后调用，参数也是一个Bundle参数，可以通过其恢复状态。
+**使用约束**：避免触发 `TransactionTooLargeException`。
 
-### 内存不足Activity被杀死
+`onSaveInstanceState()` 保存的 `Bundle` 需要通过 Binder 传给 `system_server` 中的 `ActivityRecord`。每个应用进程映射的 Binder 内核缓冲区约为 1 MB，且由该进程的并发 Binder 事务共享。
 
-当系统内存不足时，会杀死一些进程来释放资源，进程被杀死的优先级跟当前进程的前后台状态有关。
+Android 7.0 起，单次或并发 Binder 传输耗尽缓冲区时，底层 `android_util_Binder.cpp` 会抛出 `TransactionTooLargeException`，导致应用崩溃。
 
-|  系统杀进程可能性| 进程状态                   | Activity状态                 |
-|:------------- |:------------------------- |:--------------------------- |
-|  小           |  前台（有焦点或即将获取焦点）  | onCreate、onStart、onResume  |
-|  大           |  后台（即将失去焦点）         | onPause                     |
-|  最大         |  后台（失去焦点）            |  onStop                      |
-|  最大         |  空                        |  onDestroy                   | 
+**最佳实践**：
 
-### 配置变化导致Activity重建
+1. 配置变化：首选 `ViewModel`，在进程内保留数据。
+2. 进程被杀后的轻量状态恢复：使用 `SavedStateHandle`，避免向 `Bundle` 写入大对象、长 JSON 或 `Bitmap`。
+3. 进程被杀后的大数据恢复：使用 Room、MMKV 或磁盘缓存持久化；`Bundle` 只保存唯一 ID，恢复时再从本地查询数据。
+4. 监测状态体积：注册 `Application.ActivityLifecycleCallbacks`，在 `onActivitySaveInstanceState()` 后通过 `Parcel.obtain()` 计算序列化体积，并在超过阈值时报警。
 
-当配置发生变更时，Activity会被销毁之后重新创建。常见的会触发配置变更的行为包括：横竖屏切换、语言或输入设备发生变化。配置变更时会回调onConfigurationChanged方法，也会调用onSaveInstanceState方法，可以在对应的方法中保存状态。
+### 状态恢复
 
-配置```android:configChanges=""```可以让配置改变的时候不重启Activity
+Activity 可以通过 `onCreate()` 或 `onRestoreInstanceState()` 恢复状态。
 
-## 任务栈
+**`onCreate(@Nullable Bundle savedInstanceState)`**  
 
-### 启动模式
+无论首次启动还是销毁重建，系统都会调用 `onCreate()`。使用 `Bundle` 恢复状态前，必须进行判空处理：`if (savedInstanceState != null)`。
 
-设置Activity的启动模式有种方式，通过清单文件设置或者在Intent中设置FLAG标记。
+**`onRestoreInstanceState(@NonNull Bundle savedInstanceState)`**  
 
-**使用清单文件**
+这个方法在`onStart()` 之后、`onResume()` 之前调用。完整重建时序为 `onCreate() -> onStart() -> onRestoreInstanceState() -> onResume()`。
 
-- **stardard** 标准模式，每次启动均创建一个新的Activity实例;
+参数无需判空，只有系统确实保存过 Activity 状态时，才会回调此方法，因此传入的 `Bundle` 一定非空。
 
-- **singleTop** 栈顶复用，要启动的Activity在栈顶时复用Activity实例，同时调用onNewIntent()方法，否则和标准模式一样；
+`super.onRestoreInstanceState()` 会委托 `PhoneWindow.restoreHierarchyState()`，自动恢复配置了 `android:id` 且开启 `saveEnabled` 的子 View 状态，例如 `EditText` 文本和 `ScrollView` 滚动位置。依赖 View 状态的业务恢复逻辑适合放在 `onRestoreInstanceState()` 中。
 
-- **singleTask** 栈内复用，在要启动的任务栈中有Activity的实例就复用，同时调用onNewIntent()方法，如果启动的任务栈中不存在Activity实例，就会创建一个新的任务栈，并创建Activity的实例。这种模式启动Activity自带CLEAR_TOP的特性，会将这个Activity之上的Activity都出栈；
+## 任务栈与启动模式
 
-- **singleInstance** 单例模式，独享一个任务栈
+### 启动模式（LaunchMode）
 
-- **singleInstancePerTask** Android 12 新增的模式，只能作为任务栈中的第一个Activity。启动时，如果栈内不存在当前Activity，新建一个任务栈，后续启动其他的Activity，会在新开的栈中。
+设置 Activity 的启动模式有两种方式：
 
-**使用Intent标记**
+1. 在 `AndroidManifest.xml` 中配置 `android:launchMode`
+2. 在 `Intent` 中添加 `FLAG` 标记
 
-- FLAG_ACTIVITY_NEW_TASK
-  虽然名字叫NEW_TASK，但是和清单文件中配置singleTask效果是一样的。
+动态 `Intent Flag` 的优先级高于静态清单配置。
 
-- FLAG_ACTIVITY_SINGLE_TOP
-  效果和清单文件中配置singleTop效果一样。
+#### 使用清单文件（`android:launchMode`
 
-- FLAG_ACTIVITY_CLEAR_TOP
-  清单文件中lanchMode没有与之匹配的模式。如果启动的Activity在栈内但不在栈顶，会清空其上方的Activity，不会创建新实例，但会调用onNewIntent()方法。
+- **`standard`（标准模式）**  
+   默认模式。每次启动均创建新的 Activity 实例，并压入发起启动的 Activity 所在任务栈的栈顶。使用 `ApplicationContext` 等非 Activity 的 `Context` 启动时，因为没有任务栈，必须添加 `FLAG_ACTIVITY_NEW_TASK`，否则会报错。
 
-### 任务栈的设置
+- **`singleTop`（栈顶复用模式）**  
+   目标 Activity 已位于任务栈栈顶时，直接复用该实例并回调 `onNewIntent()`，生命周期依次执行 `onPause() -> onNewIntent() -> onResume()`。若目标不在栈顶，则与 `standard` 一样创建新实例。  
 
-清单文件中设置taskAffinity，可以指定要启动的Activity的任务栈，默认和包名一样;
+- **`singleTask`（栈内复用模式）**  
+   系统先根据目标 Activity 的 `taskAffinity`（默认等于应用包名）查找对应任务栈：
+      - 不存在匹配的任务栈：创建新任务栈，并将目标 Activity 实例压入栈底。
+      - 已存在匹配的任务栈：检查栈内是否已有目标 Activity。
+        1. 若没有，则在该栈栈顶创建新实例。
+        2. 若已有，则销毁它上方的所有 Activity（自带 `CLEAR_TOP` 效果），复用该实例并回调 `onNewIntent()`。
 
-清单文件中还有一个属性allTaskReparenting，当设置该属性时，Activity可以从一个任务栈中移到另一个任务栈中。
+- **`singleInstance`（单实例模式）**  
+   系统专门为该 Activity 创建新的任务栈，且栈中只能容纳这一个 Activity 实例，不允许其他 Activity 进入。后续启动均直接复用该实例并回调 `onNewIntent()`。
 
-通过adb命令可以获取当前的任务栈：
-```
+- **`singleInstancePerTask`（Android 12 / API 31 新增）**  
+   该 Activity 只能作为任务栈根节点。实例不存在时，系统创建新任务栈并将其置于栈底。与 `singleInstance` 不同，它允许普通 Activity 继续压入同一个任务栈。配合 `FLAG_ACTIVITY_MULTIPLE_TASK` 时，可在多个任务栈中分别创建实例，但每个栈最多一个且必须位于栈底。
+
+#### 使用 Intent 标记（`Intent.addFlags`）
+
+- **`FLAG_ACTIVITY_NEW_TASK`**  
+   系统根据目标 Activity 的 `taskAffinity` 寻找或创建任务栈。  
+   > 注意：它不完全等价于 `singleTask`。单独使用 `FLAG_ACTIVITY_NEW_TASK` 时，即使目标任务栈中已有该 Activity 实例，也不会复用或清空上方页面，而是直接在栈顶新建实例。`singleTask` 相当于组合使用 `FLAG_ACTIVITY_NEW_TASK`、`FLAG_ACTIVITY_CLEAR_TOP` 和 `FLAG_ACTIVITY_SINGLE_TOP`。
+
+- **`FLAG_ACTIVITY_SINGLE_TOP`**  
+   效果与清单文件中的 `singleTop` 一致：栈顶复用并回调 `onNewIntent()`。  
+
+- **`FLAG_ACTIVITY_CLEAR_TOP`**  
+   清单文件的 `launchMode` 没有与之完全对应的单一模式。目标 Activity 已在栈内时，系统会销毁它上方的所有 Activity；目标 Activity 自身是否复用取决于启动模式：
+    - 目标为 `standard`：目标 Activity 也会被销毁并重新创建，执行 `onDestroy() -> onCreate()`，不会调用 `onNewIntent()`。
+    - 目标为 `singleTop`，或同时添加 `FLAG_ACTIVITY_SINGLE_TOP`：复用目标实例并回调 `onNewIntent()`。
+
+### 任务栈的调度属性与调试
+
+**`android:taskAffinity`**
+
+用于指定 Activity 期望归属的任务栈名称，默认值为应用包名。单独配置 `taskAffinity` 不会生效，必须配合 `singleTask`、`FLAG_ACTIVITY_NEW_TASK` 或 `allowTaskReparenting` 使用。
+
+**`android:allowTaskReparenting`**
+
+允许 Activity 在运行时从一个任务栈转移到另一个与其 `taskAffinity` 匹配的宿主任务栈中。
+
+典型场景：应用 A 启动应用 B 中配置了 `allowTaskReparenting="true"` 的 Activity C，此时 C 位于 A 的任务栈中；用户返回桌面并启动应用 B 时，C 会自动转移到 B 的任务栈栈顶。
+
+ADB 命令查看当前任务栈结构：
+
+```bash
 adb shell dumpsys activity activities
 ```
 
-在代码中，可以调用```activityManager.getRunningTasks```可以获取任务栈。
+**代码中获取任务栈**：
+
+代码中可调用 `ActivityManager.getRunningTasks(int maxNum)` 获取任务栈信息。
+
+> 注意：该方法从 Android 5.0（API 21）起已废弃。出于隐私保护，普通第三方应用只能取得当前应用自身的任务栈，无法获取其他应用的任务栈信息。
 
 ## 页面导航
 
-启动Activity的方式有两种，一种是通过隐式Intent启动，即启动时指定uri、action、category，匹配规则匹配上即可启动启动，另一种是通过在Intent中显式指定Activity的class，包名等信息直接启动指定的Activity。
+启动 Activity 的方式有两种：
 
-### 隐式启动
+1. 显式启动（Explicit Intent）：在 `Intent` 中直接指定目标 Activity 的 `ComponentName`，即目标应用的包名与 Activity 完整类名。它精确指向单一组件，通常用于应用内部的页面跳转。
+2. 隐式启动（Implicit Intent）：不指定具体类名，而是在 `Intent` 中声明目标动作（`action`）、类别（`category`）和数据（`data`）。`PackageManagerService`（PMS）遍历已安装应用的清单配置，找到匹配组件后启动，通常用于跨应用交互或模块化路由。
 
-Activity支持隐式启动必须在清单文件中通过IntentFilter配置匹配规则，一个Activity可以配置多个IntentFilter，只要其中一个能匹配上，就可以启动该Activity。匹配规则包括：
+### 隐式启动匹配规则（`IntentFilter`）
 
-**action**
+被隐式启动的 Activity 必须在 `AndroidManifest.xml` 中配置 `<intent-filter>`。一个 Activity 可以配置多个 `<intent-filter>`，完整匹配其中任意一组即可启动。
 
-Action指定了操作行为，Intent中有一些默认的行为，比如android.intent.ACTION_VIEW。IntentFIlter中配置了多个action时，只要有一个匹配上就可以匹配成功。
+**`action`（操作行为）**
 
-**category:** 
+规则：`<intent-filter>` 中必须至少配置一个 `action`，例如系统内置的 `android.intent.action.VIEW`，对应代码常量 `Intent.ACTION_VIEW`。
 
-可以没有，一旦指定，必须完全匹配。没有声明category时，启动Activity，系统一般会指定一个默认的category，android.intent.category.DEFAULT。
+匹配条件：如果发送方的 `Intent` 指定了 `action`，只要与过滤规则中的任意一个 `action` 字符串完全一致即可。若未指定 `action`，只要过滤规则中存在 `action`，也可通过这一项校验。
 
-**data:**
+**`category`（类别）**
 
-datta和action的匹配规则一样。data中可以指定启动的uri匹配规则，以及mineType。
+规则：发送方的 `Intent` 可以不添加 `category`；一旦添加多个 `category`，过滤规则必须包含全部类别才能匹配成功。
 
-## Activity的启动流程
+> `DEFAULT` 类别：调用 `startActivity(intent)` 进行隐式匹配时，目标 `<intent-filter>` 必须包含 `android.intent.category.DEFAULT`，否则系统不会将其视为匹配项。应用入口页使用的 `MAIN` 和 `LAUNCHER` 组合除外。
 
-参考[Activity启动流程源码](../5-framework/02-activity.md)
+**`data`（数据与媒体类型）**
 
-## *参考*
+规则：与 `action` 类似，过滤规则中可以配置多个 `<data>`，发送方只需命中其中任意一组。`<data>` 由 `mimeType`（如 `image/jpeg`、`text/plain`）和 URI（格式为 `<scheme>://<host>:<port>/<path>`）两部分组成。
 
- 1. [Android developers -- Activity](https://developer.android.google.cn/guide/components/activities/intro-activities)
- 2. [Activity与启动方式详解](http://blog.csdn.net/singwhatiwanna/article/details/9294285)
+> 默认 URI 协议：如果 `<intent-filter>` 只声明 `android:mimeType` 而未指定 `scheme`，系统默认支持 `content` 和 `file`。此时，发送方携带 `http://` URI 会导致匹配失败。
+
+### 隐式启动实战避坑
+
+1. 防崩溃前置判空：
+   隐式启动跨应用页面前，先通过 `intent.resolveActivity(getPackageManager()) != null` 或 `queryIntentActivities()` 校验目标是否存在，避免抛出 `ActivityNotFoundException`。
+2. Android 11+（API 30）的软件包可见性限制：
+    - Android 11 起，应用默认无法查询设备上的所有第三方应用，`resolveActivity()` 可能返回 `null`。
+    - 在 `AndroidManifest.xml` 根节点下通过 `<queries>` 声明需要交互的 `<intent>` 规则或目标包名。
+3. Android 12+（API 31）的组件导出要求：
+    - Activity 配置 `<intent-filter>` 后，必须显式声明 `android:exported="true"` 或 `android:exported="false"`，否则应用无法安装。
+    - 需要由外部应用启动的页面设为 `true`；不对外提供的页面设为 `false`。
+
+## Activity 的启动流程
+
+参考 [Activity 启动流程源码](../5-framework/02-activity.md)。
+
+----
+*参考*  
+
+[1] Android Developers. [Introduction to activities](https://developer.android.google.cn/guide/components/activities/intro-activities). Accessed 2026-12-11.
+
+[2] singwhatiwanna. [Activity 与启动方式详解](https://blog.csdn.net/singwhatiwanna/article/details/9294285). CSDN.
