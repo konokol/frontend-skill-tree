@@ -94,8 +94,8 @@
 
 在2和3中，需注意边界情况，不要越界。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
   <summary>动态规划</summary>
@@ -147,8 +147,8 @@ class Solution {
     - 栈为空，说明当前右括号无法匹配，把当前下标直接入栈；
     - 栈非空，当前有效长度为 `i - stack.peek()`，更新最大长度。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>栈</summary>
@@ -185,8 +185,8 @@ class Solution {
 
 先从左往右扫描，分别记录左右括号的数量，当遇到右括号数量更多时，说明不匹配了，将数量置零，当左右括号的数量一样时，说明正好匹配，更新max的值。再次从右往左遍历，一样的算法，再算一次max。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>双计数器</summary>
@@ -272,8 +272,8 @@ class Solution {
 
 取上述两种情况的最大值，并在遍历过程中实时更新最大值。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>动态规划</summary>
@@ -297,8 +297,8 @@ class Solution {
 
 由于 `dp` 只用到了上一个元素，所以也可以只用一个变量保存上一次的结果。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>动态规划</summary>
@@ -453,8 +453,8 @@ class Solution {
 
 用 5 个变量分别表示这几种状态下，收益的最大值，依次递推。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)
+时间复杂度：O($n$)  
+空间复杂度：O($1$)
 
 <details>
 <summary>动态规划</summary>
@@ -520,8 +520,8 @@ class Solution {
 
 dp[i] 表示子串 s[0, i] 是否可以满足题设条件。状态转移方程为 `dp[i] = dp[j] + dict.contains(s[j, i])`。
 
-时间复杂度：O(n<sup>2</sup>)  
-空间复杂度：O(n)  
+时间复杂度：O($n^2$)  
+空间复杂度：O($n$)  
 
 <details>
   <summary>动态规划</summary>
@@ -644,8 +644,8 @@ class Solution {
 
 注意：为了防止值被覆盖，`buy[]` 和 `sell[]` 需要倒序遍历。
 
-时间复杂度：O(n * k)  
-空间复杂度：O(k)  
+时间复杂度：O($nk$)  
+空间复杂度：O($k$)  
 
 <details>
 <summary>动态规划</summary>
@@ -709,8 +709,8 @@ class Solution {
 
 用 `dp[][]` 数组表示到第 i 家时，偷或者不偷可以偷盗到的最大值，答案为数组的最后一组值。
 
-时间复杂度：O(n)  
-空间复杂度：O(2n)  
+时间复杂度：O($n$)  
+空间复杂度：O($2n$)  
 
 <details>
 <summary>二维数组</summary>
@@ -739,8 +739,8 @@ class Solution {
 
 用二维数组空间复杂度更高，可以精简空间使用一维数组，第i个位置，回溯到 i-1 和 i-2 的位置。
 
-时间复杂度：O(n)  
-空间复杂度：O(2n)  
+时间复杂度：O($n$)  
+空间复杂度：O($2n$)  
 
 <details>
   <summary>一维数组</summary>
@@ -769,8 +769,8 @@ class Solution {
 
 基于上一种写法，还可以继续优化空间复杂度，只用 2 个 int 记录 i-1 和 i-2 的值。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
   <summary>两个数字</summary>
@@ -825,8 +825,8 @@ class Solution {
 
 f[i] 表示和为 i 的完全平方数的最小值，则计算 f[i] 需要从 1 遍历到$\sqrt{i}$，f[i] 的最大值为 i（1+1+...+1），遍历到位置 j 时，一定可以组成i的组合为 j * j + 1+1+...+1，因此状态转移方程为 `f[i] = min(j, f[i - j*j])`
 
-时间复杂度：O(nlogn)  
-空间复杂度：O(n)  
+时间复杂度：O($n \log n$)  
+空间复杂度：O($n$)  
 
 <details>
   <summary>动态规划</summary>
@@ -866,8 +866,8 @@ class Solution {
  9  6       0  ← 到达 0
 ```
 
-时间复杂度：O(nlogn)  
-空间复杂度：O(n)  
+时间复杂度：O($n \log n$)  
+空间复杂度：O($n$)  
 
 <details>
   <summary>BFS</summary>
@@ -910,7 +910,7 @@ class Solution {
 拉格朗日四平方和定理：任何正整数都可以表示为至多 4 个完全平方数之和
 
 时间复杂度：O($\sqrt{n}$)  
-空间复杂度：O(1)  
+空间复杂度：O($1$)  
 
 ---
 
@@ -1086,8 +1086,8 @@ class Solution {
    - 不选 `nums[i]` 时，往前回溯一步，看其是否可以达到 `target`，即取 `dp[i - 1][j]`
 2. 当 `nums[i] > j` 时，表示第i个数已经超过了 `target`，必然是不可选的，只能往前回溯一步，看是否能满足条件，即取 `dp[i - 1][j]`
 
-时间复杂度：O(n*target)  
-空间复杂度：O(n*target)  
+时间复杂度：O($n \cdot \mathrm{target}$)  
+空间复杂度：O($n \cdot \mathrm{target}$)  
 
 <details>
   <summary>二维数组</summary>
@@ -1137,8 +1137,8 @@ class Solution {
 
 解法一中，使用二维数组有额外的空间复杂度，两种条件中都只用到了 `dp[i - 1]` 的值，可以使用一维数组节省空间复杂度，但是需要注意第二层循环需要从大到小遍历。
 
-时间复杂度：O(n*target)  
-空间复杂度：O(target)
+时间复杂度：O($n \cdot \mathrm{target}$)  
+空间复杂度：O($\mathrm{target}$)
 
 <details>
   <summary>二维数组</summary>

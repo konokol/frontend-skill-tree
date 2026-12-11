@@ -340,8 +340,8 @@ def build_markdown(question: dict[str, Any], language: str, stars: int | None) -
 
 <!-- 在此填写解题思路 -->
 
-时间复杂度：O(?){MARKDOWN_LINE_BREAK}
-空间复杂度：O(?){MARKDOWN_LINE_BREAK}
+时间复杂度：O($$){MARKDOWN_LINE_BREAK}
+空间复杂度：O($$){MARKDOWN_LINE_BREAK}
 
 <details>
 <summary>代码</summary>

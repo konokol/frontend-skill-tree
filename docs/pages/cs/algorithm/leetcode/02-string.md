@@ -34,8 +34,8 @@
 
 使用左右两个指针记录滑动窗口的起始和终止位置，用一个HashSet记录字符是否出现过，出现过，左指针右移直到该字符移动到窗口外，否则右指针一直右移，同时计算最大子串的长度。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)
+时间复杂度：O($n$)  
+空间复杂度：O($1$)
 
 <details>
 <summary>滑动窗口</summary>
@@ -137,8 +137,8 @@ c:  [5,5]
 
 [1](https://assets.leetcode.cn/solution-static/14/14_fig2.png?x-oss-process=image%2Fformat%2Cwebp)
 
-时间复杂度：O(mn)  
-空间复杂度：O(1)  
+时间复杂度：O($mn$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>纵向扫描</summary>
@@ -166,8 +166,8 @@ class Solution {
 
 将字符串两两互相比较，计算出最长前缀的长度，不断压缩。中间过程如果是 0 了，直接返回空串。
 
-时间复杂度：O(mn)  
-空间复杂度：O(1)  
+时间复杂度：O($mn$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>纵向扫描</summary>
@@ -206,8 +206,8 @@ class Solution {
 
 直接将字符串分成两段，逐步递归比较。
 
-时间复杂度：O(m·n·logn)  
-空间复杂度：O(logn)  
+时间复杂度：O($mn \log n$)  
+空间复杂度：O($\log n$)  
 
 <details>
 <summary>分治</summary>
@@ -291,8 +291,8 @@ class Solution {
 
 使用哈希表保存子串中每个对应字符出现的次数，滑动窗口，记录每个窗口中子串是否满足条件，满足条件移动窗口左值，否则移动窗口右值。
 
-时间复杂度：O(C⋅m + n)  
-空间复杂度：O(C) C 是字符集的长度  
+时间复杂度：O($Cm + n$)  
+空间复杂度：O($C$) C 是字符集的长度  
 
 <details>
 <summary>滑动窗口</summary>
@@ -360,8 +360,8 @@ class Solution {
 
 当遍历完之后，记录的最小值就是答案。需要注意的是，有可能没有满足条件的子串，因此需要把最小值的初始值设置成一个比较大的值，如果最终这个值没有变小，说明没有满足条件的值。
 
-时间复杂度：O(m + n)
-空间复杂度：O(C) C 固定是 128，也可以看做是O(1)  
+时间复杂度：O($m + n$)
+空间复杂度：O($C$) C 固定是 128，也可以看做是O($1$)  
 
 <details>
 <summary>滑动窗口</summary>
@@ -468,8 +468,8 @@ class Solution {
 2. 反转集合；
 3. 拼接集合中的字符；
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>直接调API</summary>
@@ -496,8 +496,8 @@ class Solution {
 3. 遍历字符数组，用快慢指针，遇到空格时，对单词反转；
 4. 将字符数组转成字符串。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>原地反转</summary>
@@ -553,8 +553,8 @@ class Solution {
 
 遍历字符串，每次拼接非空格的字符，遇到空格入栈，最后将栈拼接一下。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
 <summary>栈</summary>
@@ -590,8 +590,8 @@ class Solution {
 
 注意：append 有两个方法，参数时数组时第三个参数时子串长度，`StringBuilder.append(char[] str, int offset, int len)`。参数是字符串时第三个参数是区间右界(左开右闭)，`StringBuilder.append(String str, int start, int end)`。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>倒序交替扫描</summary>

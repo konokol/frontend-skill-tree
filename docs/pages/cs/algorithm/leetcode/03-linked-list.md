@@ -38,8 +38,8 @@
 
 用头结点占位，遍历相加并保存进位标识。注意加上最后一个进位的值。每一位计算的结果建议创建新节点，复用节点虽然会节省空间，但是会破坏原链表的结构。
 
-时间复杂度：O(max(m, n))  
-空间复杂度：O(1)  
+时间复杂度：O($\max(m, n)$)  
+空间复杂度：O($1$)  
 
 <details>
   <summary>两数相加</summary>
@@ -72,23 +72,54 @@
   ```
 
 </details>
-
 ---
 
-## [21. 合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/description/)
+## [21. 合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists)
 
-难度: 🟢 Easy ⭐️
+难度: 🟢 Easy ⭐
 
-将两个升序链表合并为一个新的 升序 链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。
+给定两个已排序链表的头节点 `list1` 和 `list2`。
+
+将这两个链表合并为一个 **有序链表**。合并后的链表必须包含原来两个链表的所有节点，并通过重新调整节点之间的链接，使节点值按照非递减顺序排列。
+
+返回 **合并后链表的头节点**。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.com/uploads/2020/10/03/merge_ex1.jpg)
+
+> **输入：** l1 = [1,2,4], l2 = [1,3,4]  
+> **输出：** [1,1,2,3,4,4]  
+
+**示例 2：**
+
+> **输入：** l1 = [], l2 = []  
+> **输出：** []  
+
+**示例 3：**
+
+> **输入：** l1 = [], l2 = [0]  
+> **输出：** [0]  
+
+**提示：**
+
+- 两个链表的节点数目范围是 `[0, 50]`
+- `-100 <= Node.val <= 100`
+- `l1` 和 `l2` 均按 **非递减顺序** 排列
 
 **解法一** 迭代
 
 直接循环，将指针每次都指向较小的节点。
 
+时间复杂度：O($m + n$)  
+空间复杂度：O($1$)  
+
 <details>
-    <summary>迭代</summary>
+<summary>迭代</summary>
 
 ```java
+class Solution {
+
     public ListNode mergeTwoLists1(ListNode list1, ListNode list2) {
         if (list1 == null) {
             return list2;
@@ -117,6 +148,7 @@
         }
         return dummy.next;
     }
+}
 ```
 
 </details>
@@ -125,10 +157,15 @@
 
 比较头结点，较小的节点的next作为一个子链表，递归和另一个链表比，返回较小节点。其中一个节点为空时，返回另一个节点，递归中止。
 
+时间复杂度：O($m + n$)  
+空间复杂度：O($m + n$)
+
 <details>
-    <summary>递归</summary>
+<summary>递归</summary>
 
 ```java
+class Solution {
+
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         if (list1 == null) {
             return list2;
@@ -144,28 +181,64 @@
             return list2;
         }
     }
+}
 ```
 
 </details>
-
 ---
 
-## [23.合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists)
+## [23. 合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists)
 
-难度: 🔴 Hard ⭐️⭐️⭐️⭐️
+难度: 🔴 Hard ⭐⭐⭐⭐
 
 给你一个链表数组，每个链表都已经按升序排列。
 
 请你将所有链表合并到一个升序链表中，返回合并后的链表。
 
+**示例 1：**
+
+> **输入：** lists = [[1,4,5],[1,3,4],[2,6]]  
+> **输出：** [1,1,2,3,4,4,5,6]  
+> **解释：** 链表数组如下：  
+> [  
+> 1->4->5,  
+> 1->3->4,  
+> 2->6  
+> ]  
+> 将它们合并到一个有序链表中得到。  
+> 1->1->2->3->4->4->5->6  
+
+**示例 2：**
+
+> **输入：** lists = []  
+> **输出：** []  
+
+**示例 3：**
+
+> **输入：** lists = [[]]  
+> **输出：** []  
+
+**提示：**
+
+- `k == lists.length`
+- `0 <= k <= 10^4`
+- `0 <= lists[i].length <= 500`
+- `-10^4 <= lists[i][j] <= 10^4`
+- `lists[i]` 按 **升序** 排列
+- `lists[i].length` 的总和不超过 `10^4`
+
 **解法一** 顺序合并
 
-两两合并，按顺序合并。*注意不能排序，否则会超时*
+一次遍历，依次和前一次结果两两按顺序合并，相当于是横向扫描。*注意不能纵向扫描排序，会超时*
+
+时间复杂度：O($k^2n$)  
+空间复杂度：O($1$)  
 
 <details>
-  <summary>顺序合并</summary>
+<summary>顺序合并</summary>
 
-  ```java
+```java
+class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         ListNode head = null;
         for (int i = 0; i < lists.length; i++) {
@@ -203,7 +276,8 @@
         }
         return dummy.next;
     }
-  ```
+}
+```
 
 </details>
 
@@ -211,10 +285,14 @@
 
 将数组分成两部分，头尾排序，递归调用。
 
+时间复杂度：O($kn \log k$)  
+空间复杂度：O($\log k$)  
+
 <details>
-  <summary>分治</summary>
+<summary>分治</summary>
 
 ```java
+class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         return merge(lists, 0, lists.length - 1);
     }
@@ -259,6 +337,7 @@
         }
         return dummy.next;
     }
+}
 ```
 
 </details>
@@ -267,10 +346,14 @@
 
 将所有链表的头结点加入优先级队列中，最前面的即为最小值，每次循环，将最小值排序并将最小值的next入队，直到队列为空。
 
-<details>
-  <summary>优先级队列</summary>
+时间复杂度：O($kn×\log k$)  
+空间复杂度：O($k$)  
 
-  ```java
+<details>
+<summary>优先级队列</summary>
+
+```java
+class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         PriorityQueue<ListNode> queue = new PriorityQueue<>((ListNode n1, ListNode n2) -> {
             return n1.val - n2.val;
@@ -292,10 +375,10 @@
         }
         return head.next;
     }
-  ```
+}
+```
 
 </details>
-
 ---
 
 ## [24.两两交换链表中的节点](https://leetcode.cn/problems/swap-nodes-in-pairs)
@@ -306,12 +389,16 @@
 
 **解法一** 直接交换
 
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
+
 运用占位的前驱节点，同时记录前序节点和当前节点。
 
 <details>
-  <summary>直接交换</summary>
+<summary>直接交换</summary>
 
-  ```java
+```java
+class Solution {
     public ListNode swapPairs(ListNode head) {
         ListNode dummy = new ListNode();
         dummy.next = head;
@@ -332,18 +419,23 @@
         }
         return dummy.next;
     }
-  ```
+}
+```
 
 </details>
 
 **解法二** 递归
 
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
+
 递归结束的条件是只有一个节点，或者到链表的末尾。
 
 <details>
-  <summary>直接交换</summary>
+<summary>直接交换</summary>
 
-  ```java
+```java
+class Solution {
     public ListNode swapPairs(ListNode head) {
         if (head == null || head.next == null) {
             return head
@@ -353,10 +445,10 @@
         next.next = head
         return next
     }
-  ```
+}
+```
 
 </details>
-
 ---
 
 ## [25.K个一组翻转链表](https://leetcode.cn/problems/reverse-nodes-in-k-group)
@@ -395,11 +487,11 @@
 
 技巧：对原链表放一个 `dummy` 节点占位。找到区间的 `head` 和 `tail` 进行反转，返回反转后的新头结点和尾节点。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
-  <summary>模拟</summary>
+<summary>模拟</summary>
 
 ```java
 class Solution{
@@ -446,7 +538,7 @@ class Solution{
 上面的解法中，找到需要反转的区间后，把区间的头尾节点传到 `reverse(head, tail)`，没有把原链表断开，也临时把区间断开，能节省一个参数。
 
 <details>
-  <summary>模拟</summary>
+<summary>模拟</summary>
 
 ```java
 class Solution {
@@ -495,7 +587,6 @@ class Solution {
 ```
 
 </details>
-
 ---
 
 ## [138.随机链表的复制](https://leetcode.cn/problems/copy-list-with-random-pointer)
@@ -521,13 +612,14 @@ class Solution {
 
 使用额外空间（哈希表，<旧节点，新节点>）保存已经复制过的链表，复制每个节点时，先从哈希表中查，能查到直接返回，查不到则新创建节点，递归复制next和random。需要额外注意的是，每次创建后应当立即将新节点放到哈希表中，然后再递归，否则会栈溢出。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
-  <summary>递归+哈希表</summary>
+<summary>递归+哈希表</summary>
 
-  ```java
+```java
+class Solution {
     private Map<Node, Node> cache = new HashMap<>();
 
     public Node copyRandomList(Node head) {
@@ -543,7 +635,8 @@ class Solution {
         }
         return copy;
     }
-  ```
+}
+```
 
 </details>
 
@@ -551,11 +644,11 @@ class Solution {
 
 两次遍历，第一次先把节点都复制一遍，存在哈希表中，第二次遍历把节点连接上。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
-  <summary>哈希表</summary>
+<summary>哈希表</summary>
 
 ```java
 class Solution {
@@ -638,13 +731,14 @@ class Solution {
 
 把访问过的节点保存起来，指针一直往后走，当遇到存在一个结点被访问过时，就说明存在环。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>快慢指针</summary>
 
 ```java
+class Solution {
     public boolean hasCycle(ListNode head) {
         Set<ListNode> list = new HashSet<>();
         while (head != null) {
@@ -656,6 +750,7 @@ class Solution {
         }
         return false;
     }
+}
 ```
 
 </details>
@@ -664,22 +759,25 @@ class Solution {
 
 快慢指针都从头结点开始，快指针每次只访问一个节点，慢指针每次访问两个个，两个节点相遇时，即说明有环。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
-    <summary>快慢指针</summary>
+<summary>快慢指针</summary>
 
 ```java
-public boolean hasCycle(ListNode head) {
-    ListNode slow = head;
-    ListNode fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow == fast) return true;
+class Solution {
+
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
     }
-    return false;
 }
 ```
 
@@ -689,8 +787,8 @@ public boolean hasCycle(ListNode head) {
 
 由于题目中规定了链表的值 -10<sup>5</sup> <= Node.val <= 10<sup>5</sup>，可以在遍历到每个节点之后，加一个固定的偏移，比如 200000，这样遍历过的节点 val 值都超过了 100000。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)
+时间复杂度：O($n$)  
+空间复杂度：O($1$)
 
 ---
 
@@ -708,13 +806,14 @@ public boolean hasCycle(ListNode head) {
 
 把访问过的节点保存起来，指针一直往后走，当遇到存在一个结点被访问过时，就说明存在环，该节点即为已经访问过的节点。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)  
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
-    <summary>哈希表</summary>
+<summary>哈希表</summary>
 
 ```java
+class Solution {
     public ListNode detectCycle(ListNode head) {
         Set<ListNode> set = new HashSet<>();
         while (head != null) {
@@ -726,13 +825,14 @@ public boolean hasCycle(ListNode head) {
         }
         return null;
     }
+}
 ```
 
 </details>
 
 **解法二：** 快慢指针
 
-快慢指针都从**头结点**开始，快指针每次只访问一个节点，慢指针每次访问 2 个，两个节点相遇时，即说明有环。这个算法叫Floyd判圈算法。
+快慢指针都从**头结点**开始，快指针每次只访问一个节点，慢指针每次访问两个，两个节点相遇时，即说明有环。这个算法叫Floyd判圈算法。
 
 推导过程：
 
@@ -752,13 +852,14 @@ head ──a──> 环入口 ──b──> 相遇点
 
 唯一需要注意的是，两个指标必须同时从头结点开始出发。
 
-时间复杂度：O(n)  
-空间复杂度：O(1)  
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
-    <summary>快慢指针</summary>
+<summary>快慢指针</summary>
 
 ```java
+class Solution {
     public ListNode detectCycle(ListNode head) {
         ListNode slow = head;
         ListNode fast = head;
@@ -776,10 +877,10 @@ head ──a──> 环入口 ──b──> 相遇点
         }
         return null;
     }
+}
 ```
 
 </details>
-
 ---
 
 ## [146.LRU缓存](https://leetcode.cn/problems/lru-cache/description)
@@ -804,8 +905,8 @@ head ──a──> 环入口 ──b──> 相遇点
 <details>
  <summary>双向链表 + 哈希表</summary>
 
- ```java
- class LRUCache {
+```java
+class LRUCache {
 
     class Node {
         int key;
@@ -886,7 +987,7 @@ head ──a──> 环入口 ──b──> 相遇点
         return node;
     }
 }
- ```
+```
 
 </details>
 
@@ -934,11 +1035,11 @@ head ──a──> 环入口 ──b──> 相遇点
 
 先用快慢指针找到链表的中点，将链表断成 2 条链表，分别对两条链表进行排序，然后再用合并两个有序链表的解法来合并左右两边的两条链表。
 
-时间复杂度：O(nlogn)  
-空间复杂度：O(logn)，空间复杂度来自于递归
+时间复杂度：O($n \log n$)  
+空间复杂度：O($\log n$)，空间复杂度来自于递归
 
 <details>
-<summary>递归</summary>
+<summary>归并排序</summary>
 
 ```java
 class Solution {
@@ -947,8 +1048,8 @@ class Solution {
             return head;
         }
         ListNode slow = head;
-        ListNode fast = head.next;
-        while (fast != null && fast.next != null) {
+        ListNode fast = head;
+        while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
@@ -1006,8 +1107,10 @@ class Solution {
 
 先一次遍历，将其中一个链表的值放在Set中存起来，再遍历另一个链表，结点在Set中存在，则说明相交。
 
-<details>
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
+<details>
 <summary>哈希表</summary>
 
 ```java
@@ -1039,8 +1142,11 @@ class Solution{
 
 用两个指针，初始分别指向头结点，遍历完之后，将尾节点接到另一条链表上，如果最终两个指针可以相遇，说明相交。
 
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
+
 <details>
-    <summary>双指针</summary>
+<summary>双指针</summary>
 
 ```java
 class Solution{
@@ -1057,7 +1163,6 @@ class Solution{
 ```
 
 </details>
-
 ---
 
 ## [234. 回文链表](https://leetcode.cn/problems/palindrome-linked-list)
@@ -1087,11 +1192,11 @@ class Solution{
 
 先遍历一遍，把节点存到 list 中，然后用双指针分别指向头尾，向中间遍历。
 
-时间复杂度：O(n)  
-空间复杂度：O(n)
+时间复杂度：O($n$)  
+空间复杂度：O($n$)
 
 <details>
-    <summary>集合 + 双指针</summary>
+<summary>集合 + 双指针</summary>
 
 ```java
 class Solution {
@@ -1117,3 +1222,116 @@ class Solution {
 ```
 
 </details>
+
+**解法二** 递归
+
+递归的过程本质是一个函数的调用栈，访问从后往前的，所以只需要在递归外记录一个从前往后的节点，逐步比较就行。
+
+时间复杂度：O($n$)  
+空间复杂度：O($n$)
+
+<details>
+<summary>递归</summary>
+
+```java
+class Solution {
+    ListNode front;
+
+    public boolean isPalindrome(ListNode head) {
+        front = head;
+        return check(head);
+    }
+
+    private boolean check(ListNode head) {
+        if (head != null) {
+            if (!check(head.next)) {
+                return false;
+            }
+            if (head.val != front.val) {
+                return false;
+            }
+            front = front.next;
+        }
+        return true;
+    }
+}
+```
+
+</details>
+
+**解法三** 栈
+
+栈正好是先进后出，将链表遍历一遍，然后逐个节点出栈比较。
+
+时间复杂度：O($n$)  
+空间复杂度：O($n$)
+
+<details>
+<summary>栈</summary>
+
+```java
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if (head == null) {
+            return true;
+        }
+        Deque<ListNode> stack = new LinkedList<>();
+        ListNode p = head;
+        while (p != null) {
+            stack.push(p);
+            p = p.next;
+        }
+        p = head;
+        while (!stack.isEmpty()) {
+            if (p.val != stack.peek().val) {
+                return false;
+            }
+            p = p.next;
+            stack.pop();
+        }
+        return true;
+    }
+}
+```
+
+</details>
+
+**解法四** 反转半段链表 + 双指针
+
+可以先用快慢指针找到链表的中点，将后半段链表反转，此时链表分成了前后两段，遍历两段链表逐个节点比较即可判断。
+
+这个解法不需要额外的空间，但是会破坏链表的结构，如果要求不能破坏链表结构，在返回结果之前，需要将后半段再反转一次，接到前半段上。
+
+时间复杂度：O($n$)  
+空间复杂度：O($1$)
+
+<details>
+<summary>双指针</summary>
+
+```java
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if (head == null) {
+            return true;
+        }
+        Deque<ListNode> stack = new LinkedList<>();
+        ListNode p = head;
+        while (p != null) {
+            stack.push(p);
+            p = p.next;
+        }
+        p = head;
+        while (!stack.isEmpty()) {
+            if (p.val != stack.peek().val) {
+                return false;
+            }
+            p = p.next;
+            stack.pop();
+        }
+        return true;
+    }
+}
+```
+
+</details>
+---
