@@ -598,3 +598,139 @@ class Solution {
 
 </details>
 ---
+
+## [167. 两数之和 II - 输入有序数组](https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted)
+
+难度: 🟡 Medium ⭐⭐
+
+给你一个下标从 **1** 开始的整数数组 `numbers` ，该数组已按** __非递减顺序排列**。
+
+请你从数组中找出满足相加之和等于目标数 `target` 的 **两个** 数。令这两个数分别是 `numbers[index<sub>1</sub>]` 和 `numbers[index<sub>2</sub>]` ，其中 `1 <= index<sub>1</sub> < index<sub>2</sub> <= numbers.length` 。
+
+以长度为 2 的整数数组 `[index<sub>1</sub>, index<sub>2</sub>]` 的形式返回这两个整数的下标 `index<sub>1</sub>`__和__`index<sub>2</sub>`。
+
+你可以假设每个输入 **只对应唯一的答案** ，而且你 **不可以** 重复使用相同的元素。
+
+你所设计的解决方案必须只使用常数级的额外空间。
+
+**示例 1：**
+
+> **输入：** numbers = [** _2_**,** _7_**,11,15], target = 9  
+> **输出：** [1,2]  
+> **解释：** 2 与 7 之和等于目标数 9 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 2 。返回 [1, 2] 。  
+
+**示例 2：**
+
+> **输入：** numbers = [** _2_**,3,** _4_**], target = 6  
+> **输出：** [1,3]  
+> **解释：** 2 与 4 之和等于目标数 6 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 3 。返回 [1, 3] 。  
+
+**示例 3：**
+
+> **输入：** numbers = [** _-1_**,** _0_**], target = -1  
+> **输出：** [1,2]  
+> **解释：** -1 与 0 之和等于目标数 -1 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 2 。返回 [1, 2] 。  
+
+**提示：**
+
+- `2 <= numbers.length <= 3 * 10⁴`
+- `-1000 <= numbers[i] <= 1000`
+- `numbers` 按 **非递减顺序** 排列
+- `-1000 <= target <= 1000`
+- **仅存在一个有效答案**
+
+**解法一** 双指针
+
+由于数组有序，只需要两个指针分别指向数组首尾，两数之和比 target 小时，说明需要更大的数，将左指针右移，反之将右指针左移。
+
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
+
+<details>
+<summary>双指针</summary>
+
+```java
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int left = 0;
+        int rihgt = numbers.length - 1;
+        int sum;
+        while (left < rihgt) {
+            sum = numbers[left] + numbers[rihgt];
+            if (sum == target) {
+                return new int[] { left + 1, rihgt + 1};
+            } else if (sum < target) {
+                left++;
+            } else {
+                rihgt--;
+            }
+        }
+        return new int[] { -1, -1 };
+    }
+}
+```
+
+</details>
+---
+
+## [392. 判断子序列](https://leetcode.cn/problems/is-subsequence)
+
+难度: 🟢 Easy ⭐⭐
+
+给定字符串 **s** 和 **t** ，判断 **s** 是否为 **t** 的子序列。
+
+字符串的一个子序列是原始字符串删除一些（也可以不删除）字符而不改变剩余字符相对位置形成的新字符串。（例如，`"ace"`是`"abcde"`的一个子序列，而`"aec"`不是）。
+
+**进阶：**
+
+如果有大量输入的 S，称作 S1, S2, ... , Sk 其中 k >= 10亿，你需要依次检查它们是否为 T 的子序列。在这种情况下，你会怎样改变代码？
+
+**示例 1：**
+
+> **输入：** s = "abc", t = "ahbgdc"  
+> **输出：** true  
+
+**示例 2：**
+
+> **输入：** s = "axc", t = "ahbgdc"  
+> **输出：** false  
+
+**提示：**
+
+- `0 <= s.length <= 100`
+- `0 <= t.length <= 10^4`
+- 两个字符串都只由小写字符组成。
+
+**解法一** 快慢指针
+
+快慢指针分别指向两个字符串，字符相同就一起走，字符不同就只走快指针。最终看慢指针走完后，是否走到了 s 字符串的最后。
+
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
+
+<details>
+<summary>代码</summary>
+
+```java
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        char[] ss = s.toCharArray();
+        char[] tt = t.toCharArray();
+
+        int slow = 0;
+        int fast = 0;
+        while (slow < ss.length && fast < tt.length) {
+            if (ss[slow] == tt[fast]) {
+                slow++;
+                fast++;
+            } else {
+                fast++;
+            }
+        }
+        return ss.length == slow;
+    }
+}
+```
+
+</details>
+---
