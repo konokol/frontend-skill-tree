@@ -1,7 +1,5 @@
 # 双指针
 
----
-
 ## [11.盛水最多的容器](https://leetcode.cn/problems/container-with-most-water)
 
 难度: 🟡 Medium ⭐️⭐️
@@ -35,13 +33,13 @@
 
 **解法一** 双指针
 
-左右指针初始指向边界，高度较小的指针向中心移动，移动过程中实时计算面积。
+短板效应，始终去更新短板才可能围成更大高度。左右指针初始指向边界，高度较小的指针向中心移动，移动过程中实时计算面积。
 
 时间复杂度：O($n$)  
 空间复杂度：O($1$)  
 
 <details>
-  <summary>双指针</summary>
+<summary>双指针</summary>
 
 ```java
 class Solution {
@@ -58,6 +56,35 @@ class Solution {
                 right--;
             }
             
+        }
+        return max;
+    }
+}
+```
+
+</details>
+
+还有一种写法，每次计算完高度后，左右指针尽可能向更高的更高的高度移动，平均时间更优。
+
+<details>
+<summary>双指针</summary>
+
+```java
+class Solution {
+    public int maxArea(int[] height) {
+        int max = 0;
+        int left = 0;
+        int right = height.length - 1;
+        while (left < right) {
+            int w = right - left;
+            int h = Math.min(height[left], height[right]);
+            max = Math.max(max, w * h);
+            while (left < right && height[left] <= h) {
+                left++;
+            }
+            while (left < right && height[right] <= h) {
+                right--;
+            }
         }
         return max;
     }
@@ -178,7 +205,7 @@ class Solution {
 
 难度: 🟢 Easy ⭐
 
-给你一个数组 `nums`__和一个值 `val`，你需要 **[原地](https://baike.baidu.com/item/%E5%8E%9F%E5%9C%B0%E7%AE%97%E6%B3%95)** 移除所有数值等于 `val`__的元素。元素的顺序可能发生改变。然后返回 `nums` 中与 `val` 不同的元素的数量。
+给你一个数组 `nums`__和一个值 `val`，你需要 **[原地](https://baike.baidu.com/item/%E5%8E%9F%E5%9C%B0%E7%AE%97%E6%B3%95)** 移除所有数值等于 `val` 的元素。元素的顺序可能发生改变。然后返回 `nums` 中与 `val` 不同的元素的数量。
 
 假设 `nums` 中不等于 `val` 的元素数量为 `k`，要通过此题，您需要执行以下操作：
 
@@ -234,9 +261,10 @@ for (int i = 0; i < k; i++) {
 [不推荐] 直接2层循环，遇到重复的元素，把后面的元素都覆盖到前面。
 
 <details>
-  <summary>暴力遍历</summary>
+<summary>暴力遍历</summary>
   
-  ```java
+```java
+class Solution {
     public int removeElement(int[] nums, int val) {
         int k = 0;
         for (int i = 0; i < nums.length - k;) {
@@ -251,7 +279,8 @@ for (int i = 0; i < k; i++) {
         }
         return nums.length - k;
     }
-  ```
+}
+```
 
 </details>
 
@@ -317,50 +346,74 @@ class Solution {
 ```
 
 </details>
-
 ---
 
-## [42.接雨水](https://leetcode.cn/problems/trapping-rain-water/description)
+## [42. 接雨水](https://leetcode.cn/problems/trapping-rain-water)
 
-难度: 🔴 Hard ⭐️⭐️⭐️
+难度: 🔴 Hard ⭐⭐⭐
 
-给定 n 个非负整数表示每个宽度为 1 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。
+给定 `n` 个非负整数表示每个宽度为 `1` 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2018/10/22/rainwatertrap.png)
+
+> **输入：** height = [0,1,0,2,1,0,1,3,2,1,2,1]  
+> **输出：** 6  
+> **解释：** 上面是由数组 [0,1,0,2,1,0,1,3,2,1,2,1] 表示的高度图，在这种情况下，可以接 6 个单位的雨水（蓝色部分表示雨水）。  
+
+**示例 2：**
+
+> **输入：** height = [4,2,0,3,2,5]  
+> **输出：** 9  
+
+**提示：**
+
+- `n == height.length`
+- `1 <= n <= 2 * 10⁴`
+- `0 <= height[i] <= 10⁵`
 
 **解法一** 双指针
 
 从两端向中间移动，维护左右两边的最大高度，雨水量取决于两边较小值。
 
+时间复杂度：O($n$)
+空间复杂度：O($1$)
+
 <details>
-  <summary>双指针</summary>
+<summary>双指针</summary>
 
 ```java
-public int trap(int[] height) {
-    if (height == null || height.length == 0) {
-        return 0;
-    }
-    int left = 0;
-    int right = height.length - 1;
-    int leftMax = 0;
-    int rightMax = 0;
-    int water = 0;
-    while (left < right) {
-        if (height[left] < height[right]) {
-            if (height[left] >= leftMax) {
-                leftMax = height[left];
-            } else {
-                water += leftMax - height[left];
-            }
-            left++;
-        } else {
-            if (height[right] >= rightMax) {
-                rightMax = height[right];
-            } else {
-                water += rightMax - height[right];
-            }
-            right--;
+class Solution {
+
+    public int trap(int[] height) {
+        if (height == null || height.length == 0) {
+            return 0;
         }
+        int left = 0;
+        int right = height.length - 1;
+        int leftMax = 0;
+        int rightMax = 0;
+        int water = 0;
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= leftMax) {
+                    leftMax = height[left];
+                } else {
+                    water += leftMax - height[left];
+                }
+                left++;
+            } else {
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } else {
+                    water += rightMax - height[right];
+                }
+                right--;
+            }
+        }
+        return water;
     }
-    return water;
 }
 ```
 
@@ -370,8 +423,11 @@ public int trap(int[] height) {
 
 先预处理出每个位置左边最大值和右边最大值，然后遍历计算每个位置能接的雨水。
 
+时间复杂度：O($n$)
+空间复杂度：O($n$)
+
 <details>
-  <summary>动态规划</summary>
+<summary>动态规划</summary>
 
 ```java
 public int trap(int[] height) {
@@ -408,8 +464,11 @@ public int trap(int[] height) {
 
 使用栈保存下标，遇到比栈顶低的柱子就计算积水，利用单调栈的性质减少计算量。
 
+时间复杂度：O($n$)
+空间复杂度：O($n$)
+
 <details>
-  <summary>单调栈</summary>
+<summary>单调栈</summary>
 
 ```java
 public int trap(int[] height) {
@@ -532,7 +591,7 @@ class Solution {
 > **输入：** nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3  
 > **输出：** [1,2,2,3,5,6]  
 > **解释：** 需要合并 [1,2,3] 和 [2,5,6] 。  
-> 合并结果是 [_**1** _,_**2** _,2,_**3** _,5,6] ，其中斜体加粗标注的为 nums1 中的元素。  
+> 合并结果是 [_**1** _,_**2** _,2,_**3**_,5,6] ，其中斜体加粗标注的为 nums1 中的元素。  
 
 **示例 2：**
 
@@ -603,11 +662,11 @@ class Solution {
 
 难度: 🟡 Medium ⭐⭐
 
-给你一个下标从 **1** 开始的整数数组 `numbers` ，该数组已按** __非递减顺序排列**。
+给你一个下标从 **1** 开始的整数数组 `numbers` ，该数组已按**__非递减顺序排列**。
 
 请你从数组中找出满足相加之和等于目标数 `target` 的 **两个** 数。令这两个数分别是 `numbers[index<sub>1</sub>]` 和 `numbers[index<sub>2</sub>]` ，其中 `1 <= index<sub>1</sub> < index<sub>2</sub> <= numbers.length` 。
 
-以长度为 2 的整数数组 `[index<sub>1</sub>, index<sub>2</sub>]` 的形式返回这两个整数的下标 `index<sub>1</sub>`__和__`index<sub>2</sub>`。
+以长度为 2 的整数数组 `[index<sub>1</sub>, index<sub>2</sub>]` 的形式返回这两个整数的下标 `index<sub>1</sub>`**和**`index<sub>2</sub>`。
 
 你可以假设每个输入 **只对应唯一的答案** ，而且你 **不可以** 重复使用相同的元素。
 
@@ -615,19 +674,19 @@ class Solution {
 
 **示例 1：**
 
-> **输入：** numbers = [** _2_**,** _7_**,11,15], target = 9  
+> **输入：** numbers = [**2**,**7**,11,15], target = 9  
 > **输出：** [1,2]  
 > **解释：** 2 与 7 之和等于目标数 9 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 2 。返回 [1, 2] 。  
 
 **示例 2：**
 
-> **输入：** numbers = [** _2_**,3,** _4_**], target = 6  
+> **输入：** numbers = [**2**,3,**4**], target = 6  
 > **输出：** [1,3]  
 > **解释：** 2 与 4 之和等于目标数 6 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 3 。返回 [1, 3] 。  
 
 **示例 3：**
 
-> **输入：** numbers = [** _-1_**,** _0_**], target = -1  
+> **输入：** numbers = [**-1**,**0**], target = -1  
 > **输出：** [1,2]  
 > **解释：** -1 与 0 之和等于目标数 -1 。因此 index<sub>1</sub> = 1, index<sub>2</sub> = 2 。返回 [1, 2] 。  
 
@@ -709,7 +768,7 @@ class Solution {
 空间复杂度：O($1$)  
 
 <details>
-<summary>代码</summary>
+<summary>双指针</summary>
 
 ```java
 class Solution {
@@ -733,4 +792,35 @@ class Solution {
 ```
 
 </details>
+
+双指针还有一种写法是固定左边界，用二分法查找右边界，不过这种写法的时间复杂度是 O($n \log n$)。
+
+<details>
+<summary>双指针 + 二分查找</summary>
+
+```java
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        for (int i = 0; i < numbers.length; i++) {
+            int left = i + 1;
+            int rihgt = numbers.length - 1;
+            while (left <= rihgt) {
+                int mid = left + (rihgt - left) / 2;
+                int sum = numbers[i] + numbers[mid];
+                if (sum == target) {
+                    return new int[] { i + 1, mid + 1 };
+                } else if (sum < target) {
+                    left = mid + 1;
+                } else {
+                    rihgt = mid - 1;
+                }
+            }
+        }
+        return new int[] { -1, -1 };
+    }
+}
+```
+
+</details>
+
 ---

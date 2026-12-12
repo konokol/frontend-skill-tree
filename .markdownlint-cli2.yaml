@@ -13,6 +13,7 @@ config:
       - details
       - summary
       - sup
+      - sub
 
   MD060:
     style: any
