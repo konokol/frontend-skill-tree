@@ -787,8 +787,30 @@ class Solution {
 
 由于题目中规定了链表的值 -10<sup>5</sup> <= Node.val <= 10<sup>5</sup>，可以在遍历到每个节点之后，加一个固定的偏移，比如 200000，这样遍历过的节点 val 值都超过了 100000。
 
+标记法会破坏原链表，如果要求不能破坏原链表，还需要再恢复回来。
+
 时间复杂度：O($n$)  
 空间复杂度：O($1$)
+
+<details>
+<summary>标记法</summary>
+
+```java
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode p = head;
+        while (p != null) {
+            if (p.val > 100_000) {
+                return true;
+            }
+            p.val = p.val + 200_000;
+            p = p.next;
+        }
+        return false;
+    }
+}
+```
+</details>
 
 ---
 
