@@ -97,6 +97,7 @@ nav:
     - ContentProvider: pages/android/1-basic/04-contentprovider.md
     - Fragment: pages/android/1-basic/05-fragment.md
     - View: pages/android/1-basic/06-view.md
+    - SurfaceView: pages/android/1-basic/14-surfaceview.md
     - 动画: pages/android/1-basic/07-animations.md
     - 事件机制: pages/android/1-basic/08-event.md
     - 消息机制: pages/android/1-basic/09-handler.md
