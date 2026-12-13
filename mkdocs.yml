@@ -182,7 +182,10 @@ nav:
   - 网络:
     - HTTP协议详解: pages/cs/internet/HTTP.md
   - 操作系统:
-    - 敬请期待: pages/cs/os/none.md
+    - 进程与线程: pages/cs/os/01-process-thread.md
+    - 内存管理: pages/cs/os/02-memory.md
+    - 文件系统: pages/cs/os/03-file-system.md
+    - CPU调度: pages/cs/os/04-cpu-scheduling.md
   - 算法:
     - 数据结构: pages/cs/algorithm/data-structure/index.md
     - Leetcode常见题: 
