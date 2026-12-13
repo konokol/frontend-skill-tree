@@ -20,7 +20,6 @@
 
 DiskLruCache --> 弱引用，当引用计数器为0时
 
-
 ## 图片加载优化
 
 ### 图片占用的大小
@@ -42,7 +41,6 @@ size = 原图高度 * (设备的 dpi / 目录对应的 dpi ) 新图的宽度 = �
 - 图片加载成功率
 - 图片加载速度
 
-
 ## 高效加载图片
 
 **加载缩略图**
@@ -53,8 +51,9 @@ BitmapFactory.Options解码图片，inJustDecodeBound选项，置为true的时�
 
 使用LruCache，根据设备可用内存，缩放后图片的大小，图片使用频率等情况设计缓存。还可以实现大图后台线程加载。
 
+---
+*参考*  
 
-*参考*
-[Android高效加载大图、多图解决方案，有效避免程序OOM](http://blog.csdn.net/guolin_blog/article/details/9316683)  
-https://juejin.cn/post/6987360280686624804  
-https://juejin.cn/post/7095565564029960206  
+- [Android高效加载大图、多图解决方案，有效避免程序OOM](http://blog.csdn.net/guolin_blog/article/details/9316683)  
+- https://juejin.cn/post/6987360280686624804  
+- https://juejin.cn/post/7095565564029960206  

@@ -21,10 +21,11 @@
 首次启动时，正常启动普通的odex，再在后台启动一个进程，单独做odex操作。通过JNI的调用查到系统加载的Dex文件，把从apk中直接解压的文件放到PathClassLoader中。
 
 3、启动阶段耗时操作的优化
- - onCreate中布局的优化。
- - IPC的治理，非必要的结果缓存
- - IO层面，减少非必要的IO
- - CPU方面，线程管控，使用线程池
+
+- onCreate中布局的优化。
+- IPC的治理，非必要的结果缓存
+- IO层面，减少非必要的IO
+- CPU方面，线程管控，使用线程池
 
 4、启动任务
 
@@ -45,8 +46,10 @@
 
 ## 治理
 
-*参考*
-https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502  
-https://juejin.cn/post/6844903710020091917  
-https://juejin.cn/post/6844903705028853767
-https://uaxe.github.io/geektime-docs/%E5%89%8D%E7%AB%AF-%E7%A7%BB%E5%8A%A8/Android%E5%BC%80%E5%8F%91%E9%AB%98%E6%89%8B%E8%AF%BE/07%20-%20%E5%90%AF%E5%8A%A8%E4%BC%98%E5%8C%96%EF%BC%88%E4%B8%8A%EF%BC%89%EF%BC%9A%E4%BB%8E%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B%E7%9C%8B%E5%90%AF%E5%8A%A8%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96/#_2
+---
+*参考*  
+
+- https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502  
+- https://juejin.cn/post/6844903710020091917  
+- https://juejin.cn/post/6844903705028853767
+- https://uaxe.github.io/geektime-docs/%E5%89%8D%E7%AB%AF-%E7%A7%BB%E5%8A%A8/- Android%E5%BC%80%E5%8F%91%E9%AB%98%E6%89%8B%E8%AF%BE/07%20-%20%E5%90%AF%E5%8A%A8%E4%BC%98%E5%8C%96%EF%BC%88%E4%B8%8A%EF%BC%89%EF%BC%9A%E4%BB%8E%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B%E7%9C%8B%E5%90%AF%E5%8A%A8%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96/#_2
