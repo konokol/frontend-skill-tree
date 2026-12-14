@@ -2,37 +2,125 @@
 
 ## [56. 合并区间](https://leetcode.cn/problems/merge-intervals)
 
-难度: 🟡 Medium ⭐️⭐️⭐️
+难度: 🟡 Medium ⭐⭐⭐
 
-以数组 `intervals` 表示若干个区间的集合，其中单个区间为 `intervals[i] = [starti, endi]` 。请你合并所有重叠的区间，并返回 一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。
+以数组 `intervals` 表示若干个区间的集合，其中单个区间为 intervals[i] = [start<sub>i</sub>, end<sub>i</sub>] 。请你合并所有重叠的区间，并返回 _一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间_ 。
 
-**解法一** 排序
+**示例 1：**
+
+> **输入：** intervals = [[1,3],[2,6],[8,10],[15,18]]  
+> **输出：** [[1,6],[8,10],[15,18]]  
+> **解释：** 区间 [1,3] 和 [2,6] 重叠, 将它们合并为 [1,6].  
+
+**示例 2：**
+
+> **输入：** intervals = [[1,4],[4,5]]  
+> **输出：** [[1,5]]  
+> **解释：** 区间 [1,4] 和 [4,5] 可被视为重叠区间。  
+
+**示例 3：**
+
+> **输入：** intervals = [[4,7],[1,4]]  
+> **输出：** [[1,7]]  
+> **解释：** 区间 [1,4] 和 [4,7] 可被视为重叠区间。  
+
+**提示：**
+
+- `1 <= intervals.length <= 10⁴`
+- `intervals[i].length == 2`
+- `0 <= start<sub>i</sub> <= end<sub>i</sub> <= 10⁴`
+
+**解法一** 左值排序
 
 对区间按左值排序，在循环中区间有重叠时合并，右值取最大值，没有重叠时，不合并。
 
+时间复杂度：O($n \log n$)  
+空间复杂度：O($\log n$)  
+
 <details>
-  <summary>左值排序</summary>
-  
-  ```java
+<summary>左值排序</summary>
+
+```java
+class Solution {
     public int[][] merge(int[][] intervals) {
         Arrays.sort(intervals, (int[] a, int[] b) -> {
-            return a[0] - b[0];
-        });
-        List<int[]> resultList = new ArrayList<>();
-        resultList.add(intervals[0]);
-        for (int i = 1; i < intervals.length; i++) {
-            int[] range = intervals[i];
-            int[] merged = resultList.get(resultList.size() - 1);
-            if (range[0] > merged[1]) {
-                resultList.add(range);
+            if (a[0] == b[0]) {
+                return Integer.compare(a[1], b[1]);
             } else {
-                merged[1] = Math.max(range[1], merged[1]);
+                return Integer.compare(a[0], b[0]);
+            }
+        });
+        List<int[]> list = new ArrayList<>();
+        int start = intervals[0][0];
+        int end = intervals[0][0];
+        for (int[] interval: intervals) {
+            if (interval[0] > end) {
+                list.add(new int[] {start, end});
+                start = interval[0];
+                end = interval[1];
+            } else {
+                end = Math.max(end, interval[1]);
             }
         }
-        return resultList.toArray(new int[resultList.size()][]);
+        list.add(new int[] {start, end});
+        return list.toArray(new int[list.size()][2]);
     }
-  ```
+}
+```
+
 </details>
+---
+
+## [57. 插入区间](https://leetcode.cn/problems/insert-interval)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+给你一个 **无重叠的** ，按照区间起始端点排序的区间列表 `intervals`，其中 intervals[i] = [start<sub>i</sub>, end<sub>i</sub>] 表示第 `i` 个区间的开始和结束，并且 `intervals` 按照 start<sub>i</sub> 升序排列。同样给定一个区间 `newInterval = [start, end]` 表示另一个区间的开始和结束。
+
+如果两个区间 **至少** 共享一个点，则认为它们是重叠的。
+
+在 `intervals` 中插入区间 `newInterval`，使得 `intervals` 依然按照 start<sub>i</sub> 升序排列，且区间之间不重叠（如果有必要的话，可以合并区间）。
+
+返回插入之后的 `intervals`。
+
+**注意** 你不需要原地修改 `intervals`。你可以创建一个新数组然后返回它。
+
+**示例 1：**
+
+> **输入：** intervals = [[1,3],[6,9]], newInterval = [2,5]  
+> **输出：** [[1,5],[6,9]]  
+
+**示例 2：**
+
+> **输入：** intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]  
+> **输出：** [[1,2],[3,10],[12,16]]  
+> **解释：** 这是因为新的区间 [4,8] 与 [3,5],[6,7],[8,10] 重叠。  
+
+**提示：**
+
+- `0 <= intervals.length <= 10⁴`
+- `intervals[i].length == 2`
+- `0 <= start<sub>i</sub> <= end<sub>i</sub> <= 10⁵`
+- `intervals` 根据 `start<sub>i</sub>` 按 **升序** 排列
+- `newInterval.length == 2`
+- `0 <= start <= end <= 10⁵`
+
+**解法一** 
+
+<!-- 在此填写解题思路 -->
+
+时间复杂度：O($$)  
+空间复杂度：O($$)  
+
+<details>
+<summary>代码</summary>
+
+```java
+// 在此粘贴代码
+```
+
+</details>
+---
 
 ## [435. 无重叠区间](https://leetcode.cn/problems/non-overlapping-intervals/description/)
 
@@ -77,7 +165,7 @@
 当前分组中，至少存在一个区间，和上一组不重叠，选择任意一个满足条件的区间即可，例如下图中的第二组；
 当前分组中，所有区间都和上一组重叠了，则这一组的区间都不选，例如下图中的第三组；
 
-```
+```text
     
     第一组：
         ====== ✅
@@ -106,11 +194,12 @@
 
 那么，如何定义每一组呢？我们选定排序的区间的右值作为组的分割线，用right来标记当前遍历的组的右边界，初始值就是第一组的区间终点，即 intervals[0][1]。遍历过程中，找到满足条件的区间后，选中它（保留区间数加一），右边界移动到下一组。
 
-
 <details>
-    <summary>分组</summary>
+<summary>分组</summary>
 
-    ```java
+```java
+class Solution {
+
     public int eraseOverlapIntervals(int[][] intervals) {
         Arrays.sort(intervals, (int[] a, int[] b) -> {
             return a[1] - b[1];
@@ -125,6 +214,8 @@
         }
         return intervals.length - keep;
     }
-    ```
+}
+```
 
 </details>
+---
