@@ -136,14 +136,16 @@ nav:
     - RxJava: pages/android/4-thirdpart/08-rxjava.md
   - Framework:
     - 源码阅读: pages/android/5-framework/00-source-code.md
-    - 系统启动流程: pages/android/5-framework/01-system-boot.md
-    - Activity的启动流程: pages/android/5-framework/02-activity.md
-    - WMS 与渲染管线: pages/android/5-framework/03-window.md
-    - 包管理机制: pages/android/5-framework/04-package.md
-    - 事件机制: pages/android/5-framework/05-input.md
-    - 渲染机制: pages/android/5-framework/06-render.md
-    - Binder通信机制: pages/android/5-framework/09-binder.md
-    - Android虚拟机: pages/android/5-framework/10-art.md
+    - JNI: pages/android/5-framework/01-jni.md
+    - Binder机制: pages/android/5-framework/02-binder.md
+    - 消息机制: pages/android/5-framework/03-message.md
+    - Android 虚拟机: pages/android/5-framework/09-art.md
+    - 系统启动流程: pages/android/5-framework/11-system-boot.md
+    - Activity 启动流程: pages/android/5-framework/23-activity.md
+    - 窗口添加流程: pages/android/5-framework/31-window.md
+    - 渲染机制: pages/android/5-framework/33-render.md
+    - 包管理机制: pages/android/5-framework/25-package.md
+    - 事件机制: pages/android/5-framework/35-input.md
   - 工具与工程:
     - Android打包: pages/android/6-tools/00-tools.md
     - 打包流程: pages/android/6-tools/01-apk-build.md

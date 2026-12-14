@@ -46,5 +46,4 @@
 13、Service启动与绑定  
 14、BroadcastReceiver发送与接收  
 15、ContentProvider启动流程  
-16、ListView与RecyclerView  
-17、Android虚拟机  
+16、Android虚拟机  

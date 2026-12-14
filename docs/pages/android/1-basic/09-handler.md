@@ -81,6 +81,8 @@ epoll是Linux内核提供的一种I/O多路复用机制，用于监听文件描�
 
 MainHandler.post一个死循环的Runnable，主动调用Lopper.loop()，并把它的异常捕获了。
 
+---
+
 *参考*  
 
 [Android 异步消息处理机制 让你深入理解 Looper、Handler、Message三者关系](http://blog.csdn.net/lmj623565791/article/details/38377229)
