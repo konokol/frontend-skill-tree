@@ -1331,7 +1331,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/00-java-memory-model/" class="md-nav__link">
+      <a href="../../../java/5-jvm/00-jmm/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1352,11 +1352,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/01-classload/" class="md-nav__link">
+      <a href="../../../java/5-jvm/01-gc/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    类加载
+    垃圾回收(GC)
   </span>
   
 
@@ -1373,11 +1373,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/02-gc/" class="md-nav__link">
+      <a href="../../../java/5-jvm/02-classload/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    垃圾回收(GC)
+    类加载
   </span>
   
 
@@ -1737,17 +1737,17 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="泛型类与泛型函数">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       型变
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="型变">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#in-out" class="md-nav__link">
@@ -1782,11 +1782,80 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      泛型约束（where 多重上界）
+      泛型约束
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reified" class="md-nav__link">
+    <span class="md-ellipsis">
+      类型擦除与 reified 具体化
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      底层原理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="底层原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      类型擦除与上界替换
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      反射获取泛型的原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridge-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      桥接方法（Bridge Methods）与多态保证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reified_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      reified 的字节码内联替换
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-out_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      in / out 型变在字节码中的体现
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2062,7 +2131,7 @@
         
   
   <span class="md-ellipsis">
-    通信
+    通信 (Channel)
   </span>
   
 
@@ -2083,7 +2152,7 @@
         
   
   <span class="md-ellipsis">
-    协程进阶与源码
+    协程进阶
   </span>
   
 
@@ -2128,16 +2197,125 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../3-flow/0-flow/" class="md-nav__link">
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Flow
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Flow
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/1-flow-basic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow基础
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/2-flow-operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow操作符
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/3-flow-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow高级特性
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/4-flow-backpressure/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow背压
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2213,7 +2391,7 @@
         
   
   <span class="md-ellipsis">
-    KSP（Kotlin Symbol Processing）
+    KSP (Kotlin Symbol Processing)
   </span>
   
 
@@ -2452,7 +2630,7 @@
         
   
   <span class="md-ellipsis">
-    iOS（Swift/OC）互操作
+    iOS (Swift/OC) 互操作
   </span>
   
 
@@ -2757,6 +2935,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/1-basic/14-surfaceview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SurfaceView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/1-basic/07-animations/" class="md-nav__link">
         
   
@@ -3013,6 +3212,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/2-performance/00-tools/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    性能优化工具
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/2-performance/01-startup/" class="md-nav__link">
         
   
@@ -3101,7 +3321,7 @@
         
   
   <span class="md-ellipsis">
-    crash
+    Crash
   </span>
   
 
@@ -3139,11 +3359,32 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/2-performance/09-tools/" class="md-nav__link">
+      <a href="../../../android/2-performance/07-network/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    性能优化工具
+    网络优化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/2-performance/08-battery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    电量优化
   </span>
   
 
@@ -3165,27 +3406,6 @@
   
   <span class="md-ellipsis">
     热修复
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/2-performance/11-plugins/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    插件化
   </span>
   
 
@@ -3295,6 +3515,27 @@
   
   <span class="md-ellipsis">
     组件化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/3-arch/11-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    插件化
   </span>
   
 
@@ -3592,11 +3833,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/00-android-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/00-source-code/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    源码阅读计划
+    源码阅读
   </span>
   
 
@@ -3613,7 +3854,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/01-system-boot/" class="md-nav__link">
+      <a href="../../../android/5-framework/01-jni/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/02-binder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Binder机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/03-message/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/09-art/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 虚拟机
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/11-system-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3634,11 +3959,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/02-activity-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Activity的启动流程
+    Activity 启动流程
   </span>
   
 
@@ -3655,11 +3980,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/09-binder/" class="md-nav__link">
+      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Binder通信机制
+    窗口添加流程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    包管理机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    事件机制
   </span>
   
 
@@ -3810,7 +4198,7 @@
             
   
   <span class="md-ellipsis">
-    新特性
+    Compose
   </span>
   
 
@@ -3819,6 +4207,178 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Compose
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/1-concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心概念
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/2.state-recomposition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    状态与重组机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/3-side-effects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    副作用
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/4-layout-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    布局、修饰符与列表
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/5-internals-performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    编译期与底层架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/6-interoperability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    混合开发与渐进式迁移
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    新特性
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             新特性
           </label>
@@ -3831,11 +4391,95 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/99-new-feature/l~p/" class="md-nav__link">
+      <a href="../../../android/99-new-feature/5~8/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Android L~O
+    Android 5.0~8.1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/9~11/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 9~11
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/12~13/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 12~13
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/14~15/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 14~15
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/16~17/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 16~17
   </span>
   
 
@@ -4431,11 +5075,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/os/none/" class="md-nav__link">
+      <a href="../../../cs/os/01-process-thread/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    敬请期待
+    进程与线程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/02-memory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    内存管理
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/03-file-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    文件系统
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/04-cpu-scheduling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CPU调度
   </span>
   
 
@@ -4557,11 +5264,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/01-array%26string/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/01-array/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    数组/字符串
+    数组
   </span>
   
 
@@ -4578,7 +5285,28 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/02-linked-list/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/02-string/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    字符串
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/03-linked-list/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4599,7 +5327,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/03-hashmap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/04-hashmap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4620,7 +5348,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/04-stack/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/05-stack/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4641,7 +5369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/05-heap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/06-heap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4662,7 +5390,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/06-tree/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/07-tree/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4683,7 +5411,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/07-graph/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/08-graph/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4704,7 +5432,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/08-intervals/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/09-intervals/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4725,32 +5453,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/09-matrix/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/10-matrix/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     矩阵
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/10-math/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    数学问题
   </span>
   
 
@@ -4872,70 +5579,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/16-dynamic-programmings-i/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/17-dynamic-programmings-ii/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    多维动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/18-bit-manipulation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    位运算
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/19-sort/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/16-sort/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4956,7 +5600,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/20-binary/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/17-binary/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4977,7 +5621,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/21-others/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/18-dynamic-programmings-i/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/19-dynamic-programmings-ii/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    多维动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/20-bit-manipulation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    位运算
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/21-math/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数学问题
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/22-others/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5047,17 +5775,17 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="泛型类与泛型函数">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       型变
     </span>
   </a>
   
-</li>
+    <nav class="md-nav" aria-label="型变">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#in-out" class="md-nav__link">
@@ -5092,11 +5820,80 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      泛型约束（where 多重上界）
+      泛型约束
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reified" class="md-nav__link">
+    <span class="md-ellipsis">
+      类型擦除与 reified 具体化
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      底层原理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="底层原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      类型擦除与上界替换
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      反射获取泛型的原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bridge-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      桥接方法（Bridge Methods）与多态保证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reified_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      reified 的字节码内联替换
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-out_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      in / out 型变在字节码中的体现
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5117,11 +5914,171 @@
 
 <h1 id="_1">泛型</h1>
 <h2 id="_2">泛型类与泛型函数</h2>
-<h3 id="_3">型变</h3>
+<p>在 Kotlin 中，使用尖括号 <code>&lt;T&gt;</code> 来声明类型参数。编译器通常能根据传入的参数自动推断类型，无需显式指定。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// 1. 泛型类</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kd">class</span><span class="w"> </span><span class="nc">Box</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">item</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="c1">// 2. 泛型接口</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="kd">interface</span><span class="w"> </span><span class="nc">Repository</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getById</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">T</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="p">}</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="c1">// 3. 泛型函数（类型参数放在 fun 关键字之后）</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">singletonList</span><span class="p">(</span><span class="n">item</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="s">"Hello"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 编译器自动推断为 Box&lt;String&gt;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">singletonList</span><span class="p">(</span><span class="m">42</span><span class="p">)</span><span class="w"> </span><span class="c1">// 自动推断为 List&lt;Int&gt;</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h2 id="_3">型变</h2>
+<p>型变：当两个类型存在父子关系时，由它们组成的复杂类型（如泛型容器 <code>List&lt;T&gt;</code>）之间是否也存在父子关系。</p>
 <h3 id="in-out">声明处型变（in 逆变、out 协变）</h3>
+<p>在默认情况下，Kotlin 的泛型是不型变（Invariant）的，即 <code>List&lt;String&gt;</code> 并不是 <code>List&lt;Any&gt;</code> 的子类型。为了解决类型安全下的多态问题，Kotlin 引入了声明处型变（借鉴了 Joshua Bloch 的 PECS 原则：Producer-Extends, Consumer-Super）</p>
+<table>
+<thead>
+<tr>
+<th>关键字</th>
+<th>概念</th>
+<th>角色定位</th>
+<th>限制与规则</th>
+<th>Java 对应概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>out</code></td>
+<td>协变（Covariance）</td>
+<td>生产者（Producer）</td>
+<td>只能作为返回值输出，不能作为函数参数写入。若 A 是 B 的子类，则 <code>Producer&lt;A&gt;</code> 是 <code>Producer&lt;B&gt;</code> 的子类</td>
+<td><code>? extends T</code></td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>逆变（Contravariance）</td>
+<td>消费者（Consumer）</td>
+<td>只能作为函数参数写入，不能作为返回值输出。若 A 是 B 的子类，则 <code>Consumer&lt;B&gt;</code> 是 <code>Consumer&lt;A&gt;</code> 的子类</td>
+<td><code>? super T</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="_4">使用处型变（类型投影）</h3>
+<p>使用一个本身不支持声明处型变的类（如同时支持读写的 <code>Array&lt;T&gt;</code>）时，可以在使用处通过投影限制其行为，在参数声明中添加 out 或 in。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 限制 from 数组只能读取，不能写入，从而允许传入 Array&lt;Int&gt; 给 Array&lt;Any&gt;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="k">out</span><span class="w"> </span><span class="kt">Any</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">:</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">Any</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
 <h3 id="_5">星号投影（*）</h3>
-<h2 id="where">泛型约束（where 多重上界）</h2>
+<p>如果不关心具体类型实参时，使用 * 代替（类似 Java 的 ?）。</p>
+<ul>
+<li>对于 <code>Foo&lt;out T : TUpper&gt;</code>，<code>Foo&lt;*&gt;</code> 等价于 <code>Foo&lt;out TUpper&gt;</code>（可安全读取 TUpper）。</li>
+<li>对于 <code>Foo&lt;in T&gt;</code>，<code>Foo&lt;*&gt;</code> 等价于 <code>Foo&lt;in Nothing&gt;</code>（不可安全写入任何值）。</li>
+</ul>
+<h2 id="_6">泛型约束</h2>
+<p><strong>单一上界</strong> <code>:</code></p>
+<p>使用冒号 <code>:</code> 指定上界，默认上界为 <code>Any?</code>（代表允许可空类型）。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// T 必须是 Number 或其子类（非空）</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Number</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">doubleValue</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">):</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="na">toDouble</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>多上界约束</strong> <code>where</code></p>
+<p>当一个类型参数需要同时满足多个条件时，使用 <code>where</code> 子句（其中最多只能有一个类，其余必须是接口）。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">copyWhenGreater</span><span class="p">(</span><span class="n">list</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CharSequence</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">          </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="p">}.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">toString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>绝对非空类型</strong>  </p>
+<p>使用 <code>T &amp; Any</code> 可以强制将可能可空的泛型参数约束为非空类型（常用于与 Java 泛型代码互操作）。</p>
+<h2 id="reified">类型擦除与 <code>reified</code> 具体化</h2>
+<p>与 Java 相同，Kotlin 的泛型信息在编译期进行检查，而在运行时会被擦除（例如 <code>List&lt;String&gt;</code> 和 <code>List&lt;Int&gt;</code> 在运行时都是 List），因此常规情况下无法在运行时执行 <code>is T</code> 判断或获取 <code>T::class</code>。</p>
+<p>但 Kotlin 提供了一个强大的解决方案：将 <code>inline</code>（内联函数）与 <code>reified</code>（具体化）关键字结合使用。因为内联函数在编译时会直接将字节码复制到调用处，编译器知道调用点的实际类型，从而保留了类型信息。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// 必须同时使用 inline 和 reified</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kd">inline</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="k">reified</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">isInstanceOf</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">Any</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="c1">// 合法！运行时可直接判断类型</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="p">}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="kd">inline</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="k">reified</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">printClassName</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">T</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">.</span><span class="na">simpleName</span><span class="p">)</span><span class="w"> </span><span class="c1">// 合法！可直接获取 Class 对象</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">isInstanceOf</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Kotlin"</span><span class="p">))</span><span class="w"> </span><span class="c1">// 输出: true</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="n">printClassName</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="c1">// 输出: Integer</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><em>⚠️注意</em>：由于依赖内联展开机制，带 reified 的函数无法直接从 Java 代码中调用。</p>
+<h2 id="_7">底层原理</h2>
+<p>Kotlin 泛型在编译为 JVM 字节码时，依然严格遵循 Java 的“类型擦除（Type Erasure）”机制，但为了支持其特有的语法糖（如 out/in 型变、reified 具体化和泛型约束），Kotlin 编译器在生成字节码时做了额外的转换与元数据记录。</p>
+<h3 id="_8">类型擦除与上界替换</h3>
+<p>在 JVM 运行时，不存在真正的泛型类（如 <code>Box&lt;String&gt;</code> 和 <code>Box&lt;Int&gt;</code> 在 JVM 中都是同一个 <code>Box.class</code>）。编译器会将所有泛型参数替换为它们的上界（Upper Bound）。</p>
+<ul>
+<li><strong>未指定上界</strong>（默认 <code>&lt;T&gt;</code>，上界为 <code>Any?</code>，或指定 <code>&lt;T : Any&gt;</code>）：字节码中直接替换为 java/lang/Object。</li>
+<li><strong>指定具体上界</strong>（如 <code>&lt;T : Number&gt;</code>）：字节码中直接替换为 java/lang/Number。</li>
+</ul>
+<p>代码里从 <code>Box&lt;String&gt;</code> 中取出元素时，字节码底层实际上是从 Object 强转而来的：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// Kotlin 源码</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="s">"Hello"</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos="3 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">str</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="na">item</span>
+</code></pre></div>
+<p>编译后：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 反编译后的等效 Java 字节码逻辑</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos="2 "></span></a><span class="n">Box</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="s">"Hello"</span><span class="p">);</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos="3 "></span></a><span class="n">String</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="n">box</span><span class="p">.</span><span class="na">getItem</span><span class="p">();</span><span class="w"> </span><span class="c1">// 编译器自动插入 checkcast 指令</span>
+</code></pre></div>
+<h3 id="_9">反射获取泛型的原理</h3>
+<p>虽然运行时类型被擦除了，但是通过反射（如 Gson、Retrofit 或 kotlin-reflect）依然能获取泛型参数信息，是因为编译器在 .class 文件中保留了两份静态元数据：</p>
+<ul>
+<li><strong>JVM Signature 属性</strong>：符合 Java 规范，记录了类、方法或字段的原始泛型签名（例如 <code>LBox&lt;Ljava/lang/String;&gt;;</code>），供 <code>java.lang.reflect</code> 读取。</li>
+<li><strong>@Metadata 注解</strong>：Kotlin 编译器会在每个生成的类上添加 <code>@Metadata</code> 注解，用 Protobuf 格式压缩存储了 Kotlin 特有的类型信息（如可空性、in/out 声明处型变等），供 <code>kotlin-reflect</code> 使用。</li>
+</ul>
+<h3 id="bridge-methods">桥接方法（Bridge Methods）与多态保证</h3>
+<p>当子类继承泛型父类并指定具体类型时，由于类型擦除，父子类的方法签名在字节码层面会不一致。为了维持多态，编译器会自动生成一个合成的桥接方法（ACC_BRIDGE + ACC_SYNTHETIC）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">open</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Node</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos="2 "></span></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos="3 "></span></a><span class="kd">class</span><span class="w"> </span><span class="nc">IntNode</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Node</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="c1">// 重写父类方法，参数变为具体的 Int</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><a href="#__codelineno-7-6"><span class="linenos" data-linenos="6 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>在 IntNode 的字节码中，实际上存在两个 setData 方法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><a href="#__codelineno-8-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 1. 我们在 Kotlin 中编写的具体方法</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><a href="#__codelineno-8-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><a href="#__codelineno-8-3"><span class="linenos" data-linenos="3 "></span></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><a href="#__codelineno-8-4"><span class="linenos" data-linenos="4 "></span></a><span class="c1">// 2. 编译器自动生成的桥接方法（重写父类的 setData(Object)）</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><a href="#__codelineno-8-5"><span class="linenos" data-linenos="5 "></span></a><span class="kd">public</span><span class="w"> </span><span class="n">synthetic</span><span class="w"> </span><span class="n">bridge</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="n">Object</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><a href="#__codelineno-8-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">setData</span><span class="p">((</span><span class="n">Integer</span><span class="p">)</span><span class="w"> </span><span class="n">data</span><span class="p">);</span><span class="w"> </span><span class="c1">// 强转后委托给真实方法</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><a href="#__codelineno-8-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="reified_1">reified 的字节码内联替换</h3>
+<p>常规泛型函数在字节码中只有一份，类型参数已被擦除；而带有 <code>inline</code> + <code>reified</code> 的函数，编译器在编译期会执行代码展开（Inlining），并将泛型指令直接替换为调用处的具体类字面量：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><a href="#__codelineno-9-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// Kotlin 源码</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><a href="#__codelineno-9-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">inline</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="k">reified</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">isType</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">Any</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">T</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><a href="#__codelineno-9-3"><span class="linenos" data-linenos="3 "></span></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><a href="#__codelineno-9-4"><span class="linenos" data-linenos="4 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">test</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><a href="#__codelineno-9-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isType</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span><span class="m">123</span><span class="p">)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><a href="#__codelineno-9-6"><span class="linenos" data-linenos="6 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>编译后，test() 方法的字节码中根本没有调用 isType 函数，而是直接展开为：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><a href="#__codelineno-10-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 反编译后的等效 Java 代码</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><a href="#__codelineno-10-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">test</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><a href="#__codelineno-10-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="n">Object</span><span class="w"> </span><span class="n">value$iv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">123</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><a href="#__codelineno-10-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="c1">// T 被直接替换成了具体的 String.class（字节码为 instanceof java/lang/String）</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><a href="#__codelineno-10-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value$iv</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">String</span><span class="p">;</span><span class="w"> </span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><a href="#__codelineno-10-6"><span class="linenos" data-linenos="6 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>这也是 <code>reified</code> 函数在 Java 中无法直接调用，且生成的字节码在签名中会被标记为 ACC_SYNTHETIC 防止误用的原因。</p>
+<h3 id="in-out_1">in / out 型变在字节码中的体现</h3>
+<p><strong>声明处型变</strong>  </p>
+<p>如 <code>class Producer&lt;out T&gt;</code> 在类定义的 <code>Signature</code> 属性中直接擦除为 <code>&lt;T:Ljava/lang/Object;&gt;</code>（Java 语法不支持声明处型变），但当它作为方法参数或返回值暴露给 Java 时，Kotlin 编译器会自动将其转换，生成带通配符的签名（例如将 <code>Producer&lt;String&gt;</code> 的参数自动编译为 <code>Producer&lt;? extends String&gt;</code>，除非使用 <code>@JvmSuppressWildcards</code> 禁用）。</p>
+<p><strong>使用处型变（类型投影）</strong>  </p>
+<p>如 <code>Array&lt;out Number&gt;</code> 在字节码的方法签名中会直接映射为 Java 的通配符 <code>? extends java.lang.Number</code>。</p>
+<hr />
+<p><em>参考</em>  </p>
+<p>[1] Kotlin 官方文档文档中文版 <a href="https://book.kotlincn.net/text/generics.html">泛型：in、out、where</a>. Accessed, 2026-12-01.<br />
+[2] 菜鸟教程. <a href="https://www.runoob.com/kotlin/kotlin-generics.html">Kotlin 泛型</a>. Accessed, 2026-12-01.<br />
+[3] osc_5a2e1c28. <a href="https://my.oschina.net/emacs_9081785/blog/17946814">深入理解Kotlin泛型编程</a>. OSCHINA, 2025-03-19.  </p>
 
 
 
@@ -5217,9 +6174,13 @@
     
       <script src="../../../../assets/javascripts/bundle.60a45f97.min.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-config.js"></script>
+      
         <script src="../../../../javascripts/mathjax.js"></script>
       
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

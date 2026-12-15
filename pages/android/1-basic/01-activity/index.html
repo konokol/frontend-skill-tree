@@ -1329,7 +1329,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/00-java-memory-model/" class="md-nav__link">
+      <a href="../../../java/5-jvm/00-jmm/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1350,11 +1350,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/01-classload/" class="md-nav__link">
+      <a href="../../../java/5-jvm/01-gc/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    类加载
+    垃圾回收(GC)
   </span>
   
 
@@ -1371,11 +1371,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/02-gc/" class="md-nav__link">
+      <a href="../../../java/5-jvm/02-classload/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    垃圾回收(GC)
+    类加载
   </span>
   
 
@@ -1953,7 +1953,7 @@
         
   
   <span class="md-ellipsis">
-    通信
+    通信 (Channel)
   </span>
   
 
@@ -1974,7 +1974,7 @@
         
   
   <span class="md-ellipsis">
-    协程进阶与源码
+    协程进阶
   </span>
   
 
@@ -2019,16 +2019,125 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../kotlin/3-flow/0-flow/" class="md-nav__link">
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Flow
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Flow
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/1-flow-basic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow基础
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/2-flow-operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow操作符
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/3-flow-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow高级特性
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/4-flow-backpressure/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow背压
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2104,7 +2213,7 @@
         
   
   <span class="md-ellipsis">
-    KSP（Kotlin Symbol Processing）
+    KSP (Kotlin Symbol Processing)
   </span>
   
 
@@ -2343,7 +2452,7 @@
         
   
   <span class="md-ellipsis">
-    iOS（Swift/OC）互操作
+    iOS (Swift/OC) 互操作
   </span>
   
 
@@ -2627,42 +2736,18 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#activity_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      内存不足Activity被杀死
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#activity_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      配置变化导致Activity重建
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      任务栈
+      两种场景
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="任务栈">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
-      启动模式
+      状态保存
     </span>
   </a>
   
@@ -2671,7 +2756,7 @@
           <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
-      任务栈的设置
+      状态恢复
     </span>
   </a>
   
@@ -2685,17 +2770,50 @@
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
-      页面导航
+      任务栈与启动模式
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="页面导航">
+    <nav class="md-nav" aria-label="任务栈与启动模式">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#launchmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      启动模式（LaunchMode）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="启动模式（LaunchMode）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#androidlaunchmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用清单文件（android:launchMode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intent-intentaddflags" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用 Intent 标记（Intent.addFlags）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
-      隐式启动
+      任务栈的调度属性与调试
     </span>
   </a>
   
@@ -2707,18 +2825,42 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#activity_3" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
-      Activity的启动流程
+      页面导航
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="页面导航">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intentfilter" class="md-nav__link">
+    <span class="md-ellipsis">
+      隐式启动匹配规则（IntentFilter）
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      隐式启动实战避坑
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#activity_1" class="md-nav__link">
     <span class="md-ellipsis">
-      参考
+      Activity 的启动流程
     </span>
   </a>
   
@@ -2829,6 +2971,27 @@
   
   <span class="md-ellipsis">
     View
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-surfaceview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SurfaceView
   </span>
   
 
@@ -3101,6 +3264,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../2-performance/00-tools/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    性能优化工具
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../2-performance/01-startup/" class="md-nav__link">
         
   
@@ -3189,7 +3373,7 @@
         
   
   <span class="md-ellipsis">
-    crash
+    Crash
   </span>
   
 
@@ -3227,11 +3411,32 @@
   
   
     <li class="md-nav__item">
-      <a href="../../2-performance/09-tools/" class="md-nav__link">
+      <a href="../../2-performance/07-network/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    性能优化工具
+    网络优化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2-performance/08-battery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    电量优化
   </span>
   
 
@@ -3253,27 +3458,6 @@
   
   <span class="md-ellipsis">
     热修复
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../2-performance/11-plugins/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    插件化
   </span>
   
 
@@ -3383,6 +3567,27 @@
   
   <span class="md-ellipsis">
     组件化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-arch/11-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    插件化
   </span>
   
 
@@ -3680,11 +3885,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/00-android-source-code/" class="md-nav__link">
+      <a href="../../5-framework/00-source-code/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    源码阅读计划
+    源码阅读
   </span>
   
 
@@ -3701,7 +3906,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/01-system-boot/" class="md-nav__link">
+      <a href="../../5-framework/01-jni/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/02-binder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Binder机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/03-message/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/09-art/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 虚拟机
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/11-system-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3722,11 +4011,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/02-activity-source-code/" class="md-nav__link">
+      <a href="../../5-framework/23-activity/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Activity的启动流程
+    Activity 启动流程
   </span>
   
 
@@ -3743,11 +4032,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/09-binder/" class="md-nav__link">
+      <a href="../../5-framework/31-window/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Binder通信机制
+    窗口添加流程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/33-render/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/25-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    包管理机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/35-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    事件机制
   </span>
   
 
@@ -3898,7 +4250,7 @@
             
   
   <span class="md-ellipsis">
-    新特性
+    Compose
   </span>
   
 
@@ -3907,6 +4259,178 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Compose
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/1-concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心概念
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/2.state-recomposition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    状态与重组机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/3-side-effects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    副作用
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/4-layout-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    布局、修饰符与列表
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/5-internals-performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    编译期与底层架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/6-interoperability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    混合开发与渐进式迁移
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    新特性
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             新特性
           </label>
@@ -3919,11 +4443,95 @@
   
   
     <li class="md-nav__item">
-      <a href="../../99-new-feature/l~p/" class="md-nav__link">
+      <a href="../../99-new-feature/5~8/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Android L~O
+    Android 5.0~8.1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/9~11/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 9~11
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/12~13/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 12~13
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/14~15/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 14~15
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/16~17/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 16~17
   </span>
   
 
@@ -4519,11 +5127,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/os/none/" class="md-nav__link">
+      <a href="../../../cs/os/01-process-thread/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    敬请期待
+    进程与线程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/02-memory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    内存管理
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/03-file-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    文件系统
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/04-cpu-scheduling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CPU调度
   </span>
   
 
@@ -4645,11 +5316,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/01-array%26string/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/01-array/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    数组/字符串
+    数组
   </span>
   
 
@@ -4666,7 +5337,28 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/02-linked-list/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/02-string/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    字符串
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/03-linked-list/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4687,7 +5379,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/03-hashmap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/04-hashmap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4708,7 +5400,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/04-stack/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/05-stack/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4729,7 +5421,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/05-heap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/06-heap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4750,7 +5442,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/06-tree/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/07-tree/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4771,7 +5463,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/07-graph/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/08-graph/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4792,7 +5484,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/08-intervals/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/09-intervals/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4813,32 +5505,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/09-matrix/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/10-matrix/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     矩阵
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/10-math/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    数学问题
   </span>
   
 
@@ -4960,70 +5631,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/16-dynamic-programmings-i/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/17-dynamic-programmings-ii/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    多维动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/18-bit-manipulation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    位运算
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/19-sort/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/16-sort/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5044,7 +5652,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/20-binary/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/17-binary/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5065,7 +5673,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/21-others/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/18-dynamic-programmings-i/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/19-dynamic-programmings-ii/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    多维动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/20-bit-manipulation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    位运算
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/21-math/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数学问题
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/22-others/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5181,42 +5873,18 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#activity_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      内存不足Activity被杀死
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#activity_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      配置变化导致Activity重建
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      任务栈
+      两种场景
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="任务栈">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
-      启动模式
+      状态保存
     </span>
   </a>
   
@@ -5225,7 +5893,7 @@
           <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
-      任务栈的设置
+      状态恢复
     </span>
   </a>
   
@@ -5239,17 +5907,50 @@
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
-      页面导航
+      任务栈与启动模式
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="页面导航">
+    <nav class="md-nav" aria-label="任务栈与启动模式">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#launchmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      启动模式（LaunchMode）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="启动模式（LaunchMode）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#androidlaunchmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用清单文件（android:launchMode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intent-intentaddflags" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用 Intent 标记（Intent.addFlags）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
-      隐式启动
+      任务栈的调度属性与调试
     </span>
   </a>
   
@@ -5261,18 +5962,42 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#activity_3" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
-      Activity的启动流程
+      页面导航
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="页面导航">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intentfilter" class="md-nav__link">
+    <span class="md-ellipsis">
+      隐式启动匹配规则（IntentFilter）
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      隐式启动实战避坑
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#activity_1" class="md-nav__link">
     <span class="md-ellipsis">
-      参考
+      Activity 的启动流程
     </span>
   </a>
   
@@ -5295,163 +6020,284 @@
 
 <h1 id="activity">Activity</h1>
 <h2 id="_1">基本概念</h2>
-<p>Activity是Android的四大组件之一，也是唯一可以和用户直接交互的组件，它承载着和用户交互的界面，每个Activity都附着在一个全屏或者非全屏的窗口上。Activity充当了应用于用户的入口点，用户与应用交互时，都是直接和Activity打交道。</p>
-<p>传统桌面的应用与用户互动往往是通过唯一的入口，移动端交互则不同，从一个应用中，可以很容易进到另一个应用的任何一个页面而无需启动整个应用，这个打开的页面就是一个单独的Activity。</p>
-<p>一个应用中可以有多个Activity，这些Activity都需要在AndroidManifest文件中注册，多个Activity协同工作共同完成和用户的交互，但是不同的Activity之间也具有极弱的关联关系。不同的Activity通过Intent交互，从一个Activity启动另一个Activity，只需要通过Intent传入类名即可，甚至隐式启动Activity时，类名也不需要。</p>
+<p>Activity 是 Android 四大组件之一，也是唯一可以直接与用户交互的组件。每个 Activity 都附着在一个全屏或非全屏窗口上，承载应用的交互界面。</p>
+<p>一个应用中可以有多个 Activity，这些 Activity 都需要在 <code>AndroidManifest.xml</code> 中注册。多个 Activity 协同完成与用户的交互，但彼此之间关联较弱。不同的 Activity 通过 <code>Intent</code> 交互：显式启动时传入目标类名，隐式启动时甚至不需要指定类名。</p>
 <h2 id="_2">生命周期</h2>
 <h3 id="_3">正常生命周期</h3>
-<p><img alt="Activity生命周期" src="../../../../img/activity_lifecycle.png" /></p>
+<p><img alt="Activity 生命周期" src="../../../../img/activity-lifecycle.png" /></p>
 <ul>
-<li><strong>onCreate</strong></li>
-</ul>
-<p>onCreate是生命周期的第一个方法，每个Activity对象只会调用一次onCreate，一般会在onCreate中做一些初始化相关的工作。</p>
-<p>onCreate参数中有一个Bundle参数，如果Activity是被销毁重建的，则Bundle中会存有一些上次被销毁时的数据，重建时可以利用这些数据做一些恢复工作。</p>
+<li>
+<p><strong><code>onCreate()</code></strong><br />
+<code>onCreate()</code> 是生命周期的第一个方法，每个 Activity 实例只会调用一次，一般用于执行初始化工作。<br />
+   它接收一个 <code>Bundle</code> 参数。如果 Activity 是销毁后重建，<code>Bundle</code> 中会保存部分上次销毁时的数据，可用于恢复状态。  </p>
+</li>
+<li>
+<p><strong><code>onStart()</code></strong><br />
+<code>onStart()</code> 在 Activity 即将进入前台、向用户可见时调用，标志着“可见生命周期”的开始。<br />
+   此时界面还无法响应用户交互，从源码来看，<code>ViewRootImpl</code> 挂载与首帧渲染要到 <code>onResume()</code> 阶段才会触发。<br />
+   正常启动时，系统会紧接着执行 <code>onResume()</code>，因此 <code>onStart()</code> 必须快速完成，不能执行耗时操作，以免拖慢首帧显示。  </p>
+</li>
+<li>
+<p><strong><code>onResume()</code></strong><br />
+   进入 <code>onResume()</code> 后，Activity 位于前台栈顶并可与用户交互。<br />
+   只要没有发生页面跳转、弹窗遮挡或应用退到后台，它就会保持在该状态。多窗口模式下存在版本差异：</p>
 <ul>
-<li><strong>onStart</strong></li>
+<li>Android 7.0～9：遵循“单 Resume 原则”，分屏时只有获得焦点的窗口处于 <code>onResume()</code>，另一个完全可见但无焦点的窗口处于 <code>onPause()</code>。</li>
+<li>Android 10 及以上：引入 Multi-Resume，多窗口下所有可见的栈顶 Activity 都可同时处于 <code>onResume()</code>，但同一时刻仍只有一个窗口拥有输入焦点。焦点切换时，系统会回调 <code>onTopResumedActivityChanged(boolean)</code>，常用于相机、麦克风等独占资源的互斥控制。</li>
 </ul>
-<p>onStart是用户即将进入前台时调用的方法，此时Activity已经对用户可见了，但是还不能交互。onStart会快速的走完，接着马上走onResume，Activity不会一直停在onStart不动，因此不可以在onStart中做特别耗时的操作。</p>
+</li>
+<li>
+<p><strong><code>onPause()</code></strong><br />
+<code>onPause()</code> 表示 Activity 失去交互能力，例如失去焦点或即将被部分遮挡。该阶段适合执行轻量级资源释放工作，如注销传感器监听、暂停动画等。<br />
+   启动新 Activity 时，必须等待原页面的 <code>onPause()</code> 执行完毕，新页面的创建与 <code>onResume()</code> 才会继续推进；ATMS 还设有 500 ms 的超时兜底。因此不能在 <code>onPause()</code> 中执行网络请求、大规模数据库读写等耗时操作。<br />
+   页面是否继续进入 <code>onStop()</code>，取决于它是否完全不可见：  </p>
 <ul>
-<li><strong>onResume</strong></li>
+<li>覆盖透明主题或对话框样式（<code>Theme.Dialog</code>）的新 Activity 时，原 Activity 虽然失去焦点并进入 <code>onPause()</code>，但画面仍然可见，因此不会触发 <code>onStop()</code>。</li>
+<li>普通 <code>Dialog</code> 或 <code>PopupWindow</code> 属于当前 Activity 的子窗口，不会触发 Activity 的 <code>onPause()</code>；生命周期仍停留在 <code>onResume()</code>，仅回调 <code>onWindowFocusChanged(false)</code>。</li>
 </ul>
-<p>走到onResume时，Activity才真正的完全处于前台，此时用户就可以和应用交互了，如果用户一直不交互，Activity会一直停留在onResume的状态。</p>
-<p>值得注意的是，Android 7.0之后，在多窗口模式下，只有获取到焦点的Activity才是onResume的状态，所以即使当前的Activity是完全可见的，没有焦点时也处于onPause状态。但是在一些折叠屏手机上，会有多个Activity都处于onResume的状态，只是其中只有一个Activity有焦点。</p>
+</li>
+<li>
+<p><strong><code>onStop()</code></strong><br />
+   进入 <code>onStop()</code> 后，Activity 对用户已经不可见并完全进入后台。此时应释放后台不再需要的系统资源，例如停止动画、注销广播接收器，或将高耗电的精确定位切换为粗略定位。<br />
+   与对耗时极其敏感的 <code>onPause()</code> 相比，<code>onStop()</code> 通常在新页面完成首帧渲染后，由主线程空闲消息 <code>IdleHandler</code> 触发，不会阻塞页面跳转。数据持久化可在该阶段异步触发；但 <code>onStop()</code> 仍运行在主线程，重度 I/O 或 CPU 密集型任务仍需切换到子线程或交由 <code>WorkManager</code> 执行。<br />
+   从 Android 9 开始，系统用于保存瞬时状态的 <code>onSaveInstanceState()</code> 统一调整到 <code>onStop()</code> 之后执行。  </p>
+</li>
+<li>
+<p><strong><code>onDestroy()</code></strong><br />
+<code>onDestroy()</code> 是 Activity 实例销毁前执行的最后一个生命周期方法，主要用于释放与页面绑定的内存引用，例如取消协程或异步任务、移除 <code>Handler</code> 延迟消息、解绑监听器等。
+   并非所有销毁都会触发 <code>onDestroy()</code>：</p>
 <ul>
-<li><strong>onPause</strong></li>
+<li>会触发：主动调用 <code>finish()</code>、用户按返回键退出，以及屏幕旋转、折叠屏切换等配置变化引起的重建销毁。</li>
+<li>不会触发：系统通过 LMK 直接杀死后台进程、用户从最近任务列表移除应用或应用发生 Crash。此时进程会直接终止，因此重要数据不能依赖 <code>onDestroy()</code> 持久化。</li>
 </ul>
-<p>onPause标志着Activity进入了后台，和onStart一样，此时也不能和用户交互。在onPause中一般用来做一些轻量级资源回收工作，比如释放系统资源，释放传感器资源等。</p>
-<p>如果启动另一个Activity，onPause执行完了之后才会执行下个Activity的onResume，所以一般也不应该在onPause中执行特别耗时的操作。</p>
-<p>和onStart稍有区别的是，在多窗口模式下，或者Activity上盖了一个透明主题的Activity、或者覆盖了一个Dialog，Activity在走完onPause之后，是不会走onStop的。</p>
-<ul>
-<li><strong>onStop</strong></li>
+</li>
+<li>
+<p><strong><code>onRestart()</code></strong><br />
+   Activity 执行完 <code>onStop()</code> 后，如果再次返回且实例未被系统回收，就会执行 <code>onRestart() -&gt; onStart() -&gt; onResume()</code>，重新回到前台。<br />
+<code>onRestart()</code> 通常用于重新初始化在 <code>onStop()</code> 中释放的资源，例如重新注册广播接收器、恢复高精度定位或刷新页面数据。</p>
+</li>
 </ul>
-<p>onStop时，Activity对用户就已经不可见了，已经完全进入后台了。在onStop时，应当释放一些对用户不可见时无用的资源，比如停止动画，将精确定位切换成粗略定位。在onStop中，还可以执行一些CPU密集型的关闭操作，如读写数据库。</p>
-<ul>
-<li><strong>onDestroy</strong></li>
-</ul>
-<p>onDestroy是Activity被销毁时执行的生命周期方法，不论是主动结束Activity还是异常情况下Activity被销毁，都会走到这个方法。</p>
-<ul>
-<li><strong>onRestart</strong></li>
-</ul>
-<p>当从Activity离开，走完onStop后，如果再次返回到当前Activity，则会走到onRestart。</p>
 <h3 id="_4">异常生命周期</h3>
-<p>🌰🌰🌰：onPause和onStop不执行</p>
-<p>如果在onStart中直接调用finish()方法，由于Activity还没到前台，onPause和onStop也就不会执行。</p>
-<p>🌰🌰🌰：onDestroy方法不执行</p>
-<p>一般情况下，onDestroy方法都是会执行的，但是当任务栈中存在多个未销毁的Activity时，通过最近任务杀死进程，只有处于栈顶的Activity才会走onDestroy方法。</p>
-<p>🌰🌰🌰： 主动finishActivity，10s之后才执行onDestroy</p>
-<p>调用finish()方法会导致系统触发Activity的onDestry()，但是调用finish()之后，只是先主线程的消息队列发送一条销毁Activity的消息，因此不会马上触发onDestroy()。比如有场景，从ActivityA启动ActivityB，并同时finish()掉ActivityA，同时ActivityB中通过Handler post消息持续播放动画，此时由于消息队列一直在处理前台的ActivityB的消息，会导致处于后台的ActivityA的销毁的消息一直等不到执行的机会，但是系统并不会让后台的Activity一直不销毁，占用系统资源，因此有一个兜底的10s时间，超时后即会销毁。同样的，如果Activity的转场动画时间很长，也同样有机会触发超时。</p>
+<p><strong>1. <code>onPause()</code> 和 <code>onStop()</code> 不执行</strong></p>
+<p>如果在 <code>onStart()</code> 中直接调用 <code>finish()</code>，Activity 尚未进入前台，因此不会执行 <code>onPause()</code> 和 <code>onStop()</code>。</p>
+<p><strong>2. <code>onDestroy()</code> 不执行</strong></p>
+<p>系统直接终止进程时，不会执行 <code>onDestroy()</code>，常见场景包括：</p>
+<ol>
+<li>系统因资源不足回收应用进程。</li>
+<li>在系统设置中强行停止应用，或执行 <code>adb shell am force-stop</code>。</li>
+<li>Java 或 JNI 层发生未捕获异常，导致进程退出。</li>
+<li>发生 ANR 后，进程被系统或用户终止。</li>
+<li>调用 <code>Process.killProcess(pid)</code> 或 <code>System.exit(0)</code> 直接结束进程。</li>
+</ol>
+<p>如果在 <code>onCreate()</code> 中直接调用 <code>finish()</code>，生命周期会从 <code>onCreate()</code> 直接进入 <code>onDestroy()</code>，跳过其他回调。</p>
+<p><strong>3. 主动调用 <code>finish()</code> 后，10 秒才执行 <code>onDestroy()</code></strong></p>
+<p>调用 <code>finish()</code> 时，不会直接在本地主线程销毁 Activity，而是跨进程通知 ATMS 将当前页面标记为 <code>FINISHING</code>。在 Activity A 启动 Activity B 并结束自身的场景中，为了优先保障 B 的首帧渲染，ATMS 会延后执行 A 的 <code>onStop()</code> 和 <code>onDestroy()</code>：</p>
+<ol>
+<li>正常情况：B 完成首帧绘制后，通过主线程 <code>MessageQueue</code> 的 <code>IdleHandler</code> 通知 <code>system_server</code>。ATMS 随后下发 <code>DestroyActivityItem</code>，完成 A 的销毁。</li>
+<li>延迟原因：如果 B 通过 <code>Handler.post()</code> 持续向主线程发送高频消息，<code>MessageQueue</code> 始终忙碌，无法触发 <code>IdleHandler</code>，ATMS 就收不到正常销毁信号。</li>
+<li>超时兜底：<code>ActivityTaskSupervisor</code> 会设置 10 秒的 <code>DESTROY_TIMEOUT_MSG</code> 定时器。超时后，ATMS 强制下发销毁事务。</li>
+</ol>
+<blockquote>
+<p>正确做法：页面转场期间，应避免使用 <code>Handler.post</code> 死循环驱动属性动画。优先使用基于 <code>Choreographer</code> 硬件 VSYNC 调度的 <code>ValueAnimator</code> 或 <code>ObjectAnimator</code>，或者在页面跳转前主动停止旧页面的循环任务。</p>
+</blockquote>
 <h2 id="_5">状态保存与恢复</h2>
-<p>一般Activity在2大类场景下需要进行状态的保存与恢复，内存不足导致Activity被杀死和配置变化导致的Activity重建。</p>
-<p><strong>状态保存</strong></p>
-<p>Activity中提供了onSaveInstanceState()方法来保存状态，该方法在onStop之前调用，将需要保存的数据写入bundle中，既可完成数据的保存。</p>
-<p>在API 21之后，Activity的onSaveInstanceState()增加了一个重载的方法：</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSaveInstanceState</span><span class="p">(</span><span class="nd">@NonNull</span><span class="w"> </span><span class="n">Bundle</span><span class="w"> </span><span class="n">outState</span><span class="p">,</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">            </span><span class="nd">@NonNull</span><span class="w"> </span><span class="n">PersistableBundle</span><span class="w"> </span><span class="n">outPersistentState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">  </span><span class="n">onSaveInstanceState</span><span class="p">(</span><span class="n">outState</span><span class="p">);</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a><span class="p">}</span>
-</code></pre></div>
-在清单文件中对Activity增加属性<code>android:persistableMode="persistAcrossReboots"</code>之后，Activity具有了持久化保存数据的能力，设备重启之后首次再打开Activity，被持久化的参数就传到onCreate方法的Bundle参数中。</p>
-<p>Activity的onSaveInstanceState方法中，使用委托的方式，通过调用Window的<code>saveHierarchyState</code>方法保存视图结构，这里的Window通常是PhoneWindow，PhoneWindow又继续调用其ContentView的<code>saveHierarchyState</code>方法来委托其子View保存其状态。子View如需保存其状态，必须要有id，且必须设置属性<code>android:=android:saveEnabled="true"</code>。</p>
-<p><strong>状态恢复</strong></p>
-<p>状态恢复的方法有2个，一个是onCreate方法，一个是onRestoreInstanceState。</p>
-<p>onCreate方法的参数中有一个Bundle方法，Bundle非空时，可以利用Bundle中的数据恢复状态。</p>
-<p>onSaveInstanceState方法在onCreate方法之后调用，参数也是一个Bundle参数，可以通过其恢复状态。</p>
-<h3 id="activity_1">内存不足Activity被杀死</h3>
-<p>当系统内存不足时，会杀死一些进程来释放资源，进程被杀死的优先级跟当前进程的前后台状态有关。</p>
+<h3 id="_6">两种场景</h3>
+<p><strong>1. 内存不足导致进程被杀死</strong>：</p>
+<p>当系统内存不足时，Linux 内核的 LMK 会根据进程优先级（<code>oom_adj</code> 评分）从低到高查杀进程：</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">系统杀进程可能性</th>
-<th style="text-align: left;">进程状态</th>
-<th style="text-align: left;">Activity状态</th>
+<th style="text-align: left;">被系统杀死概率</th>
+<th style="text-align: left;">进程层级</th>
+<th style="text-align: left;">对应 Activity 状态与说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">小</td>
-<td style="text-align: left;">前台（有焦点或即将获取焦点）</td>
-<td style="text-align: left;">onCreate、onStart、onResume</td>
+<td style="text-align: left;">最小</td>
+<td style="text-align: left;">前台进程（Foreground）</td>
+<td style="text-align: left;">处于栈顶并与用户交互（<code>onCreate()</code>、<code>onStart()</code>、<code>onResume()</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">较小 / 中</td>
+<td style="text-align: left;">可见进程（Visible）</td>
+<td style="text-align: left;">失去焦点但画面仍部分或全部可见（处于 <code>onPause()</code>，如被透明 Activity 遮挡）</td>
 </tr>
 <tr>
 <td style="text-align: left;">大</td>
-<td style="text-align: left;">后台（即将失去焦点）</td>
-<td style="text-align: left;">onPause</td>
+<td style="text-align: left;">后台进程（Background）</td>
+<td style="text-align: left;">已退入后台且画面完全不可见（已执行 <code>onStop()</code>，进入后台缓存池）</td>
 </tr>
 <tr>
 <td style="text-align: left;">最大</td>
-<td style="text-align: left;">后台（失去焦点）</td>
-<td style="text-align: left;">onStop</td>
-</tr>
-<tr>
-<td style="text-align: left;">最大</td>
-<td style="text-align: left;">空</td>
-<td style="text-align: left;">onDestroy</td>
+<td style="text-align: left;">空进程（Empty）</td>
+<td style="text-align: left;">栈内所有 Activity 均已销毁，进程内无活跃组件，仅作为启动缓存</td>
 </tr>
 </tbody>
 </table>
-<h3 id="activity_2">配置变化导致Activity重建</h3>
-<p>当配置发生变更时，Activity会被销毁之后重新创建。常见的会触发配置变更的行为包括：横竖屏切换、语言或输入设备发生变化。配置变更时会回调onConfigurationChanged方法，也会调用onSaveInstanceState方法，可以在对应的方法中保存状态。</p>
-<p>配置<code>android:configChanges=""</code>可以让配置改变的时候不重启Activity</p>
-<h2 id="_6">任务栈</h2>
-<h3 id="_7">启动模式</h3>
-<p>设置Activity的启动模式有种方式，通过清单文件设置或者在Intent中设置FLAG标记。</p>
-<p><strong>使用清单文件</strong></p>
+<p><strong>2. 配置变化（Configuration Change）导致重建</strong>：</p>
+<p>横竖屏旋转、折叠屏展开或折叠、分屏尺寸调整、系统语言或深色模式切换时，系统默认会销毁并重建 Activity，以重新加载匹配的资源。可通过 <code>AndroidManifest.xml</code> 中的 <code>android:configChanges</code> 控制行为，两种行为互斥：</p>
 <ul>
-<li>
-<p><strong>stardard</strong> 标准模式，每次启动均创建一个新的Activity实例;</p>
-</li>
-<li>
-<p><strong>singleTop</strong> 栈顶复用，要启动的Activity在栈顶时复用Activity实例，同时调用onNewIntent()方法，否则和标准模式一样；</p>
-</li>
-<li>
-<p><strong>singleTask</strong> 栈内复用，在要启动的任务栈中有Activity的实例就复用，同时调用onNewIntent()方法，如果启动的任务栈中不存在Activity实例，就会创建一个新的任务栈，并创建Activity的实例。这种模式启动Activity自带CLEAR_TOP的特性，会将这个Activity之上的Activity都出栈；</p>
-</li>
-<li>
-<p><strong>singleInstance</strong> 单例模式，独享一个任务栈</p>
-</li>
-<li>
-<p><strong>singleInstancePerTask</strong> Android 12 新增的模式，只能作为任务栈中的第一个Activity。启动时，如果栈内不存在当前Activity，新建一个任务栈，后续启动其他的Activity，会在新开的栈中。</p>
-</li>
+<li>默认行为（未配置或未命中）：执行完整销毁重建链 <code>onPause() -&gt; onStop() -&gt; onSaveInstanceState() -&gt; onDestroy() -&gt; onCreate() -&gt; onStart() -&gt; onRestoreInstanceState() -&gt; onResume()</code>，不回调 <code>onConfigurationChanged()</code>。</li>
+<li>拦截重建（显式声明配置项）：例如配置 <code>android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"</code> 后，Activity 不再销毁重建，系统仅回调 <code>onConfigurationChanged(Configuration newConfig)</code> 供开发者刷新 UI，也不会触发 <code>onSaveInstanceState()</code>。</li>
 </ul>
-<p><strong>使用Intent标记</strong></p>
+<h3 id="_7">状态保存</h3>
+<p>当 Activity 面临非主动销毁时，系统会回调 <code>onSaveInstanceState()</code>，允许开发者将瞬时状态写入 <code>Bundle</code>，并在重建时通过 <code>onCreate(Bundle)</code> 或 <code>onRestoreInstanceState(Bundle)</code> 恢复。</p>
+<p><strong>调用时机</strong>：</p>
 <ul>
-<li>
-<p>FLAG_ACTIVITY_NEW_TASK
-  虽然名字叫NEW_TASK，但是和清单文件中配置singleTask效果是一样的。</p>
-</li>
-<li>
-<p>FLAG_ACTIVITY_SINGLE_TOP
-  效果和清单文件中配置singleTop效果一样。</p>
-</li>
-<li>
-<p>FLAG_ACTIVITY_CLEAR_TOP
-  清单文件中lanchMode没有与之匹配的模式。如果启动的Activity在栈内但不在栈顶，会清空其上方的Activity，不会创建新实例，但会调用onNewIntent()方法。</p>
-</li>
+<li>Android 9（API 28）之前：在 <code>onStop()</code> 之前执行。</li>
+<li>Android 9 及以上：在 <code>onStop()</code> 之后执行，即 <code>onPause() -&gt; onStop() -&gt; onSaveInstanceState()</code>。</li>
 </ul>
-<h3 id="_8">任务栈的设置</h3>
-<p>清单文件中设置taskAffinity，可以指定要启动的Activity的任务栈，默认和包名一样;</p>
-<p>清单文件中还有一个属性allTaskReparenting，当设置该属性时，Activity可以从一个任务栈中移到另一个任务栈中。</p>
-<p>通过adb命令可以获取当前的任务栈：
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a>adb shell dumpsys activity activities
-</code></pre></div></p>
-<p>在代码中，可以调用<code>activityManager.getRunningTasks</code>可以获取任务栈。</p>
-<h2 id="_9">页面导航</h2>
-<p>启动Activity的方式有两种，一种是通过隐式Intent启动，即启动时指定uri、action、category，匹配规则匹配上即可启动启动，另一种是通过在Intent中显式指定Activity的class，包名等信息直接启动指定的Activity。</p>
-<h3 id="_10">隐式启动</h3>
-<p>Activity支持隐式启动必须在清单文件中通过IntentFilter配置匹配规则，一个Activity可以配置多个IntentFilter，只要其中一个能匹配上，就可以启动该Activity。匹配规则包括：</p>
-<p><strong>action</strong></p>
-<p>Action指定了操作行为，Intent中有一些默认的行为，比如android.intent.ACTION_VIEW。IntentFIlter中配置了多个action时，只要有一个匹配上就可以匹配成功。</p>
-<p><strong>category:</strong> </p>
-<p>可以没有，一旦指定，必须完全匹配。没有声明category时，启动Activity，系统一般会指定一个默认的category，android.intent.category.DEFAULT。</p>
-<p><strong>data:</strong></p>
-<p>datta和action的匹配规则一样。data中可以指定启动的uri匹配规则，以及mineType。</p>
-<h2 id="activity_3">Activity的启动流程</h2>
-<p>参考<a href="../../5-framework/02-activity-source-code/">Activity启动流程源码</a></p>
-<h2 id="_11"><em>参考</em></h2>
+<p><em>用户按返回键或调用 <code>finish()</code> 主动销毁页面时，不会触发该方法。</em></p>
+<p><strong>跨设备重启持久化（API 21+）</strong>：</p>
+<p>API 21 起，Activity 增加了 <code>onSaveInstanceState()</code> 的重载方法：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onSaveInstanceState</span><span class="p">(</span><span class="nd">@NonNull</span><span class="w"> </span><span class="n">Bundle</span><span class="w"> </span><span class="n">outState</span><span class="p">,</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">            </span><span class="nd">@NonNull</span><span class="w"> </span><span class="n">PersistableBundle</span><span class="w"> </span><span class="n">outPersistentState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">  </span><span class="n">onSaveInstanceState</span><span class="p">(</span><span class="n">outState</span><span class="p">);</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>在 <code>AndroidManifest.xml</code> 中为 Activity 配置 <code>android:persistableMode="persistAcrossReboots"</code>，并重写双参数版本的 <code>onSaveInstanceState()</code> 后，数据会被序列化写入磁盘。设备重启后首次打开该 Activity 时，持久化数据会传给双参数版本的 <code>onCreate()</code> 和 <code>onRestoreInstanceState()</code>。</p>
+<p><strong>视图树自动保存机制</strong>：</p>
+<p><code>Activity.onSaveInstanceState()</code> 默认委托 <code>Window</code>（<code>PhoneWindow</code>）的 <code>saveHierarchyState()</code>，再通过 <code>mContentParent</code> 递归调用子 View 的 <code>dispatchSaveInstanceState()</code>。子 View 自动保存状态需要满足两个条件：</p>
 <ol>
-<li><a href="https://developer.android.google.cn/guide/components/activities/intro-activities">Android developers -- Activity</a></li>
-<li><a href="http://blog.csdn.net/singwhatiwanna/article/details/9294285">Activity与启动方式详解</a></li>
+<li>配置唯一的 <code>android:id</code>，作为 <code>SparseArray</code> 存储状态的 Key。</li>
+<li>开启 <code>android:saveEnabled="true"</code>；<code>EditText</code> 等系统控件默认开启。</li>
 </ol>
+<p><strong>使用约束</strong>：避免触发 <code>TransactionTooLargeException</code>。</p>
+<p><code>onSaveInstanceState()</code> 保存的 <code>Bundle</code> 需要通过 Binder 传给 <code>system_server</code> 中的 <code>ActivityRecord</code>。每个应用进程映射的 Binder 内核缓冲区约为 1 MB，且由该进程的并发 Binder 事务共享。</p>
+<p>Android 7.0 起，单次或并发 Binder 传输耗尽缓冲区时，底层 <code>android_util_Binder.cpp</code> 会抛出 <code>TransactionTooLargeException</code>，导致应用崩溃。</p>
+<p><strong>最佳实践</strong>：</p>
+<ol>
+<li>配置变化：首选 <code>ViewModel</code>，在进程内保留数据。</li>
+<li>进程被杀后的轻量状态恢复：使用 <code>SavedStateHandle</code>，避免向 <code>Bundle</code> 写入大对象、长 JSON 或 <code>Bitmap</code>。</li>
+<li>进程被杀后的大数据恢复：使用 Room、MMKV 或磁盘缓存持久化；<code>Bundle</code> 只保存唯一 ID，恢复时再从本地查询数据。</li>
+<li>监测状态体积：注册 <code>Application.ActivityLifecycleCallbacks</code>，在 <code>onActivitySaveInstanceState()</code> 后通过 <code>Parcel.obtain()</code> 计算序列化体积，并在超过阈值时报警。</li>
+</ol>
+<h3 id="_8">状态恢复</h3>
+<p>Activity 可以通过 <code>onCreate()</code> 或 <code>onRestoreInstanceState()</code> 恢复状态。</p>
+<p><strong><code>onCreate(@Nullable Bundle savedInstanceState)</code></strong>  </p>
+<p>无论首次启动还是销毁重建，系统都会调用 <code>onCreate()</code>。使用 <code>Bundle</code> 恢复状态前，必须进行判空处理：<code>if (savedInstanceState != null)</code>。</p>
+<p><strong><code>onRestoreInstanceState(@NonNull Bundle savedInstanceState)</code></strong>  </p>
+<p>这个方法在<code>onStart()</code> 之后、<code>onResume()</code> 之前调用。完整重建时序为 <code>onCreate() -&gt; onStart() -&gt; onRestoreInstanceState() -&gt; onResume()</code>。</p>
+<p>参数无需判空，只有系统确实保存过 Activity 状态时，才会回调此方法，因此传入的 <code>Bundle</code> 一定非空。</p>
+<p><code>super.onRestoreInstanceState()</code> 会委托 <code>PhoneWindow.restoreHierarchyState()</code>，自动恢复配置了 <code>android:id</code> 且开启 <code>saveEnabled</code> 的子 View 状态，例如 <code>EditText</code> 文本和 <code>ScrollView</code> 滚动位置。依赖 View 状态的业务恢复逻辑适合放在 <code>onRestoreInstanceState()</code> 中。</p>
+<h2 id="_9">任务栈与启动模式</h2>
+<h3 id="launchmode">启动模式（LaunchMode）</h3>
+<p>设置 Activity 的启动模式有两种方式：</p>
+<ol>
+<li>在 <code>AndroidManifest.xml</code> 中配置 <code>android:launchMode</code></li>
+<li>在 <code>Intent</code> 中添加 <code>FLAG</code> 标记</li>
+</ol>
+<p>动态 <code>Intent Flag</code> 的优先级高于静态清单配置。</p>
+<h4 id="androidlaunchmode">使用清单文件（<code>android:launchMode</code></h4>
+<ul>
+<li>
+<p><strong><code>standard</code>（标准模式）</strong><br />
+   默认模式。每次启动均创建新的 Activity 实例，并压入发起启动的 Activity 所在任务栈的栈顶。使用 <code>ApplicationContext</code> 等非 Activity 的 <code>Context</code> 启动时，因为没有任务栈，必须添加 <code>FLAG_ACTIVITY_NEW_TASK</code>，否则会报错。</p>
+</li>
+<li>
+<p><strong><code>singleTop</code>（栈顶复用模式）</strong><br />
+   目标 Activity 已位于任务栈栈顶时，直接复用该实例并回调 <code>onNewIntent()</code>，生命周期依次执行 <code>onPause() -&gt; onNewIntent() -&gt; onResume()</code>。若目标不在栈顶，则与 <code>standard</code> 一样创建新实例。  </p>
+</li>
+<li>
+<p><strong><code>singleTask</code>（栈内复用模式）</strong><br />
+   系统先根据目标 Activity 的 <code>taskAffinity</code>（默认等于应用包名）查找对应任务栈：</p>
+<ul>
+<li>不存在匹配的任务栈：创建新任务栈，并将目标 Activity 实例压入栈底。</li>
+<li>已存在匹配的任务栈：检查栈内是否已有目标 Activity。<ol>
+<li>若没有，则在该栈栈顶创建新实例。</li>
+<li>若已有，则销毁它上方的所有 Activity（自带 <code>CLEAR_TOP</code> 效果），复用该实例并回调 <code>onNewIntent()</code>。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p><strong><code>singleInstance</code>（单实例模式）</strong><br />
+   系统专门为该 Activity 创建新的任务栈，且栈中只能容纳这一个 Activity 实例，不允许其他 Activity 进入。后续启动均直接复用该实例并回调 <code>onNewIntent()</code>。</p>
+</li>
+<li>
+<p><strong><code>singleInstancePerTask</code>（Android 12 / API 31 新增）</strong><br />
+   该 Activity 只能作为任务栈根节点。实例不存在时，系统创建新任务栈并将其置于栈底。与 <code>singleInstance</code> 不同，它允许普通 Activity 继续压入同一个任务栈。配合 <code>FLAG_ACTIVITY_MULTIPLE_TASK</code> 时，可在多个任务栈中分别创建实例，但每个栈最多一个且必须位于栈底。</p>
+</li>
+</ul>
+<h4 id="intent-intentaddflags">使用 Intent 标记（<code>Intent.addFlags</code>）</h4>
+<ul>
+<li>
+<p><strong><code>FLAG_ACTIVITY_NEW_TASK</code></strong><br />
+   系统根据目标 Activity 的 <code>taskAffinity</code> 寻找或创建任务栈。  </p>
+<blockquote>
+<p>注意：它不完全等价于 <code>singleTask</code>。单独使用 <code>FLAG_ACTIVITY_NEW_TASK</code> 时，即使目标任务栈中已有该 Activity 实例，也不会复用或清空上方页面，而是直接在栈顶新建实例。<code>singleTask</code> 相当于组合使用 <code>FLAG_ACTIVITY_NEW_TASK</code>、<code>FLAG_ACTIVITY_CLEAR_TOP</code> 和 <code>FLAG_ACTIVITY_SINGLE_TOP</code>。</p>
+</blockquote>
+</li>
+<li>
+<p><strong><code>FLAG_ACTIVITY_SINGLE_TOP</code></strong><br />
+   效果与清单文件中的 <code>singleTop</code> 一致：栈顶复用并回调 <code>onNewIntent()</code>。  </p>
+</li>
+<li>
+<p><strong><code>FLAG_ACTIVITY_CLEAR_TOP</code></strong><br />
+   清单文件的 <code>launchMode</code> 没有与之完全对应的单一模式。目标 Activity 已在栈内时，系统会销毁它上方的所有 Activity；目标 Activity 自身是否复用取决于启动模式：</p>
+<ul>
+<li>目标为 <code>standard</code>：目标 Activity 也会被销毁并重新创建，执行 <code>onDestroy() -&gt; onCreate()</code>，不会调用 <code>onNewIntent()</code>。</li>
+<li>目标为 <code>singleTop</code>，或同时添加 <code>FLAG_ACTIVITY_SINGLE_TOP</code>：复用目标实例并回调 <code>onNewIntent()</code>。</li>
+</ul>
+</li>
+</ul>
+<h3 id="_10">任务栈的调度属性与调试</h3>
+<p><strong><code>android:taskAffinity</code></strong></p>
+<p>用于指定 Activity 期望归属的任务栈名称，默认值为应用包名。单独配置 <code>taskAffinity</code> 不会生效，必须配合 <code>singleTask</code>、<code>FLAG_ACTIVITY_NEW_TASK</code> 或 <code>allowTaskReparenting</code> 使用。</p>
+<p><strong><code>android:allowTaskReparenting</code></strong></p>
+<p>允许 Activity 在运行时从一个任务栈转移到另一个与其 <code>taskAffinity</code> 匹配的宿主任务栈中。</p>
+<p>典型场景：应用 A 启动应用 B 中配置了 <code>allowTaskReparenting="true"</code> 的 Activity C，此时 C 位于 A 的任务栈中；用户返回桌面并启动应用 B 时，C 会自动转移到 B 的任务栈栈顶。</p>
+<p>ADB 命令查看当前任务栈结构：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a>adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>activity<span class="w"> </span>activities
+</code></pre></div>
+<p><strong>代码中获取任务栈</strong>：</p>
+<p>代码中可调用 <code>ActivityManager.getRunningTasks(int maxNum)</code> 获取任务栈信息。</p>
+<blockquote>
+<p>注意：该方法从 Android 5.0（API 21）起已废弃。出于隐私保护，普通第三方应用只能取得当前应用自身的任务栈，无法获取其他应用的任务栈信息。</p>
+</blockquote>
+<h2 id="_11">页面导航</h2>
+<p>启动 Activity 的方式有两种：</p>
+<ol>
+<li>显式启动（Explicit Intent）：在 <code>Intent</code> 中直接指定目标 Activity 的 <code>ComponentName</code>，即目标应用的包名与 Activity 完整类名。它精确指向单一组件，通常用于应用内部的页面跳转。</li>
+<li>隐式启动（Implicit Intent）：不指定具体类名，而是在 <code>Intent</code> 中声明目标动作（<code>action</code>）、类别（<code>category</code>）和数据（<code>data</code>）。<code>PackageManagerService</code>（PMS）遍历已安装应用的清单配置，找到匹配组件后启动，通常用于跨应用交互或模块化路由。</li>
+</ol>
+<h3 id="intentfilter">隐式启动匹配规则（<code>IntentFilter</code>）</h3>
+<p>被隐式启动的 Activity 必须在 <code>AndroidManifest.xml</code> 中配置 <code>&lt;intent-filter&gt;</code>。一个 Activity 可以配置多个 <code>&lt;intent-filter&gt;</code>，完整匹配其中任意一组即可启动。</p>
+<p><strong><code>action</code>（操作行为）</strong></p>
+<p>规则：<code>&lt;intent-filter&gt;</code> 中必须至少配置一个 <code>action</code>，例如系统内置的 <code>android.intent.action.VIEW</code>，对应代码常量 <code>Intent.ACTION_VIEW</code>。</p>
+<p>匹配条件：如果发送方的 <code>Intent</code> 指定了 <code>action</code>，只要与过滤规则中的任意一个 <code>action</code> 字符串完全一致即可。若未指定 <code>action</code>，只要过滤规则中存在 <code>action</code>，也可通过这一项校验。</p>
+<p><strong><code>category</code>（类别）</strong></p>
+<p>规则：发送方的 <code>Intent</code> 可以不添加 <code>category</code>；一旦添加多个 <code>category</code>，过滤规则必须包含全部类别才能匹配成功。</p>
+<blockquote>
+<p><code>DEFAULT</code> 类别：调用 <code>startActivity(intent)</code> 进行隐式匹配时，目标 <code>&lt;intent-filter&gt;</code> 必须包含 <code>android.intent.category.DEFAULT</code>，否则系统不会将其视为匹配项。应用入口页使用的 <code>MAIN</code> 和 <code>LAUNCHER</code> 组合除外。</p>
+</blockquote>
+<p><strong><code>data</code>（数据与媒体类型）</strong></p>
+<p>规则：与 <code>action</code> 类似，过滤规则中可以配置多个 <code>&lt;data&gt;</code>，发送方只需命中其中任意一组。<code>&lt;data&gt;</code> 由 <code>mimeType</code>（如 <code>image/jpeg</code>、<code>text/plain</code>）和 URI（格式为 <code>&lt;scheme&gt;://&lt;host&gt;:&lt;port&gt;/&lt;path&gt;</code>）两部分组成。</p>
+<blockquote>
+<p>默认 URI 协议：如果 <code>&lt;intent-filter&gt;</code> 只声明 <code>android:mimeType</code> 而未指定 <code>scheme</code>，系统默认支持 <code>content</code> 和 <code>file</code>。此时，发送方携带 <code>http://</code> URI 会导致匹配失败。</p>
+</blockquote>
+<h3 id="_12">隐式启动实战避坑</h3>
+<ol>
+<li>防崩溃前置判空：
+   隐式启动跨应用页面前，先通过 <code>intent.resolveActivity(getPackageManager()) != null</code> 或 <code>queryIntentActivities()</code> 校验目标是否存在，避免抛出 <code>ActivityNotFoundException</code>。</li>
+<li>Android 11+（API 30）的软件包可见性限制：<ul>
+<li>Android 11 起，应用默认无法查询设备上的所有第三方应用，<code>resolveActivity()</code> 可能返回 <code>null</code>。</li>
+<li>在 <code>AndroidManifest.xml</code> 根节点下通过 <code>&lt;queries&gt;</code> 声明需要交互的 <code>&lt;intent&gt;</code> 规则或目标包名。</li>
+</ul>
+</li>
+<li>Android 12+（API 31）的组件导出要求：<ul>
+<li>Activity 配置 <code>&lt;intent-filter&gt;</code> 后，必须显式声明 <code>android:exported="true"</code> 或 <code>android:exported="false"</code>，否则应用无法安装。</li>
+<li>需要由外部应用启动的页面设为 <code>true</code>；不对外提供的页面设为 <code>false</code>。</li>
+</ul>
+</li>
+</ol>
+<h2 id="activity_1">Activity 的启动流程</h2>
+<p>参考 <a href="../5-framework/02-activity.md">Activity 启动流程源码</a>。</p>
+<hr />
+<p><em>参考</em>  </p>
+<p>[1] Android Developers. <a href="https://developer.android.google.cn/guide/components/activities/intro-activities">Introduction to activities</a>. Accessed 2026-12-11.</p>
+<p>[2] singwhatiwanna. <a href="https://blog.csdn.net/singwhatiwanna/article/details/9294285">Activity 与启动方式详解</a>. CSDN.</p>
 
 
 
@@ -5547,9 +6393,13 @@
     
       <script src="../../../../assets/javascripts/bundle.60a45f97.min.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-config.js"></script>
+      
         <script src="../../../../javascripts/mathjax.js"></script>
       
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

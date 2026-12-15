@@ -1329,7 +1329,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/00-java-memory-model/" class="md-nav__link">
+      <a href="../../../java/5-jvm/00-jmm/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1350,11 +1350,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/01-classload/" class="md-nav__link">
+      <a href="../../../java/5-jvm/01-gc/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    类加载
+    垃圾回收(GC)
   </span>
   
 
@@ -1371,11 +1371,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/02-gc/" class="md-nav__link">
+      <a href="../../../java/5-jvm/02-classload/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    垃圾回收(GC)
+    类加载
   </span>
   
 
@@ -1953,7 +1953,7 @@
         
   
   <span class="md-ellipsis">
-    通信
+    通信 (Channel)
   </span>
   
 
@@ -1974,7 +1974,7 @@
         
   
   <span class="md-ellipsis">
-    协程进阶与源码
+    协程进阶
   </span>
   
 
@@ -2019,16 +2019,125 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../../kotlin/3-flow/0-flow/" class="md-nav__link">
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Flow
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Flow
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/1-flow-basic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow基础
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/2-flow-operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow操作符
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/3-flow-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow高级特性
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../kotlin/3-flow/4-flow-backpressure/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow背压
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2104,7 +2213,7 @@
         
   
   <span class="md-ellipsis">
-    KSP（Kotlin Symbol Processing）
+    KSP (Kotlin Symbol Processing)
   </span>
   
 
@@ -2343,7 +2452,7 @@
         
   
   <span class="md-ellipsis">
-    iOS（Swift/OC）互操作
+    iOS (Swift/OC) 互操作
   </span>
   
 
@@ -2653,6 +2762,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../1-basic/14-surfaceview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SurfaceView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../1-basic/07-animations/" class="md-nav__link">
         
   
@@ -2911,6 +3041,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../00-tools/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    性能优化工具
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../01-startup/" class="md-nav__link">
         
   
@@ -3020,29 +3171,203 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#anr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ANR 的底层原理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ANR 的底层原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      原理
+      核心触发模型：“埋雷与拆弹”
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      监控
+      触发链路及源码细节
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#activity" class="md-nav__link">
     <span class="md-ellipsis">
-      分析
+      盲区补充：Activity 生命周期的超时机制
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统现场收集与“堆栈漂移”真相
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os" class="md-nav__link">
+    <span class="md-ellipsis">
+      OS 调度与跨进程资源瓶颈
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OS 调度与跨进程资源瓶颈">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Linux 内核线程调度与状态
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#art" class="md-nav__link">
+    <span class="md-ellipsis">
+      ART 虚拟机与底层锁机制
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binder-ipc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Binder IPC 三大隐蔽瓶颈
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      线上监控与现场还原
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线上监控与现场还原">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      主流监控方案演进与工程避坑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      “案发现场”多维增强采集
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法论
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="方法论">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      多源日志交叉印证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nativepollonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      典型“假现场”破局思路（主线程停在 nativePollOnce）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      线下深度分析工具选型与组合
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      架构治理与长效防劣化体系
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="架构治理与长效防劣化体系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      架构级防劣化规范
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      度量体系与研发效能闭环
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3066,7 +3391,7 @@
         
   
   <span class="md-ellipsis">
-    crash
+    Crash
   </span>
   
 
@@ -3104,11 +3429,32 @@
   
   
     <li class="md-nav__item">
-      <a href="../09-tools/" class="md-nav__link">
+      <a href="../07-network/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    性能优化工具
+    网络优化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-battery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    电量优化
   </span>
   
 
@@ -3130,27 +3476,6 @@
   
   <span class="md-ellipsis">
     热修复
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../11-plugins/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    插件化
   </span>
   
 
@@ -3260,6 +3585,27 @@
   
   <span class="md-ellipsis">
     组件化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-arch/11-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    插件化
   </span>
   
 
@@ -3557,11 +3903,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/00-android-source-code/" class="md-nav__link">
+      <a href="../../5-framework/00-source-code/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    源码阅读计划
+    源码阅读
   </span>
   
 
@@ -3578,7 +3924,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/01-system-boot/" class="md-nav__link">
+      <a href="../../5-framework/01-jni/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/02-binder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Binder机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/03-message/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/09-art/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 虚拟机
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/11-system-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3599,11 +4029,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/02-activity-source-code/" class="md-nav__link">
+      <a href="../../5-framework/23-activity/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Activity的启动流程
+    Activity 启动流程
   </span>
   
 
@@ -3620,11 +4050,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/09-binder/" class="md-nav__link">
+      <a href="../../5-framework/31-window/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Binder通信机制
+    窗口添加流程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/33-render/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/25-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    包管理机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/35-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    事件机制
   </span>
   
 
@@ -3775,7 +4268,7 @@
             
   
   <span class="md-ellipsis">
-    新特性
+    Compose
   </span>
   
 
@@ -3784,6 +4277,178 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Compose
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/1-concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心概念
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/2.state-recomposition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    状态与重组机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/3-side-effects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    副作用
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/4-layout-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    布局、修饰符与列表
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/5-internals-performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    编译期与底层架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7-compose/6-interoperability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    混合开发与渐进式迁移
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    新特性
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             新特性
           </label>
@@ -3796,11 +4461,95 @@
   
   
     <li class="md-nav__item">
-      <a href="../../99-new-feature/l~p/" class="md-nav__link">
+      <a href="../../99-new-feature/5~8/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Android L~O
+    Android 5.0~8.1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/9~11/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 9~11
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/12~13/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 12~13
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/14~15/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 14~15
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-new-feature/16~17/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 16~17
   </span>
   
 
@@ -4396,11 +5145,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/os/none/" class="md-nav__link">
+      <a href="../../../cs/os/01-process-thread/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    敬请期待
+    进程与线程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/02-memory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    内存管理
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/03-file-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    文件系统
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/04-cpu-scheduling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CPU调度
   </span>
   
 
@@ -4522,11 +5334,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/01-array%26string/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/01-array/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    数组/字符串
+    数组
   </span>
   
 
@@ -4543,7 +5355,28 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/02-linked-list/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/02-string/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    字符串
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/03-linked-list/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4564,7 +5397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/03-hashmap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/04-hashmap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4585,7 +5418,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/04-stack/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/05-stack/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4606,7 +5439,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/05-heap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/06-heap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4627,7 +5460,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/06-tree/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/07-tree/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4648,7 +5481,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/07-graph/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/08-graph/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4669,7 +5502,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/08-intervals/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/09-intervals/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4690,32 +5523,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/09-matrix/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/10-matrix/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     矩阵
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/10-math/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    数学问题
   </span>
   
 
@@ -4837,70 +5649,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/16-dynamic-programmings-i/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/17-dynamic-programmings-ii/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    多维动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/18-bit-manipulation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    位运算
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/19-sort/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/16-sort/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4921,7 +5670,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/20-binary/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/17-binary/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4942,7 +5691,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/21-others/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/18-dynamic-programmings-i/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/19-dynamic-programmings-ii/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    多维动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/20-bit-manipulation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    位运算
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/21-math/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数学问题
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/22-others/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5006,29 +5839,203 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#anr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ANR 的底层原理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ANR 的底层原理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      原理
+      核心触发模型：“埋雷与拆弹”
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      监控
+      触发链路及源码细节
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#activity" class="md-nav__link">
     <span class="md-ellipsis">
-      分析
+      盲区补充：Activity 生命周期的超时机制
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统现场收集与“堆栈漂移”真相
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os" class="md-nav__link">
+    <span class="md-ellipsis">
+      OS 调度与跨进程资源瓶颈
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OS 调度与跨进程资源瓶颈">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Linux 内核线程调度与状态
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#art" class="md-nav__link">
+    <span class="md-ellipsis">
+      ART 虚拟机与底层锁机制
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binder-ipc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Binder IPC 三大隐蔽瓶颈
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      线上监控与现场还原
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线上监控与现场还原">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      主流监控方案演进与工程避坑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      “案发现场”多维增强采集
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法论
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="方法论">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      多源日志交叉印证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nativepollonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      典型“假现场”破局思路（主线程停在 nativePollOnce）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      线下深度分析工具选型与组合
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      架构治理与长效防劣化体系
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="架构治理与长效防劣化体系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      架构级防劣化规范
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      度量体系与研发效能闭环
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5048,12 +6055,183 @@
 
 
 <h1 id="anr">ANR</h1>
-<h2 id="_1">原理</h2>
-<h2 id="_2">监控</h2>
-<h2 id="_3">分析</h2>
-<p><em>参考</em></p>
-<p>https://juejin.cn/post/7171684761327370277#heading-28<br />
-https://link.juejin.cn/?target=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2F3dubi2GVW_rVFZZztCpsKg</p>
+<h2 id="anr_1">ANR 的底层原理</h2>
+<h3 id="_1">核心触发模型：“埋雷与拆弹”</h3>
+<p>Android 系统中绝大多数 ANR 的本质是一套基于跨进程异步通信（Binder / SocketPair）与延时消息的超时监控机制：</p>
+<ul>
+<li>埋雷：<code>system_server</code> 在派发任务前，通过 <code>Handler</code> 发送一个延迟消息（Delay Message）。</li>
+<li>拆弹：App 端主线程执行完毕后，通过 IPC 反向通知 <code>system_server</code> 移除该消息。一旦到期未移除，即触发 <code>ProcessErrorStateRecord.appNotResponding()</code>（Android 12+ 从 <code>AppErrors</code> 拆分重构）。</li>
+</ul>
+<h3 id="_2">触发链路及源码细节</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">触发源</th>
+<th style="text-align: left;">超时阈值</th>
+<th style="text-align: left;">核心源码类与埋点机制</th>
+<th style="text-align: left;">关键细节与高版本演进</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Input 事件</td>
+<td style="text-align: left;">5s</td>
+<td style="text-align: left;"><code>InputDispatcher</code> 维护 <code>outboundQueue</code> 与 <code>waitQueue</code>；通过 <code>AnrTracker</code>（基于 <code>std::multimap</code> 的优先队列）计算最近超时时间作为 <code>Looper::pollOnce()</code> 参数。</td>
+<td style="text-align: left;">1. 消费超时：事件进入 <code>waitQueue</code> 后 5s 未收到 App 端 <code>finishInputEvent()</code>。</br>2. 无焦点窗口（No Focused Window）：事件派发时无焦点窗口，暂存 <code>mInboundQueue</code> 等待 5s 仍无焦点则触发（5s 内多次点击仅触发一次）。</br>3. 前序阻塞陷阱：即便某次点击 1ms 响应，若紧随其后主线程执行耗时任务，用户再次点击进入 <code>waitQueue</code> 无法消费，5s 后依然引爆 Input ANR。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Service</td>
+<td style="text-align: left;">前台 20s</br>后台 200s</td>
+<td style="text-align: left;"><code>ActiveServices.realStartServiceLocked()</code> 中通过 <code>scheduleServiceTimeoutLocked()</code> 发送 <code>SERVICE_TIMEOUT_MSG</code>；执行完调用 <code>serviceDoneExecuting()</code> 移除。</td>
+<td style="text-align: left;">Android 8.0+ 契约坑点：调用 <code>startForegroundService()</code> 会单独埋下 <code>SERVICE_FOREGROUND_TIMEOUT_MSG</code>（10s/部分厂商5s），未按时调用 <code>startForeground()</code> 直接报 ANR，与 <code>onCreate</code> 是否执行完无关。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Broadcast</td>
+<td style="text-align: left;">前台 10s</br>后台 60s</td>
+<td style="text-align: left;"><code>BroadcastQueue</code> 派发前埋点，接收器执行完调用 <code>finishReceiver()</code> 拆弹。</td>
+<td style="text-align: left;">Android 14+ 演进：引入 Modern BroadcastQueue，将广播队列从全局串行重构为按进程维度独立队列，彻底解决外部慢应用阻塞本应用接收广播的顽疾。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Provider</td>
+<td style="text-align: left;">10s</td>
+<td style="text-align: left;"><code>ContentProviderHelper</code> 在 <code>publishContentProviders</code> 阶段埋点，超时未发布完成即触发。</td>
+<td style="text-align: left;">跨进程 <code>query/call</code> 时需调用端主动开启 <code>setDetectNotResponding</code> 才会检测超时。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="activity">盲区补充：Activity 生命周期的超时机制</h3>
+<p>Activity 生命周期有超时机制，但设计目标是“防止单页面卡死阻塞整机页面调度”，因此触发的是强行推进状态机，而非直接调用 <code>appNotResponding()</code>：</p>
+<ul>
+<li><code>onPause</code> 超时（500ms）：<code>ActivityTaskSupervisor</code> 埋下 <code>PAUSE_TIMEOUT_MSG</code>，超时直接强行启动下一个页面。</li>
+<li><code>onStop</code> / <code>onDestroy</code> 超时（10s）：埋下 <code>STOP_TIMEOUT_MSG</code> / <code>DESTROY_TIMEOUT_MSG</code>，超时直接强行标记状态并回收资源。</li>
+<li>如何演变为 ANR：虽然生命周期超时本身不弹框，但耗时代码依然死死占着主线程。只要期间用户点击屏幕或窗口未及时就绪，就会在 5s 后直接引爆 Input ANR。</li>
+</ul>
+<h3 id="_3">系统现场收集与“堆栈漂移”真相</h3>
+<p>当走进 <code>appNotResponding()</code> 后：</p>
+<ol>
+<li>调用 <code>ProcessCpuTracker.update()</code> 统计整机 CPU 与 I/O 负载，输出 <code>am_anr</code> 日志。</li>
+<li>构建抓取队列（<code>firstPids</code> 包含当前进程、<code>system_server</code>、Persistent 进程、Top 进程；<code>lastPids</code> 包含近期活跃进程）。</li>
+<li>
+<p>调用 <code>dumpStackTraces()</code> 串行向各进程发送 <code>SIGNAL_QUIT</code>（Signal 3）。目标进程 ART 虚拟机的 <code>Signal Catcher</code> 线程收到信号后执行 <code>SuspendAll</code>，导出堆栈写入 <code>/data/anr/</code>。</p>
+</li>
+<li>
+<p>堆栈漂移根因：由于 <code>AMS</code> 抢锁、统计 CPU 以及排在前面的进程（如 <code>system_server</code>）先 Dump 堆栈，轮到目标 App 收到 <code>SIGQUIT</code> 时往往已滞后 1~2 秒。此时耗时任务可能已执行完毕，导致抓到的主线程停在 <code>nativePollOnce()</code>。</p>
+</li>
+</ol>
+<h2 id="os">OS 调度与跨进程资源瓶颈</h2>
+<p>当主线程代码本身无明显耗时，却依然发生 ANR 时，根因往往在内核、ART 与 IPC 层：</p>
+<h3 id="linux">Linux 内核线程调度与状态</h3>
+<ul>
+<li>CPU 调度剥夺与饱和度：<ul>
+<li>在 CFS（完全公平调度器）下，主线程即便处于 <code>Runnable</code> 状态，也可能因进程处于后台分组（<code>bg_non_interactive</code> cgroup）、低优先级（<code>nice</code> 值）或线程数失控导致被动上下文切换（<code>nr_involuntary_switches</code>）激增，长期抢不到时间片。</li>
+<li>系统平均负载（Load Average）建议控制在 <code>0.7 × CPU核数</code> 以内。</li>
+</ul>
+</li>
+<li>不可中断休眠（<code>D</code> 状态 / Uninterruptible Sleep）：<ul>
+<li>线程在内核态等待硬件或关键资源时进入 <code>D</code> 状态。</li>
+<li>常见诱因：磁盘 I/O 队列拥堵（<code>se.statistics.iowait_sum</code> 飙升）；低内存触发 Direct Reclaim（直接内存回收）引发的频繁 Page Fault（缺页中断，区分需磁盘拷贝的 <code>majorFaults</code> 与无需磁盘拷贝的 <code>minorFaults</code>）与 File Cache 抖动（Thrashing），导致主线程在内核态挂起数秒。</li>
+</ul>
+</li>
+</ul>
+<h3 id="art">ART 虚拟机与底层锁机制</h3>
+<ul>
+<li>Native 线程状态映射：理解 Java 6 种线程状态与 ART 27 种 Native 线程状态（如 <code>Suspended</code>、<code>Sleeping</code>、<code>WaitingForLockGc</code>）的对应关系（参考 <code>thread_state.h</code>）。</li>
+<li>锁膨胀与优先级反转：<ul>
+<li>Java <code>synchronized</code> 竞争膨胀后依赖 Linux <code>futex</code> 系统调用（<code>futex_wait</code> / <code>futex_wake</code>）引发内核态切换开销。</li>
+<li>优先级反转：高优先级主线程空等低优先级后台线程持有的热锁（如 <code>AssetManager</code>、<code>QueuedWork</code>）。</li>
+</ul>
+</li>
+<li>同步 GC 停顿：子线程高频分配大对象引发同步 <code>ForAlloc</code> GC 导致主线程挂起。</li>
+</ul>
+<h3 id="binder-ipc">Binder IPC 三大隐蔽瓶颈</h3>
+<ul>
+<li>Binder 线程池耗尽：每个进程默认仅 15 个常规 Binder 线程。若子线程并发发起大量跨进程请求将其占满，<code>system_server</code> 回调 App 生命周期时将在内核态排队直至超时。</li>
+<li>Binder 缓冲区耗尽：Binder <code>mmap</code> 内存上限为 <code>1MB - 8KB</code>，其中 <code>oneway</code> 异步调用仅能使用一半（约 500KB）。高频大数据异步调用写满缓冲区后会引发阻塞。</li>
+<li>系统全局锁连带阻塞：主线程同步调用系统 API（如 <code>getPackageInfo</code>、<code>WindowManager.addView</code>）时，若 <code>system_server</code> 侧 <code>AMS</code> / <code>WMS</code> 内部大锁正被竞争，主线程将在 <code>IPCThreadState::transact</code> 处被迫陪跑挂起。</li>
+</ul>
+<h2 id="_4">线上监控与现场还原</h2>
+<h3 id="_5">主流监控方案演进与工程避坑</h3>
+<ul>
+<li>淘汰/受限方案的局限：<ul>
+<li><code>FileObserver</code> 监听 <code>/data/anr/</code>：Android 7.0+ 后因 SELinux 权限收紧失效。</li>
+<li><code>Looper.setMessageLogging</code>（<code>Printer</code>）：频繁字符串拼接导致滑动平均帧率下降（可降低 5 帧以上）。</li>
+<li>纯 Java 层 <code>ANRWatchDog</code>：无法区分系统级 ANR 与普通卡顿，且调用 <code>Thread.getStackTrace()</code> 会触发虚拟机暂停目标线程，进一步加剧卡顿。</li>
+</ul>
+</li>
+<li>Native 拦截 <code>SIGQUIT</code>（主流方案）：<ul>
+<li>注册信号处理函数拦截 Signal 3，抢在系统 <code>Signal Catcher</code> 之前瞬间采集本进程现场。</li>
+<li>工程避坑：处理函数必须满足异步信号安全（Async-Signal-Safe），严禁在信号处理线程中直接调用 <code>malloc</code>、加锁或复杂 JNI（极易在低内存时引发二次 Crash），应通过唤醒独立的监控线程来执行 Dump；采集完毕后需恢复默认信号处理并重新向自身发送 <code>SIGQUIT</code>，保证系统原生日志正常生成。</li>
+</ul>
+</li>
+<li>无损 Dump 黑科技（<code>fork</code> 子进程方案）：<ul>
+<li>通过 <code>dlsym</code> 调用 <code>libart.so</code> 的 <code>ThreadList::ForEach</code> 与 <code>Thread::DumpState</code> 模拟系统打印 ANR 日志的流程。</li>
+<li>利用 <code>fork()</code> 子进程执行 Dump，实现完全不阻塞主进程且隔离崩溃风险。</li>
+<li>细节修正：<code>fork</code> 后子进程读取 <code>/proc/self</code> 会拿到子进程自身信息（如 <code>state=?</code>、<code>utm=0</code>），需将其修正为读取 <code>/proc/[父进程pid]</code>。</li>
+</ul>
+</li>
+<li>无侵入栈回溯（Profilo 思路）：<ul>
+<li>利用 <code>SIGPROF</code> 信号在 Native 层直接遍历当前线程的 <code>ManagedStack</code> 单链表（<code>ShadowFrame</code> / <code>QuickFrame</code> 栈指针）还原可读调用栈（unwind），实现线程一边运行一边极低开销采样。</li>
+</ul>
+</li>
+<li>系统级退出归因兜底（Android 11+）：<ul>
+<li>利用 <code>ActivityManager.getHistoricalProcessExitReasons()</code> 获取 <code>REASON_ANR</code> 记录，提取系统原生保存的完整 Trace 输入流与进程状态，兜底极端整机卡死场景。</li>
+</ul>
+</li>
+</ul>
+<h3 id="_6">“案发现场”多维增强采集</h3>
+<ul>
+<li>消息队列历史栈（History Messages）：设计环形缓冲区记录主线程最近 50~100 条消息的执行分布（区分 Wall Time 与 CPU Time，合并短消息，突出长耗时消息与 <code>IdleHandler</code> 耗时），彻底解决 <code>nativePollOnce</code> 假现场问题。</li>
+<li>锁持有者追踪（Lock Owner Tracking）：主线程处于 <code>Blocked</code> 状态时，解析 <code>waiting to lock &lt;0x...&gt;</code> 与 <code>held by tid=xx</code>，直接提取持锁子线程完整堆栈。</li>
+<li>内核与硬件水位快照：采集 <code>/proc/[pid]/stat</code>（<code>utime</code>/<code>stime</code>、缺页次数）、<code>/proc/[pid]/sched</code>（主/被动上下文切换与 <code>iowait</code>）、系统负载（<code>/proc/loadavg</code>）、可用内存/Swap 水位、FD 数量及线程总数。</li>
+</ul>
+<h2 id="_7">方法论</h2>
+<h3 id="_8">多源日志交叉印证</h3>
+<p>将 <code>traces.txt</code>、<code>EventLog</code>（<code>am_anr</code>）、<code>SystemLog</code> 按时间戳对齐：</p>
+<ul>
+<li>解读 <code>am_anr</code> 的 CPU 指标定性：<ul>
+<li><code>user</code> 占比极高 -&gt; 自身或同进程代码死循环、密集计算。</li>
+<li><code>iowait</code> 占比极高 -&gt; 磁盘 I/O 阻塞或内存紧缺引发的频繁 Page Fault 抖动。</li>
+<li><code>kernel</code> / <code>kswapd</code> 活跃 -&gt; 系统级内存回收高压或驱动异常。</li>
+</ul>
+</li>
+<li>看主线程状态辨析：<ul>
+<li><code>Runnable</code>：关注其 CPU Time（<code>utm + stm</code>）是否远小于 Wall Time（若是，则为调度剥夺）。</li>
+<li><code>Blocked</code>：顺着锁地址（<code>waiting to lock &lt;0x...&gt;</code>）全局搜索 <code>locked &lt;0x...&gt;</code> 找到持锁罪魁祸首。</li>
+<li><code>Native</code>：重点检查是否在执行 JNI 耗时操作、同步 Binder 调用（<code>IPCThreadState::talkWithDriver</code>）或内核态休眠（<code>state=D</code>）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="nativepollonce">典型“假现场”破局思路（主线程停在 <code>nativePollOnce</code>）</h3>
+<ol>
+<li>Dump 滞后：结合自研监控的 History Messages，查看 ANR 触发前 5 秒内刚执行完毕的超级长消息。</li>
+<li>Input 无焦点窗口：检查 <code>SystemLog</code> 中是否有 <code>No focused window</code> 关键字，排查透明悬浮窗拦截、Activity 切换动画卡死或窗口泄漏。</li>
+<li>整机资源枯竭：检查 <code>am_anr</code> 时的内存水位与整机 CPU 负载，确认是否因 LMKD 触发或后台进程抢占导致主线程长期饥饿。</li>
+</ol>
+<h3 id="_9">线下深度分析工具选型与组合</h3>
+<ul>
+<li>Perfetto / Systrace：系统级 Trace 分析利器。结合编译期自动插桩（<code>Trace.beginSection</code>），分析主线程调度状态色块（<code>Running</code> / <code>Runnable</code> / <code>Uninterruptible Sleep</code>）、线程唤醒链路（<code>sched_waking</code>）、Binder 调用拓扑及渲染管线（<code>Choreographer</code>）耗时。</li>
+<li>Simpleperf：利用 PMU 硬件事件采集 C++/Java 混合 CPU 火焰图（Flame Chart），精准定位密集计算型卡顿。</li>
+<li>Nanoscope / 定制 ROM：在 <code>ArtMethod</code> 出入口埋点先写内存，实现零误差、低损耗的 <code>Instrument</code> 级启动耗时自动化 Diff。</li>
+</ul>
+<h2 id="_10">架构治理与长效防劣化体系</h2>
+<h3 id="_11">架构级防劣化规范</h3>
+<ul>
+<li>主线程 I/O 彻底隔离：线上线下开启 <code>StrictMode</code> 监控；全面淘汰原生 <code>SharedPreferences</code>（根除 <code>Activity.onStop</code> / <code>Service</code> 生命周期触发 <code>QueuedWork.waitToFinish()</code> 引发的经典 ANR），统一迁移至 MMKV 或 Jetpack DataStore。</li>
+<li>线程收敛与任务编排：通过字节码插桩或 <code>GOT Hook</code>（<code>nativeCreate</code>）监控并收敛野线程，按 CPU 核数与大小核架构合理配置线程池；基于有向无环图（DAG）编排启动与复杂页面初始化任务，杜绝低优先级线程反向阻塞主线程。</li>
+<li>跨进程调用治理：严禁主线程执行非必要的同步 Binder 调用；对高频查询的系统状态做内存缓存与变更监听机制。</li>
+<li>极端状态自适应降级：当监控探针感知到设备处于低内存、高负载或主线程严重卡顿时，自动触发业务降级熔断（暂停非核心动画、延迟后台同步与日志上报）。</li>
+</ul>
+<h3 id="_12">度量体系与研发效能闭环</h3>
+<ul>
+<li>科学指标定义：核心聚焦前台 UV ANR 率（评估影响面：<code>发生 ANR UV / 开启采集 UV</code>）与 PV ANR 率（评估严重程度），剥离后台静默异常避免稀释重点。</li>
+<li>卡顿树与智能聚类：借鉴“卡顿树（火焰图聚合思想）”抛弃具体耗时差异，按相同堆栈出现比例聚合海量日志；剔除内存地址与系统框架栈帧、提取业务特征帧 + 消息历史特征进行相似度聚类，自动关联 Git 提交记录指派责任人。</li>
+<li>CI/CD 研发卡口：代码合入前通过自定义 Lint 与字节码插桩（ASM）拦截主线程危险 API（<code>File</code> 读写、<code>Thread.sleep</code>、同步网络/Binder）；发版前结合自动化遍历压测（Monkey / 专项遍历工具）实现 0 容忍拦截。</li>
+</ul>
+<hr />
+<p><em>参考</em>  </p>
+<p>https://mp.weixin.qq.com/s/3dubi2GVW_rVFZZztCpsKg
+https://juejin.cn/post/7171684761327370277#heading-28
+https://blog.csdn.net/it_android/article/details/143127812</p>
 
 
 
@@ -5149,9 +6327,13 @@ https://link.juejin.cn/?target=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2F3dubi2GVW_rV
     
       <script src="../../../../assets/javascripts/bundle.60a45f97.min.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-config.js"></script>
+      
         <script src="../../../../javascripts/mathjax.js"></script>
       
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

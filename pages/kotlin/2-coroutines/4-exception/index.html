@@ -1331,7 +1331,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/00-java-memory-model/" class="md-nav__link">
+      <a href="../../../java/5-jvm/00-jmm/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1352,11 +1352,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/01-classload/" class="md-nav__link">
+      <a href="../../../java/5-jvm/01-gc/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    类加载
+    垃圾回收(GC)
   </span>
   
 
@@ -1373,11 +1373,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/02-gc/" class="md-nav__link">
+      <a href="../../../java/5-jvm/02-classload/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    垃圾回收(GC)
+    类加载
   </span>
   
 
@@ -1948,6 +1948,17 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    异常处理
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1957,6 +1968,184 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      异常传播的核心机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异常传播的核心机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      捕获异常的正确姿势
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      异常的双向传播路径
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancellationexception" class="md-nav__link">
+    <span class="md-ellipsis">
+      特殊例外：CancellationException
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-vs-async" class="md-nav__link">
+    <span class="md-ellipsis">
+      两大构建器的异常表现差异（launch vs async）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两大构建器的异常表现差异（launch vs async）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      launch：立即暴露并向上传播
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#await" class="md-nav__link">
+    <span class="md-ellipsis">
+      await：两种表现
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="await：两种表现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      async 作为根协程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#async_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      async 作为非根子协程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#job-vs-supervisorjob" class="md-nav__link">
+    <span class="md-ellipsis">
+      结构化并发中的异常隔离（Job vs SupervisorJob）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="结构化并发中的异常隔离（Job vs SupervisorJob）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#job-vs-supervisorjob_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Job vs SupervisorJob 对比
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supervisorjob" class="md-nav__link">
+    <span class="md-ellipsis">
+      SupervisorJob使用场景
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coroutineexceptionhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      全局兜底（CoroutineExceptionHandler）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      高阶异常聚合与底层实现原理
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      最佳实践
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1974,7 +2163,7 @@
         
   
   <span class="md-ellipsis">
-    通信
+    通信 (Channel)
   </span>
   
 
@@ -1995,7 +2184,7 @@
         
   
   <span class="md-ellipsis">
-    协程进阶与源码
+    协程进阶
   </span>
   
 
@@ -2040,16 +2229,125 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../3-flow/0-flow/" class="md-nav__link">
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Flow
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Flow
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/1-flow-basic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow基础
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/2-flow-operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow操作符
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/3-flow-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow高级特性
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/4-flow-backpressure/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow背压
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2125,7 +2423,7 @@
         
   
   <span class="md-ellipsis">
-    KSP（Kotlin Symbol Processing）
+    KSP (Kotlin Symbol Processing)
   </span>
   
 
@@ -2364,7 +2662,7 @@
         
   
   <span class="md-ellipsis">
-    iOS（Swift/OC）互操作
+    iOS (Swift/OC) 互操作
   </span>
   
 
@@ -2669,6 +2967,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/1-basic/14-surfaceview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SurfaceView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/1-basic/07-animations/" class="md-nav__link">
         
   
@@ -2925,6 +3244,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/2-performance/00-tools/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    性能优化工具
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/2-performance/01-startup/" class="md-nav__link">
         
   
@@ -3013,7 +3353,7 @@
         
   
   <span class="md-ellipsis">
-    crash
+    Crash
   </span>
   
 
@@ -3051,11 +3391,32 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/2-performance/09-tools/" class="md-nav__link">
+      <a href="../../../android/2-performance/07-network/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    性能优化工具
+    网络优化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/2-performance/08-battery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    电量优化
   </span>
   
 
@@ -3077,27 +3438,6 @@
   
   <span class="md-ellipsis">
     热修复
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/2-performance/11-plugins/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    插件化
   </span>
   
 
@@ -3207,6 +3547,27 @@
   
   <span class="md-ellipsis">
     组件化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/3-arch/11-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    插件化
   </span>
   
 
@@ -3504,11 +3865,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/00-android-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/00-source-code/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    源码阅读计划
+    源码阅读
   </span>
   
 
@@ -3525,7 +3886,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/01-system-boot/" class="md-nav__link">
+      <a href="../../../android/5-framework/01-jni/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/02-binder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Binder机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/03-message/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/09-art/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 虚拟机
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/11-system-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3546,11 +3991,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/02-activity-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Activity的启动流程
+    Activity 启动流程
   </span>
   
 
@@ -3567,11 +4012,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/09-binder/" class="md-nav__link">
+      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Binder通信机制
+    窗口添加流程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    包管理机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    事件机制
   </span>
   
 
@@ -3722,7 +4230,7 @@
             
   
   <span class="md-ellipsis">
-    新特性
+    Compose
   </span>
   
 
@@ -3731,6 +4239,178 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Compose
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/1-concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心概念
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/2.state-recomposition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    状态与重组机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/3-side-effects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    副作用
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/4-layout-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    布局、修饰符与列表
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/5-internals-performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    编译期与底层架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/6-interoperability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    混合开发与渐进式迁移
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    新特性
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             新特性
           </label>
@@ -3743,11 +4423,95 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/99-new-feature/l~p/" class="md-nav__link">
+      <a href="../../../android/99-new-feature/5~8/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Android L~O
+    Android 5.0~8.1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/9~11/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 9~11
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/12~13/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 12~13
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/14~15/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 14~15
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/16~17/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 16~17
   </span>
   
 
@@ -4343,11 +5107,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/os/none/" class="md-nav__link">
+      <a href="../../../cs/os/01-process-thread/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    敬请期待
+    进程与线程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/02-memory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    内存管理
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/03-file-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    文件系统
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/04-cpu-scheduling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CPU调度
   </span>
   
 
@@ -4469,11 +5296,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/01-array%26string/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/01-array/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    数组/字符串
+    数组
   </span>
   
 
@@ -4490,7 +5317,28 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/02-linked-list/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/02-string/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    字符串
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/03-linked-list/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4511,7 +5359,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/03-hashmap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/04-hashmap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4532,7 +5380,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/04-stack/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/05-stack/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4553,7 +5401,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/05-heap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/06-heap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4574,7 +5422,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/06-tree/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/07-tree/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4595,7 +5443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/07-graph/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/08-graph/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4616,7 +5464,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/08-intervals/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/09-intervals/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4637,32 +5485,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/09-matrix/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/10-matrix/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     矩阵
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/10-math/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    数学问题
   </span>
   
 
@@ -4784,70 +5611,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/16-dynamic-programmings-i/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/17-dynamic-programmings-ii/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    多维动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/18-bit-manipulation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    位运算
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/19-sort/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/16-sort/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4868,7 +5632,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/20-binary/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/17-binary/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4889,7 +5653,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/21-others/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/18-dynamic-programmings-i/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/19-dynamic-programmings-ii/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    多维动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/20-bit-manipulation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    位运算
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/21-math/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数学问题
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/22-others/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4946,6 +5794,173 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      异常传播的核心机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异常传播的核心机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      捕获异常的正确姿势
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      异常的双向传播路径
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancellationexception" class="md-nav__link">
+    <span class="md-ellipsis">
+      特殊例外：CancellationException
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-vs-async" class="md-nav__link">
+    <span class="md-ellipsis">
+      两大构建器的异常表现差异（launch vs async）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两大构建器的异常表现差异（launch vs async）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      launch：立即暴露并向上传播
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#await" class="md-nav__link">
+    <span class="md-ellipsis">
+      await：两种表现
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="await：两种表现">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#async" class="md-nav__link">
+    <span class="md-ellipsis">
+      async 作为根协程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#async_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      async 作为非根子协程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#job-vs-supervisorjob" class="md-nav__link">
+    <span class="md-ellipsis">
+      结构化并发中的异常隔离（Job vs SupervisorJob）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="结构化并发中的异常隔离（Job vs SupervisorJob）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#job-vs-supervisorjob_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Job vs SupervisorJob 对比
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supervisorjob" class="md-nav__link">
+    <span class="md-ellipsis">
+      SupervisorJob使用场景
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coroutineexceptionhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      全局兜底（CoroutineExceptionHandler）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      高阶异常聚合与底层实现原理
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      最佳实践
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -4960,7 +5975,448 @@
 
 
 <h1 id="_1">异常处理</h1>
+<p>Kotlin 协程的异常处理遵循沿 <code>Job</code> 树向上传播的规则。当子协程抛出普通异常时，普通 <code>Job</code> 会取消自身并连坐取消所有兄弟协程，一路冒泡到顶层根协程；而 <code>SupervisorJob</code> 则会切断向上传播实现故障隔离。</p>
+<p>异常最终由根协程上下文中的 <code>CoroutineExceptionHandler</code> 兜底消化，因此它必须安装在顶级作用域或 <code>SupervisorJob</code> 的直属子协程上，装在普通子协程或 <code>async</code> 上是无效的——因为 <code>async</code> 会把异常封装进 <code>Deferred</code> 等 <code>await()</code> 时才抛出（但在普通父协程下仍会触发连坐取消）。日常开发中，预期内的业务错误用局部 <code>try-catch</code> 配合放行 <code>CancellationException</code> 处理，而 <code>CoroutineExceptionHandler</code> 只作为防止漏网异常导致 App 闪退的全局日志上报安全网。</p>
 <p>异常传播机制（普通 Job vs SupervisorJob）、supervisorScope、CoroutineExceptionHandler 的生效边界。</p>
+<h2 id="_2">异常传播的核心机制</h2>
+<h3 id="_3">捕获异常的正确姿势</h3>
+<p>协程中的未捕获异常，不是沿着“函数调用栈（Call Stack）”向上抛出，而是沿着结构化并发的“Job 父子层级树”向上传播。用 <code>try-catch</code> 代码块包住 <code>launch</code> 是捕获不住异常的。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">loadData</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="c1">// ❌ 错误示范：试图在 launch 外面捕获异步异常</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"网络请求失败"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">        </span><span class="c1">// 这里永远不会执行！App 依然会直接闪退！</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"捕获到异常: </span><span class="si">$</span><span class="n">e</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><code>launch</code> 是一个非阻塞（Fire-and-Forget）的协程构建器。调用 <code>launch</code> 时，它只是把协程体打包提交给调度器排队，然后立刻返回 <code>Job</code> 对象并退出 <code>try-catch</code> 代码块。等几毫秒后协程体真正执行并抛出异常时，外层的 <code>try-catch</code> 早就执行完毕出栈了。</p>
+<p>正确做法是将 <code>try-catch</code> 写在 <code>launch</code> 内部，直接包裹真正可能抛出异常的挂起函数调用：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="n">api</span><span class="p">.</span><span class="na">fetchData</span><span class="p">()</span><span class="w"> </span><span class="c1">// ✅ 在协程内部调用栈捕获</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="n">showError</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><a href="#__codelineno-1-8"><span class="linenos" data-linenos="8 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="_4">异常的双向传播路径</h3>
+<p>当协程内部抛出未捕获的普通异常（非 <code>CancellationException</code>）时，异常会沿着结构化并发的 Job 树触发“先向下、再向上”的双向级联响应：</p>
+<p><img alt="1" src="../../../../img/coroutine-cancel.svg" /></p>
+<h3 id="cancellationexception">特殊例外：CancellationException</h3>
+<p>并非所有异常都会引发上述“全军覆没”的连坐反应。Kotlin 协程特意将 <code>CancellationException</code>（及其子类，如 <code>TimeoutCancellationException</code>） 划分为“正常取消信号”而非“错误崩溃”。</p>
+<p>当对某个子协程调用 <code>childA.cancel()</code> 时，Child A 内部会抛出 <code>CancellationException</code>。它会取消 Child A 及其下属的 Grandchild A1，但父协程（Parent Job）和兄弟协程（Child B）完全不受任何影响，继续正常运行。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">childA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">2000</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">"Child A 被正常取消"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><a href="#__codelineno-2-9"><span class="linenos" data-linenos=" 9 "></span></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><a href="#__codelineno-2-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">childB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><a href="#__codelineno-2-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">1000</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"Child B 不受影响，正常执行完毕！"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 正常打印</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><a href="#__codelineno-2-14"><span class="linenos" data-linenos="14 "></span></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><a href="#__codelineno-2-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">300</span><span class="p">)</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><a href="#__codelineno-2-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">    </span><span class="n">childA</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span><span class="w"> </span><span class="c1">// 仅取消 Child A，不会连坐父协程和 Child B</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><a href="#__codelineno-2-17"><span class="linenos" data-linenos="17 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h2 id="launch-vs-async">两大构建器的异常表现差异（launch vs async）</h2>
+<h3 id="launch"><code>launch</code>：立即暴露并向上传播</h3>
+<p>无论 <code>launch</code> 是根协程还是子协程，只要内部抛出未捕获的普通异常，它都会立刻终止自身，并立即沿着父子链向上传播：</p>
+<ul>
+<li>作为根协程（如直接 <code>scope.launch { ... }</code>）：异常立刻交给上下文中的 <code>CoroutineExceptionHandler</code>；若未配置，直接触发线程未捕获异常导致 App 崩溃。</li>
+<li>作为子协程（如在一个 <code>launch</code> 内部再 <code>launch</code>）：异常立刻向父协程汇报，连带取消父协程及所有兄弟协程。</li>
+</ul>
+<h3 id="await"><code>await</code>：两种表现</h3>
+<h4 id="async"><code>async</code> 作为根协程</h4>
+<p>当 <code>async</code> 直接由顶级作用域（<code>scope.async</code>）或 <code>supervisorScope</code> 启动时，它充当根协程。此时内部发生异常，框架会静默拦截异常并将其封装在 <code>Deferred</code> 对象内部，直到调用方执行 <code>deferred.await()</code> 时才会重新抛出：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">())</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos=" 2 "></span></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="c1">// 1. 根 async 内部抛出异常，但此时不会崩溃！异常被存进了 deferred 对象里</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">deferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"根 async 计算出错"</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="p">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos=" 7 "></span></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><a href="#__codelineno-3-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="c1">// 2. 如果你永远不调用 deferred.await()，这个异常就彻底被静默吞掉了（CEH 也收不到）</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><a href="#__codelineno-3-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="c1">// 3. 只有调用 await() 时，异常才会在调用处被抛出，可用 try-catch 捕获：</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><a href="#__codelineno-3-10"><span class="linenos" data-linenos="10 "></span></a><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><a href="#__codelineno-3-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><a href="#__codelineno-3-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">        </span><span class="n">deferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="c1">// &lt;--- 异常在这里正式抛出！</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><a href="#__codelineno-3-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><a href="#__codelineno-3-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"成功捕获根 async 异常: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><a href="#__codelineno-3-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><a href="#__codelineno-3-16"><span class="linenos" data-linenos="16 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h4 id="async_1"><code>async</code> 作为非根子协程</h4>
+<p>当 <code>async</code> 嵌套在普通 <code>launch</code> 或 <code>coroutineScope { ... }</code> 内部启动时，它就成了结构化并发树上的一个子协程。此时，即使你把 <code>try-catch</code> 包在 <code>deferred.await()</code> 外面，甚至根本不调用 <code>await()</code>，只要 <code>async</code> 内部一抛出异常，它会立刻向上通知父协程，导致整个作用域瞬间崩溃。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// ❌ 经典错误示范：以为 try-catch 包住 await() 就能防住崩溃</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">deferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"子 async 崩溃"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 1. 异常在此刻发生！</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">        </span><span class="n">deferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="c1">// 2. 即使这里加了 try-catch，App 依然会闪退！</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"虽然这里能 catch 到一次，但父协程已经被取消并继续把异常往外抛了！"</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>原因剖析：在 <code>async</code> 内部抛出异常的瞬间，它作为子协程同时做了两件事：</p>
+<ol>
+<li>把异常存进 <code>deferred</code>（等 <code>await()</code> 时抛出）；</li>
+<li>同步调用 <code>parent.childCancelled(cause)</code> 向父协程汇报异常！由于父协程（<code>launch</code>）持有的是普通 <code>Job</code>，父协程立刻取消自己并继续把异常向上抛给 <code>viewModelScope</code>，最终导致程序崩溃。</li>
+</ol>
+<p><strong>正确做法</strong>  </p>
+<p><strong>写法一：使用 supervisorScope 包裹 async（最推荐，官方标准解法）</strong>  </p>
+<p>把外层作用域切换为 supervisorScope { ... }。在 supervisorScope 内部直接启动的 async 充当独立根节点，异常不会向上冒泡连坐父协程，此时在 deferred.await() 外面套 try-catch 就能完美拦截异常：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="n">supervisorScope</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// 1. 使用 supervisorScope 切断子协程异常向上传播</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">deferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"子 async 崩溃"</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><a href="#__codelineno-5-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><a href="#__codelineno-5-7"><span class="linenos" data-linenos=" 7 "></span></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><a href="#__codelineno-5-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><a href="#__codelineno-5-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="c1">// 2. 异常在此处被安全抛出并捕获，App 不会崩溃！</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><a href="#__codelineno-5-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">            </span><span class="n">updateUI</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><a href="#__codelineno-5-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><a href="#__codelineno-5-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="c1">// 放行取消异常</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><a href="#__codelineno-5-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">"成功安全捕获异常，父协程继续正常运行: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><a href="#__codelineno-5-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a><a href="#__codelineno-5-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><a href="#__codelineno-5-16"><span class="linenos" data-linenos="16 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>适用场景：同时并发多个 <code>async</code>（如 <code>async A</code> 和 <code>async B</code>），希望局部失败时互不影响，各自在 <code>await()</code> 处降级处理。</p>
+<p><strong>写法二：把 <code>try-catch</code> 写进 <code>async</code> 代码块内部（源头消化法）</strong></p>
+<p>如果你不关心结构化监督，只是不想让 <code>async</code> 内部抛出的异常往外冒，最直接的方式是在 <code>async { ... }</code> 内部就地消化异常，并返回一个封装好的结果类型（如 <code>Result&lt;T&gt;</code> 或可空类型 <code>T?</code>）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">deferred</span><span class="p">:</span><span class="w"> </span><span class="n">Deferred</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"网络请求失败"</span><span class="p">)</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><a href="#__codelineno-6-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">(</span><span class="s">"数据"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><a href="#__codelineno-6-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><a href="#__codelineno-6-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="c1">// 必须放行取消异常</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><a href="#__codelineno-6-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">            </span><span class="n">Result</span><span class="p">.</span><span class="na">failure</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="c1">// 在源头把异常转为普通返回值，不再向父协程冒泡！</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><a href="#__codelineno-6-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><a href="#__codelineno-6-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><a href="#__codelineno-6-12"><span class="linenos" data-linenos="12 "></span></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><a href="#__codelineno-6-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="c1">// 外部拿到 Result 安全解包，完全不会引发崩溃</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><a href="#__codelineno-6-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">    </span><span class="n">deferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><a href="#__codelineno-6-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">        </span><span class="p">.</span><span class="na">onSuccess</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">updateUI</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><a href="#__codelineno-6-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">        </span><span class="p">.</span><span class="na">onFailure</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"优雅处理业务失败: </span><span class="si">${</span><span class="n">err</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a><a href="#__codelineno-6-17"><span class="linenos" data-linenos="17 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>适用场景：单个或少量并发任务，业务上把失败视为正常状态分支（如 Result.failure）。</p>
+<p><strong>写法三：如果不需要并发多个任务，直接改用 <code>withContext</code>（极简替代法）</strong>  </p>
+<p>很多时候写 <code>async { ... }.await()</code> 只是为了切线程拿结果，根本没有并发执行其他兄弟任务。这种情况下不要用 <code>async</code>，直接用 <code>withContext</code> 即可——它属于当前协程调用栈的一部分，原生支持普通 <code>try-catch</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="c1">// 直接用 withContext 切线程并同步等待结果，try-catch 100% 生效！</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><a href="#__codelineno-7-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"IO 读取失败"</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><a href="#__codelineno-7-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><a href="#__codelineno-7-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">        </span><span class="n">updateUI</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><a href="#__codelineno-7-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><a href="#__codelineno-7-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><a href="#__codelineno-7-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"完美捕获异常: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><a href="#__codelineno-7-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><a href="#__codelineno-7-13"><span class="linenos" data-linenos="13 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>适用场景：只需切到后台线程执行单个任务并等待结果，无需并行。</p>
+<h2 id="job-vs-supervisorjob">结构化并发中的异常隔离（Job vs SupervisorJob）</h2>
+<h3 id="job-vs-supervisorjob_1">Job vs SupervisorJob 对比</h3>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>普通 <code>Job</code> / <code>coroutineScope</code>（原子连坐模式）</th>
+<th><code>SupervisorJob</code> / <code>supervisorScope</code>（故障隔离模式）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>父取消 → 子协程</td>
+<td>向下级联取消所有子协程</td>
+<td>向下级联取消所有子协程（保持一致）</td>
+</tr>
+<tr>
+<td>子异常 → 父协程</td>
+<td>向上冒泡，导致父协程自我取消并继续往上传</td>
+<td>切断上传，父协程保持活跃（Active）不受影响</td>
+</tr>
+<tr>
+<td>子异常 → 兄弟协程</td>
+<td>连坐取消所有正在运行的兄弟协程</td>
+<td>完全隔离，兄弟协程继续正常执行</td>
+</tr>
+<tr>
+<td>底层源码差异</td>
+<td><code>JobSupport.childCancelled()</code> 触发 <code>cancelImpl()</code> 并返回 <code>true</code></td>
+<td><code>SupervisorJobImpl</code> 重写 <code>childCancelled()</code>，直接返回 <code>false</code></td>
+</tr>
+<tr>
+<td>典型适用场景</td>
+<td>强原子性操作：多个子任务必须全部成功才有意义，任一失败其余立刻作废（如同时上传主图和缩略图）</td>
+<td>UI 独立组件 / 作用域容器：单个模块崩溃不影响其他模块（如 Android <code>viewModelScope</code> 底层就是 <code>SupervisorJob</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="supervisorjob">SupervisorJob使用场景</h3>
+<p><strong>作为顶级 CoroutineScope 的上下文元素</strong>  </p>
+<p>创建一个管理生命周期的作用域时，传入 SupervisorJob():</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><a href="#__codelineno-8-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// 1. 创建带监督能力的顶级作用域（类似 viewModelScope 的官方实现）</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><a href="#__codelineno-8-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">uiScope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">Main</span><span class="p">)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><a href="#__codelineno-8-3"><span class="linenos" data-linenos=" 3 "></span></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><a href="#__codelineno-8-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="c1">// 2. 启动子协程 A（发生未捕获异常）</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><a href="#__codelineno-8-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="n">uiScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><a href="#__codelineno-8-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><a href="#__codelineno-8-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"模块 A 加载失败"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 仅模块 A 终止（需配合 CEH 防崩溃）</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><a href="#__codelineno-8-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="p">}</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><a href="#__codelineno-8-9"><span class="linenos" data-linenos=" 9 "></span></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><a href="#__codelineno-8-10"><span class="linenos" data-linenos="10 "></span></a><span class="c1">// 3. 启动子协程 B（完全不受模块 A 崩溃的影响！）</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><a href="#__codelineno-8-11"><span class="linenos" data-linenos="11 "></span></a><span class="n">uiScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a><a href="#__codelineno-8-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><a href="#__codelineno-8-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"模块 B 依然正常执行完成！"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 正常打印</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><a href="#__codelineno-8-14"><span class="linenos" data-linenos="14 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>在挂起函数内部使用 <code>supervisorScope { ... }</code></strong>  </p>
+<p>如果你已经处于一个挂起函数或普通协程中，想临时开辟一块“互不连坐”的并发区域，直接使用挂起构建器 supervisorScope：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><a href="#__codelineno-9-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">fetchHomeSections</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">supervisorScope</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><a href="#__codelineno-9-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bannerJob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">loadBanners</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 就算这里崩溃</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><a href="#__codelineno-9-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">newsJob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">loadHotNews</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// 这里依然会继续正常运行</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><a href="#__codelineno-9-4"><span class="linenos" data-linenos="4 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>经典陷阱</strong>  </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><a href="#__codelineno-10-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// ❌ 经典错误写法：把 SupervisorJob() 当参数直接传给 launch！</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><a href="#__codelineno-10-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">())</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><a href="#__codelineno-10-3"><span class="linenos" data-linenos=" 3 "></span></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><a href="#__codelineno-10-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// &lt;--- 陷阱在这里！</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><a href="#__codelineno-10-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">child1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><a href="#__codelineno-10-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><a href="#__codelineno-10-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"Child 1 崩溃"</span><span class="p">)</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><a href="#__codelineno-10-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><a href="#__codelineno-10-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">child2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><a href="#__codelineno-10-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><a href="#__codelineno-10-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"Child 2 还能执行吗？"</span><span class="p">)</span><span class="w"> </span><span class="c1">// ⚠️⚠️⚠️ Child 2 依然会被连坐取消！</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a><a href="#__codelineno-10-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><a href="#__codelineno-10-13"><span class="linenos" data-linenos="13 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>这种写法，lanch启动协程时，child1 和 child2 Context是继承的普通 <code>Job</code>，这个普通 <code>Job</code> 挂在 <code>SupervisorJob</code> 下，因此 child1 抛异常时，child2仍然会被取消。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><a href="#__codelineno-11-1"><span class="linenos" data-linenos="1 "></span></a>├── SupervisorJob() 
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a><a href="#__codelineno-11-2"><span class="linenos" data-linenos="2 "></span></a>│   └── launch 自身的普通 Job
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a><a href="#__codelineno-11-3"><span class="linenos" data-linenos="3 "></span></a>│       ├── Child 1
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a><a href="#__codelineno-11-4"><span class="linenos" data-linenos="4 "></span></a>│       └── Child 2
+</code></pre></div>
+<p>两种正确做法：</p>
+<ul>
+<li>把 SupervisorJob() 放在外层的 CoroutineScope(SupervisorJob()) 中，launch 不传 Job；</li>
+<li>在 launch 内部使用 supervisorScope { ... } 包裹 child1 和 child2。</li>
+</ul>
+<h2 id="coroutineexceptionhandler">全局兜底（CoroutineExceptionHandler）</h2>
+<p>在结构化并发中，当未捕获的异常一路向上冒泡、且没有任何 try-catch 拦截时，最终会由 CoroutineExceptionHandler（简称 CEH）处理异常”。</p>
+<p>它是 <code>CoroutineContext</code> 的一个可选参数（类似于 Thread.UncaughtExceptionHandler）。一般用来在应用彻底崩溃前进行全局日志记录、上报监控平台或弹出全局错误提示。CoroutineExceptionHandle无法让已经出错的协程恢复执行——一旦进入 CoroutineExceptionHandler，该协程及其子协程必然已经处于终止状态</p>
+<p><strong>使用方法</strong>  </p>
+<p>由于异常会一直向父级冒泡，框架规定只有根协程（或独立担当根节点的协程）才会去查询并触发上下文中的 <code>CoroutineExceptionHandler</code>。因此正确的用法只有两个：</p>
+<ul>
+<li>顶层 <code>CoroutineScope</code> 的上下文；</li>
+<li>SupervisorJob 直属的子协程（或 supervisorScope 的直属子协程）。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><a href="#__codelineno-12-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// 定义全局异常处理器</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a><a href="#__codelineno-12-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineExceptionHandler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">exception</span><span class="w"> </span><span class="o">-&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a><a href="#__codelineno-12-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"安全网捕获未处理异常: </span><span class="si">${</span><span class="n">exception</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a><a href="#__codelineno-12-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="p">}</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a><a href="#__codelineno-12-5"><span class="linenos" data-linenos=" 5 "></span></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a><a href="#__codelineno-12-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="c1">// 位置一（最推荐）：安装在顶级 CoroutineScope 的上下文中</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a><a href="#__codelineno-12-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">topScope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">Main</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">handler</span><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a><a href="#__codelineno-12-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="n">topScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a><a href="#__codelineno-12-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"网络模块崩溃"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 顺利被 handler 捕获，App 不会崩溃！</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a><a href="#__codelineno-12-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">}</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a><a href="#__codelineno-12-11"><span class="linenos" data-linenos="11 "></span></a>
+<a id="__codelineno-12-12" name="__codelineno-12-12"></a><a href="#__codelineno-12-12"><span class="linenos" data-linenos="12 "></span></a><span class="c1">// 位置二：安装在 SupervisorJob 直属的子协程（或 supervisorScope 的直属子协程）上</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13"></a><a href="#__codelineno-12-13"><span class="linenos" data-linenos="13 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">supervisorScope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">())</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a><a href="#__codelineno-12-14"><span class="linenos" data-linenos="14 "></span></a><span class="n">supervisorScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15"></a><a href="#__codelineno-12-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"独立子任务崩溃"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 因 SupervisorJob 拒绝接管，该子协程自成根节点，handler 生效！</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16"></a><a href="#__codelineno-12-16"><span class="linenos" data-linenos="16 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>常见错误</strong>  </p>
+<p>普通子协程上：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><a href="#__codelineno-13-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">())</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a><a href="#__codelineno-13-2"><span class="linenos" data-linenos="2 "></span></a><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><a href="#__codelineno-13-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="c1">// ❌ 失效！外层是普通 Job，子协程异常直接向上委托给父协程处理，根本不看自己身上的 handler！</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a><a href="#__codelineno-13-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="c1">// 因为顶级 scope 没装 handler，程序依然直接崩溃！</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a><a href="#__codelineno-13-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="n">launch</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a><a href="#__codelineno-13-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"子协程崩溃"</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a><a href="#__codelineno-13-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a><a href="#__codelineno-13-8"><span class="linenos" data-linenos="8 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>async 构建器上：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><a href="#__codelineno-14-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">())</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a><a href="#__codelineno-14-2"><span class="linenos" data-linenos="2 "></span></a><span class="c1">// ❌ 失效！根 async 会把异常封装进 Deferred 对象，等调用 deferred.await() 时才抛出，永远不会触发 CEH！</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a><a href="#__codelineno-14-3"><span class="linenos" data-linenos="3 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">deferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">async</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a><a href="#__codelineno-14-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"async 计算崩溃"</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a><a href="#__codelineno-14-5"><span class="linenos" data-linenos="5 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p>遇到 CancellationException：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a><a href="#__codelineno-15-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">handler</span><span class="p">)</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a><a href="#__codelineno-15-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">job</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a><a href="#__codelineno-15-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">1000</span><span class="p">)</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a><a href="#__codelineno-15-4"><span class="linenos" data-linenos="4 "></span></a><span class="p">}</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a><a href="#__codelineno-15-5"><span class="linenos" data-linenos="5 "></span></a><span class="c1">// ❌ 不会触发 handler！CancellationException 被视为正常取消，永远不会传给 CEH</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6"></a><a href="#__codelineno-15-6"><span class="linenos" data-linenos="6 "></span></a><span class="n">job</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+</code></pre></div>
+<h2 id="_5">高阶异常聚合与底层实现原理</h2>
+<p>当父协程下面同时运行着多个子协程，如果其中一个子协程崩溃引发连坐取消，而另一个兄弟协程在执行 finally 清理时也抛出了新异常，异常聚合机制（Exceptions Aggregation）完美保留了所有错误现场，而不会像传统回调那样丢失第二个异常。</p>
+<p>当多个子协程先后抛出未捕获异常时，框架严格遵循“先到者为主，后来者抑制追加（Suppressed）”的原则：</p>
+<ol>
+<li>主异常（Root Cause）：第一个抛出异常（非 <code>CancellationException</code>）的子协程，其异常会被父协程锁定为主异常。</li>
+<li>抑制异常（Suppressed Exceptions）：在父协程取消其他兄弟协程的过程中，如果其他兄弟协程在 <code>finally</code> 块中也抛出了新的非取消异常，这些后续异常不会被丢弃，而是通过 Java/Kotlin 原生的 <code>Throwable.addSuppressed(otherException)</code> 方法，全部挂载到主异常的 <code>suppressed</code> 数组中！</li>
+<li>最终交付：直到所有子协程都彻底取消并清理完毕后，父协程才会把携带了完整 <code>suppressed</code> 列表的主异常交给 <code>CoroutineExceptionHandler</code> 或向外抛出。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><a href="#__codelineno-16-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.*</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a><a href="#__codelineno-16-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">import</span><span class="w"> </span><span class="nn">java.io.IOException</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a><a href="#__codelineno-16-3"><span class="linenos" data-linenos=" 3 "></span></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a><a href="#__codelineno-16-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5"></a><a href="#__codelineno-16-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineExceptionHandler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">exception</span><span class="w"> </span><span class="o">-&gt;</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a><a href="#__codelineno-16-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="c1">// 1. 拿到主异常（最先发生的 IOException）</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7"></a><a href="#__codelineno-16-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"主异常: </span><span class="si">$</span><span class="n">exception</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8"></a><a href="#__codelineno-16-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">        </span><span class="c1">// 2. 通过 suppressed 数组找回所有兄弟协程在清理时抛出的后续异常！</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9"></a><a href="#__codelineno-16-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"被抑制的伴随异常: </span><span class="si">${</span><span class="n">exception</span><span class="p">.</span><span class="na">suppressed</span><span class="p">.</span><span class="na">contentToString</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10"></a><a href="#__codelineno-16-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11"></a><a href="#__codelineno-16-11"><span class="linenos" data-linenos="11 "></span></a>
+<a id="__codelineno-16-12" name="__codelineno-16-12"></a><a href="#__codelineno-16-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Job</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">handler</span><span class="p">)</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13"></a><a href="#__codelineno-16-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14"></a><a href="#__codelineno-16-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">        </span><span class="c1">// 子协程 1：在收到取消信号后的 finally 清理阶段，又抛出了新的 ArithmeticException</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15"></a><a href="#__codelineno-16-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">        </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16"></a><a href="#__codelineno-16-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17"></a><a href="#__codelineno-16-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">                </span><span class="n">delay</span><span class="p">(</span><span class="kt">Long</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">)</span><span class="w"> </span><span class="c1">// 无限挂起等待被连坐取消</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18"></a><a href="#__codelineno-16-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19"></a><a href="#__codelineno-16-19"><span class="linenos" data-linenos="19 "></span></a><span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">ArithmeticException</span><span class="p">(</span><span class="s">"子协程 1 清理时发生算术异常"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 第二个异常！</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20"></a><a href="#__codelineno-16-20"><span class="linenos" data-linenos="20 "></span></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21"></a><a href="#__codelineno-16-21"><span class="linenos" data-linenos="21 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22"></a><a href="#__codelineno-16-22"><span class="linenos" data-linenos="22 "></span></a>
+<a id="__codelineno-16-23" name="__codelineno-16-23"></a><a href="#__codelineno-16-23"><span class="linenos" data-linenos="23 "></span></a><span class="w">        </span><span class="c1">// 子协程 2：最先崩溃，抛出 IOException（成为主异常）</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24"></a><a href="#__codelineno-16-24"><span class="linenos" data-linenos="24 "></span></a><span class="w">        </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25"></a><a href="#__codelineno-16-25"><span class="linenos" data-linenos="25 "></span></a><span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26"></a><a href="#__codelineno-16-26"><span class="linenos" data-linenos="26 "></span></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">IOException</span><span class="p">(</span><span class="s">"子协程 2 发生网络 I/O 异常"</span><span class="p">)</span><span class="w"> </span><span class="c1">// 第一个异常！</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27"></a><a href="#__codelineno-16-27"><span class="linenos" data-linenos="27 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28"></a><a href="#__codelineno-16-28"><span class="linenos" data-linenos="28 "></span></a><span class="w">    </span><span class="p">}.</span><span class="na">join</span><span class="p">()</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29"></a><a href="#__codelineno-16-29"><span class="linenos" data-linenos="29 "></span></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>实现原理</strong>  </p>
+<p>在 kotlinx.coroutines 源码的 JobSupport.kt 中，异常聚合与协调全靠 Finishing 状态对象在无锁状态机上完成：</p>
+<ol>
+<li><strong>锁定 rootCause：</strong>
+   当子协程 2 最先调用 <code>parent.childCancelled(IOException)</code> 时，父协程通过 CAS 将 <code>_state</code> 切换为 <code>Finishing(list, isCancelling = true, rootCause = IOException)</code>，同时遍历 <code>NodeList</code> 向子协程 1 发送取消信号。</li>
+<li><strong>等待所有子协程彻底终结（Completing / Cancelling 屏障）：</strong>
+   父协程不会立刻抛出 <code>IOException</code> 结束自己，而是必须挂起等待所有子协程（包括正在跑 <code>finally</code> 的子协程 1）全部进入最终态。</li>
+<li><strong>收集伴随异常（addExceptionLocked）：</strong>
+   子协程 1 在 <code>finally</code> 中抛出 <code>ArithmeticException</code> 并向上汇报给父协程时，父协程发现 <code>_state</code> 已经处于 <code>Finishing</code> 且已有 <code>rootCause</code>，于是调用 <code>finishing.addExceptionLocked(ArithmeticException)</code> 将其暂存进内部异常列表。</li>
+<li><strong>最终状态收敛与聚合（finalizeFinishingState）：</strong>
+   当最后一个活跃子协程也彻底结束后，父协程进入 <code>finalizeFinishingState()</code>，遍历暂存的异常列表（自动过滤掉无意义的 <code>CancellationException</code> 和重复引用），逐一调用 <code>rootCause.addSuppressed(e)</code> 组装成最终异常对象，随后触发 <code>handleJobException(rootCause)</code> 交付给 <code>CoroutineExceptionHandler</code>。</li>
+</ol>
+<p><strong>异常栈追踪恢复（Stacktrace Recovery）</strong>  </p>
+<p>在异步编程中，异常往往在后台线程池的底层回调中抛出，如果直接打印堆栈，往往只能看到线程池调度代码，看不到“最初是在哪个业务页面、哪一行 launch 启动的协程”。</p>
+<ul>
+<li>Kotlin 协程的自动修复：在 Debug 模式（JVM 默认开启）下，当异常沿着状态机（<code>BaseContinuationImpl</code>）和父子 <code>Job</code> 树向上传播时，框架会自动把挂起点的调用栈帧（<code>CoroutineStackFrame</code>）拼接到原始异常的 <code>StackTrace</code> 尾部，让你在日志里一眼看到完整的跨线程业务调用路径。</li>
+</ul>
+<h2 id="_6">最佳实践</h2>
+<p>在客户端大型项目中，异常治理不能靠“到处乱加 try-catch”或“全指望 CoroutineExceptionHandler 兜底”，而是要建立分层分级的异常防御体系，同时规避几个最常见的工程陷阱。</p>
+<p><strong>工程级异常分层治理策略（三层防线）</strong>  </p>
+<table>
+<thead>
+<tr>
+<th>防线层级</th>
+<th>捕获工具</th>
+<th>负责处理的异常类型</th>
+<th>典型动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一层：业务调用点</td>
+<td>局部 <code>try-catch</code> 或 <code>suspendRunCatching</code></td>
+<td>预期内的可恢复业务异常（网络超时、HTTP 401/500、JSON 解析异常）</td>
+<td>更新页面状态为 <code>ErrorState</code>、弹出 Toast 提示、展示重试按钮</td>
+</tr>
+<tr>
+<td>第二层：并发编排层</td>
+<td><code>supervisorScope</code> + 单个 <code>await()</code> 局部捕获</td>
+<td>多模块并发时的非核心模块异常（首页推荐卡片、广告 Banner 失败）</td>
+<td>局部降级为空列表或隐藏卡片，保障主流程照常渲染</td>
+</tr>
+<tr>
+<td>第三层：全局兜底网</td>
+<td>顶级 <code>CoroutineExceptionHandler</code></td>
+<td>未预料的代码 Bug（空指针 NPE、数组越界、数据格式契约彻底破坏）</td>
+<td>记录完整堆栈、上报 Crash 监控平台（Sentry / Firebase），避免直接闪退</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最佳实践</strong>  </p>
+<ol>
+<li><strong>避免在挂起函数里直接用标准库 <code>runCatching</code></strong>
+   runCatching 内部捕获的是顶级 <code>Throwable</code>，会吃掉 <code>CancellationException</code>，导致协程不知道自己已经取消，继续往下走刷新 UI 逻辑，直接引发视图空指针崩溃。正确的做法是封装一个 <code>suspendRunCatching</code>，放行 <code>CancellationException</code>。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a><a href="#__codelineno-17-1"><span class="linenos" data-linenos=" 1 "></span></a> // ✅ 团队规范：挂起函数中一律使用 suspendRunCatching 替代标准库 runCatching
+<a id="__codelineno-17-2" name="__codelineno-17-2"></a><a href="#__codelineno-17-2"><span class="linenos" data-linenos=" 2 "></span></a> suspend inline fun &lt;T&gt; suspendRunCatching(crossinline block: suspend () -&gt; T): Result&lt;T&gt; {
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a><a href="#__codelineno-17-3"><span class="linenos" data-linenos=" 3 "></span></a>     return try {
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a><a href="#__codelineno-17-4"><span class="linenos" data-linenos=" 4 "></span></a>         Result.success(block())
+<a id="__codelineno-17-5" name="__codelineno-17-5"></a><a href="#__codelineno-17-5"><span class="linenos" data-linenos=" 5 "></span></a>     } catch (c: CancellationException) {
+<a id="__codelineno-17-6" name="__codelineno-17-6"></a><a href="#__codelineno-17-6"><span class="linenos" data-linenos=" 6 "></span></a>         throw c // 核心：放行取消异常，绝不破坏结构化并发！
+<a id="__codelineno-17-7" name="__codelineno-17-7"></a><a href="#__codelineno-17-7"><span class="linenos" data-linenos=" 7 "></span></a>     } catch (e: Throwable) {
+<a id="__codelineno-17-8" name="__codelineno-17-8"></a><a href="#__codelineno-17-8"><span class="linenos" data-linenos=" 8 "></span></a>         Result.failure(e)
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a><a href="#__codelineno-17-9"><span class="linenos" data-linenos=" 9 "></span></a>     }
+<a id="__codelineno-17-10" name="__codelineno-17-10"></a><a href="#__codelineno-17-10"><span class="linenos" data-linenos="10 "></span></a> }
+</code></pre></div>
+<ol>
+<li><strong><code>supervisorScope</code> 内部并发多个 <code>async</code>，避免把 <code>try-catch</code> 写在最外层</strong>
+   <code>try-catch</code> 写在 <code>supervisorScope</code> 外面，一旦其中一个 <code>await()</code> 抛出异常，整个 <code>supervisorScope</code> 块会直接中断退出，连带取消掉正在运行的其他任务。正确做法是给每个 <code>await</code> 单独捕获异常。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><a href="#__codelineno-18-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a><a href="#__codelineno-18-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">     </span><span class="c1">// ❌ 错误位置：try-catch 写在 supervisorScope 外面，一旦 userTask.await() 抛出异常，</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a><a href="#__codelineno-18-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">     </span><span class="c1">// 整个 supervisorScope 块会直接中断退出，连带取消掉正在运行的 bannerTask！</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a><a href="#__codelineno-18-4"><span class="linenos" data-linenos=" 4 "></span></a>
+<a id="__codelineno-18-5" name="__codelineno-18-5"></a><a href="#__codelineno-18-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">     </span><span class="c1">// ✅ 正确姿势：supervisorScope 内部，为每一个可能降级的 deferred.await() 单独包裹！</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6"></a><a href="#__codelineno-18-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">     </span><span class="n">supervisorScope</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7"></a><a href="#__codelineno-18-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">         </span><span class="kd">val</span><span class="w"> </span><span class="nv">bannerDeferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">getBanners</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8"></a><a href="#__codelineno-18-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">         </span><span class="kd">val</span><span class="w"> </span><span class="nv">feedDeferred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">getFeeds</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9"></a><a href="#__codelineno-18-9"><span class="linenos" data-linenos=" 9 "></span></a>
+<a id="__codelineno-18-10" name="__codelineno-18-10"></a><a href="#__codelineno-18-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">         </span><span class="kd">val</span><span class="w"> </span><span class="nv">banners</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">suspendRunCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">bannerDeferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11"></a><a href="#__codelineno-18-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">         </span><span class="kd">val</span><span class="w"> </span><span class="nv">feeds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">suspendRunCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">feedDeferred</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12"></a><a href="#__codelineno-18-12"><span class="linenos" data-linenos="12 "></span></a>
+<a id="__codelineno-18-13" name="__codelineno-18-13"></a><a href="#__codelineno-18-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">         </span><span class="n">renderHome</span><span class="p">(</span><span class="n">banners</span><span class="p">,</span><span class="w"> </span><span class="n">feeds</span><span class="p">)</span><span class="w"> </span><span class="c1">// 即使其中一个接口挂了，另一个数据依然正常上屏！</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14"></a><a href="#__codelineno-18-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">     </span><span class="p">}</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15"></a><a href="#__codelineno-18-15"><span class="linenos" data-linenos="15 "></span></a><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Flow 收集链中的异常处理规范（catch 操作符）
+   当挂起函数演进为异步数据流 Flow 时，严禁在 flow { emit(...) } 内部写 try-catch 包裹 emit（这会违反异常透明性原则，甚至误吞下游 collect 抛出的异常）。标准做法是使用声明式的 .catch { ... } 操作符：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a><a href="#__codelineno-19-1"><span class="linenos" data-linenos="1 "></span></a><span class="w"> </span><span class="n">repository</span><span class="p">.</span><span class="na">observeUserUpdates</span><span class="p">()</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2"></a><a href="#__codelineno-19-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">     </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">updateUI</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3"></a><a href="#__codelineno-19-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">     </span><span class="c1">// ✅ 只捕获上游（observeUserUpdates 与 onEach）抛出的普通异常，且自动放行 CancellationException！</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4"></a><a href="#__codelineno-19-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">     </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">throwable</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span>
+<a id="__codelineno-19-5" name="__codelineno-19-5"></a><a href="#__codelineno-19-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">         </span><span class="n">showErrorBanner</span><span class="p">(</span><span class="n">throwable</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span>
+<a id="__codelineno-19-6" name="__codelineno-19-6"></a><a href="#__codelineno-19-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">     </span><span class="p">}</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7"></a><a href="#__codelineno-19-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">     </span><span class="p">.</span><span class="na">launchIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<p><strong>参考</strong>  </p>
+<p>[1] Manuel Vivo. <a href="https://manuelvivo.dev/coroutines-cancellation-exceptions-4">Coroutines &amp; Patterns for work that shouldn’t be cancelled</a>. Manuel Vivo .dev, 2020-04-07<br />
+[2] Kotlin. <a href="https://kotlinlang.org/docs/coroutines-cancellation.html">Cancellation and timeouts</a>. Accessed 2026-11-26.<br />
+[3] Open AIDoc. <a href="https://openaidoc.org/kotlin/exception-handling">协程异常处理</a>. Accessed 2026-11-26.  </p>
 
 
 
@@ -5056,9 +6512,13 @@
     
       <script src="../../../../assets/javascripts/bundle.60a45f97.min.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-config.js"></script>
+      
         <script src="../../../../javascripts/mathjax.js"></script>
       
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

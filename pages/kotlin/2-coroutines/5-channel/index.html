@@ -26,7 +26,7 @@
     
     
       
-        <title>通信 - 大前端知识图谱</title>
+        <title>通信 (Channel) - 大前端知识图谱</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#channel" class="md-skip">
           跳转至
         </a>
       
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              通信
+              通信 (Channel)
             
           </span>
         </div>
@@ -1331,7 +1331,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/00-java-memory-model/" class="md-nav__link">
+      <a href="../../../java/5-jvm/00-jmm/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1352,11 +1352,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/01-classload/" class="md-nav__link">
+      <a href="../../../java/5-jvm/01-gc/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    类加载
+    垃圾回收(GC)
   </span>
   
 
@@ -1373,11 +1373,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/5-jvm/02-gc/" class="md-nav__link">
+      <a href="../../../java/5-jvm/02-classload/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    垃圾回收(GC)
+    类加载
   </span>
   
 
@@ -1969,15 +1969,150 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    通信 (Channel)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
   <span class="md-ellipsis">
-    通信
+    通信 (Channel)
   </span>
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心特征
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      缓冲区容量与背压策略
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心 API 与标准使用模式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="核心 API 与标准使用模式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      基础使用
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#produce" class="md-nav__link">
+    <span class="md-ellipsis">
+      便捷构建器：produce { ... }
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-receive" class="md-nav__link">
+    <span class="md-ellipsis">
+      send 与 receive 的挂起行为
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trysend-tryreceive" class="md-nav__link">
+    <span class="md-ellipsis">
+      trySend 与 tryReceive
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#channel_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Channel 的关闭与迭代
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fan-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      多消费者竞争（Fan-out 扇出模式）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      最佳实践
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#channel-vs-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Channel vs Flow
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1995,7 +2130,7 @@
         
   
   <span class="md-ellipsis">
-    协程进阶与源码
+    协程进阶
   </span>
   
 
@@ -2040,16 +2175,125 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../3-flow/0-flow/" class="md-nav__link">
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Flow
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Flow
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/1-flow-basic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow基础
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/2-flow-operators/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow操作符
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/3-flow-advanced/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow高级特性
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3-flow/4-flow-backpressure/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flow背压
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2125,7 +2369,7 @@
         
   
   <span class="md-ellipsis">
-    KSP（Kotlin Symbol Processing）
+    KSP (Kotlin Symbol Processing)
   </span>
   
 
@@ -2364,7 +2608,7 @@
         
   
   <span class="md-ellipsis">
-    iOS（Swift/OC）互操作
+    iOS (Swift/OC) 互操作
   </span>
   
 
@@ -2669,6 +2913,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/1-basic/14-surfaceview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SurfaceView
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/1-basic/07-animations/" class="md-nav__link">
         
   
@@ -2925,6 +3190,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../android/2-performance/00-tools/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    性能优化工具
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../android/2-performance/01-startup/" class="md-nav__link">
         
   
@@ -3013,7 +3299,7 @@
         
   
   <span class="md-ellipsis">
-    crash
+    Crash
   </span>
   
 
@@ -3051,11 +3337,32 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/2-performance/09-tools/" class="md-nav__link">
+      <a href="../../../android/2-performance/07-network/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    性能优化工具
+    网络优化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/2-performance/08-battery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    电量优化
   </span>
   
 
@@ -3077,27 +3384,6 @@
   
   <span class="md-ellipsis">
     热修复
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/2-performance/11-plugins/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    插件化
   </span>
   
 
@@ -3207,6 +3493,27 @@
   
   <span class="md-ellipsis">
     组件化
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/3-arch/11-plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    插件化
   </span>
   
 
@@ -3504,11 +3811,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/00-android-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/00-source-code/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    源码阅读计划
+    源码阅读
   </span>
   
 
@@ -3525,7 +3832,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/01-system-boot/" class="md-nav__link">
+      <a href="../../../android/5-framework/01-jni/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    JNI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/02-binder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Binder机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/03-message/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/09-art/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 虚拟机
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/11-system-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3546,11 +3937,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/02-activity-source-code/" class="md-nav__link">
+      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Activity的启动流程
+    Activity 启动流程
   </span>
   
 
@@ -3567,11 +3958,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/09-binder/" class="md-nav__link">
+      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Binder通信机制
+    窗口添加流程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    包管理机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    事件机制
   </span>
   
 
@@ -3722,7 +4176,7 @@
             
   
   <span class="md-ellipsis">
-    新特性
+    Compose
   </span>
   
 
@@ -3731,6 +4185,178 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Compose
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/1-concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心概念
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/2.state-recomposition/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    状态与重组机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/3-side-effects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    副作用
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/4-layout-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    布局、修饰符与列表
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/5-internals-performance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    编译期与底层架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/7-compose/6-interoperability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    混合开发与渐进式迁移
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    新特性
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             新特性
           </label>
@@ -3743,11 +4369,95 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/99-new-feature/l~p/" class="md-nav__link">
+      <a href="../../../android/99-new-feature/5~8/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Android L~O
+    Android 5.0~8.1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/9~11/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 9~11
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/12~13/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 12~13
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/14~15/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 14~15
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/99-new-feature/16~17/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android 16~17
   </span>
   
 
@@ -4343,11 +5053,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/os/none/" class="md-nav__link">
+      <a href="../../../cs/os/01-process-thread/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    敬请期待
+    进程与线程
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/02-memory/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    内存管理
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/03-file-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    文件系统
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/os/04-cpu-scheduling/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CPU调度
   </span>
   
 
@@ -4469,11 +5242,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/01-array%26string/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/01-array/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    数组/字符串
+    数组
   </span>
   
 
@@ -4490,7 +5263,28 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/02-linked-list/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/02-string/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    字符串
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/03-linked-list/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4511,7 +5305,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/03-hashmap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/04-hashmap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4532,7 +5326,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/04-stack/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/05-stack/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4553,7 +5347,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/05-heap/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/06-heap/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4574,7 +5368,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/06-tree/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/07-tree/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4595,7 +5389,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/07-graph/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/08-graph/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4616,7 +5410,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/08-intervals/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/09-intervals/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4637,32 +5431,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/09-matrix/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/10-matrix/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     矩阵
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/10-math/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    数学问题
   </span>
   
 
@@ -4784,70 +5557,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/16-dynamic-programmings-i/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/17-dynamic-programmings-ii/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    多维动态规划
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/18-bit-manipulation/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    位运算
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/19-sort/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/16-sort/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4868,7 +5578,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/20-binary/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/17-binary/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4889,7 +5599,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../cs/algorithm/leetcode/21-others/" class="md-nav__link">
+      <a href="../../../cs/algorithm/leetcode/18-dynamic-programmings-i/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/19-dynamic-programmings-ii/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    多维动态规划
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/20-bit-manipulation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    位运算
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/21-math/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数学问题
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs/algorithm/leetcode/22-others/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4946,6 +5740,119 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心特征
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      缓冲区容量与背压策略
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心 API 与标准使用模式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="核心 API 与标准使用模式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      基础使用
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#produce" class="md-nav__link">
+    <span class="md-ellipsis">
+      便捷构建器：produce { ... }
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-receive" class="md-nav__link">
+    <span class="md-ellipsis">
+      send 与 receive 的挂起行为
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trysend-tryreceive" class="md-nav__link">
+    <span class="md-ellipsis">
+      trySend 与 tryReceive
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#channel_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Channel 的关闭与迭代
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fan-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      多消费者竞争（Fan-out 扇出模式）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      最佳实践
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#channel-vs-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Channel vs Flow
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -4959,8 +5866,263 @@
                   
 
 
-<h1 id="_1">通信</h1>
-<p>Channel（热数据流、缓冲区策略、produce 生产者模式）、共享可变状态并发安全（Mutex 互斥锁、线程限制、Atomic 原子类）。</p>
+<h1 id="channel">通信（Channel）</h1>
+<p>Channel（通道）是 Kotlin 协程库（<code>kotlinx.coroutines.channels</code>）中用于协程之间进行异步数据流通信的并发原语。
+从概念上讲，<code>Channel</code> 非常像 Java 并发包中的 <code>BlockingQueue</code>（阻塞队列），但有一个本质区别：它用“非阻塞的协程挂起（send / receive）”替代了“阻塞物理线程的 put / take”。</p>
+<h2 id="_1">核心特征</h2>
+<ol>
+<li><strong>热数据流（Hot）</strong>：无论有没有消费者在监听，只要生产者调用 <code>send()</code>，数据就会立刻发出或进入缓冲区。</li>
+<li><strong>单播消费（点对点竞争，Fan-out）</strong>：如果多个消费者协程同时从同一个 <code>Channel</code> 接收数据，每条数据只会被其中一个消费者取走（类似任务队列的抢单模式），不会像广播那样每人发一份。</li>
+<li><strong>双向挂起背压（Backpressure）</strong>：<ul>
+<li>当缓冲区已满（或无缓冲且无消费者等待）时，生产者调用 <code>send()</code> 会自动挂起，直到有消费者取走数据；</li>
+<li>当缓冲区为空时，消费者调用 <code>receive()</code> 会自动挂起，直到有生产者发送新数据。</li>
+</ul>
+</li>
+<li><strong>生命周期可关闭（close()）</strong>：通信结束后，生产者可调用 <code>channel.close()</code> 关闭通道，通知所有消费者数据已发送完毕，避免消费者永久挂起。</li>
+</ol>
+<h2 id="_2">缓冲区容量与背压策略</h2>
+<p>在创建 <code>Channel&lt;T&gt;(capacity, onBufferOverflow)</code> 时，通过 <code>capacity</code> 参数可以定制 4 种经典行为：</p>
+<table>
+<thead>
+<tr>
+<th>容量常量</th>
+<th>内部缓冲大小</th>
+<th>发送方 <code>send()</code> 行为</th>
+<th>典型应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Channel.RENDEZVOUS</code>（默认）</td>
+<td>0（无缓冲）</td>
+<td>必须“握手碰头”：若无消费者正在挂起等待 <code>receive()</code>，生产者立刻挂起；反之亦然</td>
+<td>强同步步调协调（生产者与消费者严格一发一收对齐）</td>
+</tr>
+<tr>
+<td><code>Channel.BUFFERED</code></td>
+<td>64（默认，可通过 JVM 参数调整）</td>
+<td>缓冲区未满时直接放入并继续执行；满 64 个后生产者挂起等待</td>
+<td>常规生产者—消费者异步解耦管道</td>
+</tr>
+<tr>
+<td><code>Channel.UNLIMITED</code></td>
+<td>无限大（受限于可用内存）</td>
+<td>永远不会挂起，直接追加进链表缓冲区；若消费太慢存在 OOM 风险</td>
+<td>突发高吞吐任务队列，且确定数据量不会撑爆内存</td>
+</tr>
+<tr>
+<td><code>Channel.CONFLATED</code></td>
+<td>1（最新值覆盖）</td>
+<td>永远不会挂起；新数据覆盖尚未被消费的旧数据，消费者只会取得最新一条</td>
+<td>只关心最新状态或位置的场景（如实时股价、进度条刷新）</td>
+</tr>
+</tbody>
+</table>
+<p>onBufferOverflow（类型为 BufferOverflow 枚举）共有 3 种溢出策略模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式名称</th>
+<th>缓冲区满时的处理行为</th>
+<th><code>send()</code> 是否会挂起</th>
+<th>典型适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BufferOverflow.SUSPEND</code>（默认）</td>
+<td>保留所有数据：暂停发送方，直到消费者取走数据、腾出空间后再写入</td>
+<td>会挂起</td>
+<td>不能丢失任何数据的强可靠队列（如订单处理、日志落盘）</td>
+</tr>
+<tr>
+<td><code>BufferOverflow.DROP_OLDEST</code></td>
+<td>丢弃最旧数据：移除缓冲区头部最老的一条未消费数据，并将新数据追加到尾部</td>
+<td>永不挂起</td>
+<td>只关心最新状态、允许跳过过期中间态（如高频传感器数据、实时价格推送）</td>
+</tr>
+<tr>
+<td><code>BufferOverflow.DROP_LATEST</code></td>
+<td>丢弃最新数据：保持缓冲区现有数据不变，直接丢弃当前准备发送的新数据</td>
+<td>永不挂起</td>
+<td>限流保护或防连点（如按钮防抖期间忽略后续重复点击事件）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api">核心 API 与标准使用模式</h2>
+<h3 id="_3">基础使用</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="p">.</span><span class="na">BUFFERED</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="c1">// producer</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0.</span><span class="p">.</span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">            </span><span class="n">channel</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">"send: </span><span class="si">$</span><span class="n">x</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">channel</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">    </span><span class="c1">// consumer</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">channel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">            </span><span class="n">println</span><span class="p">(</span><span class="s">"received: </span><span class="si">$</span><span class="n">y</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"Done!"</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="produce">便捷构建器：<code>produce { ... }</code></h3>
+<p>手写 <code>launch</code> + <code>channel.close()</code> 容易忘记关闭导致消费者死等。官方提供了 <code>produce</code> 协程构建器，它会自动创建一个 <code>ReceiveChannel</code>，并在代码块执行完毕或发生异常时自动关闭 <code>Channel</code>：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 生产者扩展函数</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">.</span><span class="nf">produceNumbers</span><span class="p">():</span><span class="w"> </span><span class="n">ReceiveChannel</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">produce</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="n">send</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="c1">// produce 闭包内部直接自带 send() 方法</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">    </span><span class="c1">// 闭包结束时框架自动调用 close()，无需手动关闭！</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="send-receive"><code>send</code> 与 <code>receive</code> 的挂起行为</h3>
+<p><code>send</code> 和 <code>receive</code> 都是标准挂起函数，通过双向挂起天然实现了流量控制（背压）：</p>
+<p><strong><code>suspend fun send(element: E)</code></strong>  </p>
+<ul>
+<li>缓冲区有空位（或 RENDEZVOUS 模式下恰好有消费者在等）：直接交付数据并继续往下执行。</li>
+<li>缓冲区已满（或无消费者等待）：当前生产者协程立即挂起并释放底层线程，直到有消费者取走数据腾出空位后才恢复。</li>
+</ul>
+<p><strong><code>suspend fun receive(): E</code></strong></p>
+<ul>
+<li>缓冲区有数据（或有生产者在挂起等待发送）：直接取出数据并返回。</li>
+<li>缓冲区为空：当前消费者协程立即挂起并释放底层线程，直到有生产者发送新数据或通道关闭。</li>
+</ul>
+<h3 id="trysend-tryreceive"><code>trySend</code> 与 <code>tryReceive</code></h3>
+<p>在普通非挂起函数（如 Android 的 <code>View.OnClickListener</code>、系统广播回调或 <code>callbackFlow</code> 内部）中无法调用挂起函数 send/receive，此时必须使用对应的非挂起同步方法：</p>
+<p><strong><code>fun trySend(element: E): ChannelResult&lt;Unit&gt;</code></strong></p>
+<p>不会挂起线程，立即尝试写入数据。若缓冲有空位或允许覆盖，返回 ChannelResult.success(Unit)；若缓冲已满或通道已关闭，立刻返回失败结果（可通过 result.isSuccess 判断，或 result.getOrNull()）。</p>
+<p><strong><code>fun tryReceive(): ChannelResult&lt;E&gt;</code></strong></p>
+<p>不会挂起线程，立即尝试读取。若缓冲有数据，取出并返回成功；若缓冲为空或通道已关闭，立刻返回失败。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1">// 场景：在普通点击事件中向 Channel 发送数据（不能用 send，必须用 trySend）</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="n">button</span><span class="p">.</span><span class="na">setOnClickListener</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eventChannel</span><span class="p">.</span><span class="na">trySend</span><span class="p">(</span><span class="n">UiEvent</span><span class="p">.</span><span class="na">ButtonClicked</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="na">isFailure</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"发送失败，缓冲区已满或已关闭"</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="channel_1">Channel 的关闭与迭代</h3>
+<p>如果不关闭不再使用的 Channel，消费者协程可能会一直挂起在 receive() 上造成协程泄漏。</p>
+<p><strong>手动关闭与自动关闭（produce）</strong>  </p>
+<ul>
+<li>手动调用 channel.close(cause: Throwable? = null)：向通道发送一个特殊的“关闭令牌”。注意：关闭后，缓冲区里尚未被消费的存量数据依然会被消费者正常读完，读完之后才会触发关闭状态。</li>
+<li>最佳实践（produce 构建器）：使用 CoroutineScope.produce { ... } 启动生产者协程，当代码块正常执行完毕或抛出异常时，框架会自动调用 close()，彻底避免忘记关闭。</li>
+</ul>
+<p><strong>已关闭通道的异常规则</strong>  </p>
+<ul>
+<li>对已关闭的通道调用 send() -&gt; 立即抛出 ClosedSendChannelException。</li>
+<li>缓冲区已排空且通道已关闭，继续调用 receive() → 立即抛出 ClosedReceiveChannelException。</li>
+</ul>
+<p><strong>安全迭代方式</strong>  </p>
+<p>使用 <code>for (item in channel)</code> 或 <code>channel.consumeEach { ... }</code>，它们会自动循环接收所有存量数据，并在遇到关闭令牌时安全退出循环，不会抛出异常。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="c1">// 使用 produce 构建器自动管理 Channel 关闭</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">squares</span><span class="p">:</span><span class="w"> </span><span class="n">ReceiveChannel</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">produce</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="n">send</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="c1">// 发送完 4 个数后，produce 闭包结束自动 close()</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><a href="#__codelineno-3-8"><span class="linenos" data-linenos=" 8 "></span></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><a href="#__codelineno-3-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="c1">// 使用 for 循环安全迭代，接收完 1, 4, 9, 16 后自动退出</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><a href="#__codelineno-3-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">num</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">squares</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><a href="#__codelineno-3-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"收到: </span><span class="si">$</span><span class="n">num</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><a href="#__codelineno-3-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><a href="#__codelineno-3-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"通道已安全消费完毕"</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><a href="#__codelineno-3-14"><span class="linenos" data-linenos="14 "></span></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="fan-out">多消费者竞争（Fan-out 扇出模式）</h3>
+<p>当多个消费者协程同时从同一个 <code>Channel</code> 读取数据时，数据按抢占竞争分配，每条数据只会被其中某一个消费者处理（绝不重复消费），非常适合构建并行任务工作池（Worker Pool）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">taskChannel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">produce</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">6</span><span class="p">)</span><span class="w"> </span><span class="n">send</span><span class="p">(</span><span class="s">"Task-</span><span class="si">$</span><span class="n">i</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="c1">// 启动 3 个工作协程同时竞争消费同一个 Channel</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="n">repeat</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">workerId</span><span class="w"> </span><span class="o">-&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">        </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">task</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">taskChannel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">                </span><span class="n">println</span><span class="p">(</span><span class="s">"Worker-</span><span class="si">$</span><span class="n">workerId</span><span class="s"> 抢到了 </span><span class="si">$</span><span class="n">task</span><span class="s">"</span><span class="p">)</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">                </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a><a href="#__codelineno-4-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><a href="#__codelineno-4-15"><span class="linenos" data-linenos="15 "></span></a><span class="p">}</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a><a href="#__codelineno-4-16"><span class="linenos" data-linenos="16 "></span></a><span class="c1">// 输出示例：6 个任务会被 Worker-0, 1, 2 瓜分处理，无任何重复</span>
+</code></pre></div>
+<p>转换为冷流时的多消费者差异：</p>
+<ul>
+<li><code>channel.receiveAsFlow()</code>：允许多个收集者同时竞争消费，且取消某个收集者不会关闭底层 <code>Channel</code>（适合 ViewModel 暴露一次性 UI 事件）。</li>
+<li><code>channel.consumeAsFlow()</code>：严格只允许被收集一次（第二次 <code>collect</code> 会抛 <code>IllegalStateException</code>），且收集者取消时会自动关闭底层 <code>Channel</code>。</li>
+</ul>
+<h2 id="_4">最佳实践</h2>
+<p><strong>Android MVI / MVVM 一次性 UI 事件（最核心客户端场景）</strong>  </p>
+<p>痛点：弹 Toast、导航跳转、打开弹窗等事件不能用 StateFlow（屏幕旋转会重放），也不能用 SharedFlow(replay = 0)（App 退后台暂停收集期间发送的事件会直接丢失）。</p>
+<p>方案：在 ViewModel 中使用 Channel(Channel.BUFFERED) + receiveAsFlow()——既保证每条事件只消费一次，又能在界面处于后台时安全暂存事件，回前台立刻触达。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="o">&lt;</span><span class="n">HomeEffect</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Channel</span><span class="p">.</span><span class="na">BUFFERED</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos="2 "></span></a><span class="kd">val</span><span class="w"> </span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_effect</span><span class="p">.</span><span class="na">receiveAsFlow</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>多协程并行任务池（Producer-Consumer / Fan-out）</strong>  </p>
+<p>1 个生产者协程扫描本地目录或拆分下载分片发入 Channel，开启 N 个后台消费者协程并发抢单处理，利用 Channel 的挂起背压自动平衡生产与消费速率。</p>
+<p><strong><code>callbackFlow</code> 底层数据管道</strong>  </p>
+<p><code>callbackFlow</code> 内部正是封装了一个 <code>ProducerScope</code>（本质就是 Channel），通过 <code>trySend()</code> 把高频回调事件安全桥接为冷流 <code>Flow</code>。</p>
+<h2 id="channel-vs-flow"><code>Channel</code> vs <code>Flow</code></h2>
+<p><code>Channel</code> 和普通 <code>Flow</code> 的核心区别在于冷热属性和消费模式。</p>
+<p><code>Channel</code> 是热流且是单播的，它像一个挂起版的并发队列，只要调用 <code>send</code> 就会立刻生产数据，多个消费者读取同一个 <code>Channel</code> 时会互斥竞争数据，且使用完必须手动 <code>close()</code>；</p>
+<p>而普通 <code>Flow</code> 是冷流且是独立执行的，在调用 <code>collect</code> 之前完全不干活，每个收集者都会从头独立运行一遍上游逻辑，天然支持 <code>flowOn</code> 切线程和丰富的声明式操作符，无需手动关闭。”</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th><code>Channel</code>（通道）</th>
+<th><code>Flow</code>（普通冷流）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冷热属性</td>
+<td>热流（Hot）：不依赖消费者；生产者调用 <code>send()</code> 后，数据立即发出或进入缓冲区</td>
+<td>冷流（Cold）：调用终端操作符（如 <code>collect</code>）前，上游代码块不会执行</td>
+</tr>
+<tr>
+<td>多消费者行为</td>
+<td>单播（互斥竞争，Fan-out）：多个消费者读取同一个 <code>Channel</code> 时，每条数据只会被其中一个消费者取走</td>
+<td>独立执行：每次 <code>collect</code> 都会从头触发完整的上游生产逻辑，各自取得全量数据</td>
+</tr>
+<tr>
+<td>状态与资源管理</td>
+<td>有状态并发原语：内置缓冲区队列，必须显式调用 <code>close()</code> 关闭，否则消费者可能永久挂起</td>
+<td>无状态函数封装：收集结束或协程取消时自动清理，无需手动关闭</td>
+</tr>
+<tr>
+<td>背压（Backpressure）</td>
+<td>显式队列缓冲：通过 <code>RENDEZVOUS</code>、<code>BUFFERED</code>、<code>CONFLATED</code> 等容量策略控制 <code>send()</code> 挂起或数据丢弃</td>
+<td>原生隐式挂起：上下游默认在同一个协程中顺序执行，<code>emit()</code> 必须等待下游消费完毕才会发射下一条；也可使用 <code>buffer()</code> 或 <code>conflate()</code></td>
+</tr>
+<tr>
+<td>线程切换方式</td>
+<td>生产者和消费者分别在启动它们的协程调度器上运行</td>
+<td>通过 <code>flowOn(Dispatchers.IO)</code> 指定上游操作符的运行线程</td>
+</tr>
+<tr>
+<td>典型应用场景</td>
+<td>跨协程任务队列分发（Worker Pool）、Android MVI 一次性 UI 事件（Toast、页面跳转）</td>
+<td>数据库变更监听（Room）、网络请求分页加载、复杂数据转换流水线</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>参考</em>  </p>
+<p>[1] Kotlin. <a href="https://openaidoc.org/kotlin/channels">通道</a>. Accessed 2026-11-30.<br />
+[2] 长点点. <a href="https://juejin.cn/post/7277898624007782400">Kotlin协程-Channel的使用与原理</a>. 掘金, 2023-09-13.<br />
+[3] fundroid. <a href="https://blog.csdn.net/vitaviva/article/details/149141984">Kotlin 协程：Channel 与 Flow 深度对比及 Channel 使用指南</a>. CSDN, 2025-07-05.  </p>
 
 
 
@@ -5056,9 +6218,13 @@
     
       <script src="../../../../assets/javascripts/bundle.60a45f97.min.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../javascripts/mermaid-config.js"></script>
+      
         <script src="../../../../javascripts/mathjax.js"></script>
       
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
