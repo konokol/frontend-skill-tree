@@ -3,6 +3,10 @@ site_url: https://konokol.github.io/frontend-skill-tree/
 site_description: 客户端与大前端工程师技能树及知识图谱
 site_author: konokol
 copyright: Copyright &copy; 2026 konokol.
+validation:
+  links:
+    not_found: warn
+    anchors: warn
 nav:
 - 首页:
   - 概述: index.md

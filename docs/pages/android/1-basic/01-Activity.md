@@ -271,11 +271,10 @@ adb shell dumpsys activity activities
 
 ## Activity 的启动流程
 
-参考 [Activity 启动流程源码](../5-framework/02-activity.md)。
+参考 [Activity 启动流程源码](../5-framework/23-activity.md)。
 
 ----
 *参考*  
 
-[1] Android Developers. [Introduction to activities](https://developer.android.google.cn/guide/components/activities/intro-activities). Accessed 2026-12-11.
-
+[1] Android Developers. [Introduction to activities](https://developer.android.google.cn/guide/components/activities/intro-activities). Accessed 2026-12-11.  
 [2] singwhatiwanna. [Activity 与启动方式详解](https://blog.csdn.net/singwhatiwanna/article/details/9294285). CSDN.
