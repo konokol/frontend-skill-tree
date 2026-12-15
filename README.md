@@ -1,8 +1,8 @@
 # 大前端知识图谱
 
-[![Daily Build](https://github.com/konokol/frontend-skill-tree/actions/workflows/mkdocs-build.yml/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/mkdocs-build.yml)
-[![Pages Deploy](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment)
-![Website](https://img.shields.io/website?url=https%3A%2F%2Fkonokol.github.io%2Ffrontend-skill-tree)
+[![Daily Build](https://github.com/konokol/frontend-skill-tree/actions/workflows/daily-build.yml/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/daily-build.yml)
+[![pages-build-deployment](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fkonokol.github.io%2Ffrontend-skill-tree)](https://konokol.github.io/frontend-skill-tree/)
 ![GitHub repo size](https://img.shields.io/github/repo-size/konokol/frontend-skill-tree)
 
 面向客户端与大前端工程师的结构化知识库，覆盖 Android、Java、Kotlin、计算机基础、算法、跨平台与前端技术。
