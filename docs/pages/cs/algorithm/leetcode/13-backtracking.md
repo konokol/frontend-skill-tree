@@ -1,7 +1,5 @@
 # 回溯
 
----
-
 ## [22.括号生成](https://leetcode.cn/problems/generate-parentheses)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
@@ -327,6 +325,74 @@ class Solution {
 
 还可以使用int值结合位运算来保存列和对角线上是否出现的元素。
 
+---
+
+## [77. 组合](https://leetcode.cn/problems/combinations)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+给定两个整数 `n` 和 `k`，返回范围 `[1, n]` 中所有可能的 `k` 个数的组合。
+
+你可以按 **任何顺序** 返回答案。
+
+**示例 1：**
+
+> **输入：** n = 4, k = 2  
+> **输出：**  
+> [  
+> [2,4],  
+> [3,4],  
+> [2,3],  
+> [1,2],  
+> [1,3],  
+> [1,4],  
+> ]  
+
+**示例 2：**
+
+> **输入：** n = 1, k = 1  
+> **输出：** [[1]]  
+
+**提示：**
+
+- `1 <= n <= 20`
+- `1 <= k <= n`
+
+**解法一** 回溯
+
+标准的回溯写法，由于不能重复，注意递归的条件是从循环的下标开始。集合有 k 个数，当剩余数不够时，可以剪枝。
+
+时间复杂度：O($k \binom{n}{k}$)  
+空间复杂度：O($k \binom{n}{k}$)  
+
+<details>
+<summary>回溯</summary>
+
+```java
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> list = new ArrayList<>();
+        dfs(n, 1, k, new ArrayList<>(), list);
+        return list;
+    }
+
+    private void dfs(int max, int cur, int k, List<Integer> list, List<List<Integer>> result) {
+        if (list.size() == k) {
+            result.add(new ArrayList<>(list));
+            return;
+        }
+
+        for (int i = cur; i <= max - (k - list.size()) + 1; i++) {
+            list.add(i);
+            dfs(max, i + 1, k, list, result);
+            list.removeLast();
+        }
+
+    }
+}
+```
+
+</details>
 ---
 
 ## [78.子集](https://leetcode.cn/problems/subsets/)
