@@ -1,6 +1,7 @@
 # 大前端知识图谱
 
-[![pages-build-deployment](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment)
+[![Daily Build](https://github.com/konokol/frontend-skill-tree/actions/workflows/mkdocs-build.yml/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/mkdocs-build.yml)
+[![Pages Deploy](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/konokol/frontend-skill-tree/actions/workflows/pages/pages-build-deployment)
 ![Website](https://img.shields.io/website?url=https%3A%2F%2Fkonokol.github.io%2Ffrontend-skill-tree)
 ![GitHub repo size](https://img.shields.io/github/repo-size/konokol/frontend-skill-tree)
 
