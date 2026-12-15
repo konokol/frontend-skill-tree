@@ -25,5 +25,3 @@
 **其他方式**  
 
 通过推送，Google的GCM，小米推送，华为推送，百度推送等。
-
-[Android进程保活招式大全--腾讯Bugly](http://dev.qq.com/topic/57ac4a0ea374c75371c08ce8)

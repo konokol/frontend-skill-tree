@@ -10,5 +10,4 @@
 - [Kotlin 官网](https://kotlinlang.org/)
 - [Kotlin 文档](https://openaidoc.org/kotlin/home)
 - [Flutter 开发者官网](https://flutter.dev/)
-- [Flutter 中文网](https://flutterchina.club/)
 - [React Native 官网](https://reactnative.dev/)

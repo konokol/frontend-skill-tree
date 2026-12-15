@@ -66,5 +66,4 @@ Glide.with(context)
 
 *参考*  
 
-[Fresco](https://www.fresco-cn.org/docs/intro-image-pipeline.html)  
 [Android图片加载框架比较----Glide,Picasso,Fresco](http://blog.csdn.net/hong_geek/article/details/49849339)

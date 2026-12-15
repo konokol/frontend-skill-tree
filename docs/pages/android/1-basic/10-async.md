@@ -53,7 +53,6 @@ IntentService是Service的子类，与普通Service所不同的是，在IntentSe
 
 *参考*
 
-[深入理解AsyncTask原理](http://www.cnblogs.com/absfree/p/5357678.html)  
 [Android源码分析—带你认识不一样的AsyncTask](http://blog.csdn.net/singwhatiwanna/article/details/17596225)  
 [Java并发编程：Callable、Future和FutureTask](http://www.cnblogs.com/dolphin0520/p/3949310.html)  
 [ IntentService——Handler与Service的结合](http://blog.csdn.net/ljd2038/article/details/50922853)  

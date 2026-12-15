@@ -19,7 +19,7 @@
 - Android 虚拟机
 - 工程构建工具相关
 
-[📚知识点速查](/frontend-skill-tree/pages/interview/03-android)
+[📚知识点速查](./pages/interview/03-android.md)
 
 ## Java基础
 
@@ -33,7 +33,7 @@
 - Java虚拟机相关
 - AOP技术等
 
-[📚知识点速查](/frontend-skill-tree/pages/interview/01-java)
+[📚知识点速查](./pages/interview/01-java.md)
 
 ## Kotlin基础
 
@@ -58,7 +58,7 @@ Kotlin 是 Android 开发的官方语言，对于 Kotlin 需要掌握的技术�
 - Android 集成（P0）
 - Kotlin 编译器插件（KSP / IR）
 
-[📚知识点速查](/frontend-skill-tree/pages/interview/02-kotlin)
+[📚知识点速查](./pages/interview/02-kotlin.md)
 
 ## 跨平台技术
 
