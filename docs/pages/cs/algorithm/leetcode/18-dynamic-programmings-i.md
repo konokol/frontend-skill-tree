@@ -366,7 +366,7 @@ class Solution{
 
 在「杨辉三角」中，每个数是它左上方和右上方的数的和。
 
-![杨辉三角](../../../../img/pascal-triangle-animated2.gif)
+![杨辉三角](https://pic.leetcode.cn/1626927345-DZmfxB-PascalTriangleAnimated2.gif)
 
 **解法一** 动态规划
 

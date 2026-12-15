@@ -205,7 +205,7 @@ class Solution{
 2. 剔除在区间内的正数，对于 `nums[i] == x`，把 `nums[abs(x)]` 改成负数，表明 `x` 出现过（注意 `x` 可能被改过，要用绝对值）；
 3. 在区间内的正数都被改成负数了，第一个还是正数的下标就是那个缺失的数
 
-![图解](../../../../img/first_missing_positive.png)
+![图解](https://assets.leetcode.cn/solution-static/41/41_fig1.png?x-oss-process=image%2Fformat%2Cwebp)
 
 时间复杂度：O($n$)  
 空间复杂度：O($1$)  

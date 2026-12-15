@@ -120,7 +120,7 @@ class Solution{
 
 **示例 1：**
 
-![img](../../../../img/adxmsI-image.png)
+![示例 1](https://pic.leetcode.cn/1697422740-adxmsI-image.png)
 
 > 输入：m = 3, n = 7  
 > 输出：28
@@ -224,7 +224,7 @@ class Solution {
 
 **示例 1：**
 
-[](../../../../img/minpath.jpg)
+[示例 1](https://assets.leetcode.com/uploads/2020/11/05/minpath.jpg)
 
 > 输入：grid = [[1,3,1],[1,5,1],[4,2,1]]  
 > 输出：7  
@@ -244,7 +244,7 @@ class Solution {
 
 **解法一** 动态规划
 
-和 [62 不同路径](#62-不同路径) 的解法相同，只需要记录上一步的最小值即可。
+和 [62 不同路径](https://leetcode.cn/problems/unique-paths) 的解法相同，只需要记录上一步的最小值即可。
 
 时间复杂度：O($n^2$)  
 空间复杂度：O($n^2$)  

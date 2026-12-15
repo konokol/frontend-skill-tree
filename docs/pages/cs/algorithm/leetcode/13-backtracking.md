@@ -193,7 +193,7 @@ class Solution {
 
 **示例 1：**
 
-![N皇后](../../../../img/queens.jpg)
+![N皇后](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
 
 > 输入：n = 4  
 > 输出：[[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]  

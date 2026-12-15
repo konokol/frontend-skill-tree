@@ -12,7 +12,7 @@
 
 **示例1：**
 
-![两数相加](../../../../img/addtwonumber.jpg)
+![两数相加](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2021/01/02/addtwonumber1.jpg)
 
 > 输入：l1 = [2,4,3], l2 = [5,6,4]  
 > 输出：[7,0,8]  
