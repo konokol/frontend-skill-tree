@@ -55,6 +55,41 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  security-audit:
+    name: Audit Python dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install pip-audit
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pip-audit
+
+      - name: Audit Python dependencies
+        run: >-
+          python -m pip_audit
+          --local
+          --vulnerability-service osv
+          --timeout 30
+          --progress-spinner off
+
+      - name: Record security audit failure
+        if: failure()
+        run: |
+          echo "## Python dependency audit failed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Please review the vulnerability report in the job log." >> "$GITHUB_STEP_SUMMARY"
+
   external-links:
     name: Check external links
     runs-on: ubuntu-latest

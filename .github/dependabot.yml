@@ -12,15 +12,3 @@ updates:
       github-actions:
         patterns:
           - "*"
-
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-      day: monday
-      time: "01:30"
-      timezone: Asia/Shanghai
-    groups:
-      python-dependencies:
-        patterns:
-          - "*"
