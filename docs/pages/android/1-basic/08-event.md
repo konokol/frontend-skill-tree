@@ -5,6 +5,7 @@
 ### MotionEvent
 
 MotionEvent有4种状态:
+
 - MotionEvent.ACTION_DOWN，手指按下的瞬间；
 - MotionEvent.ACTION_MOVE，手指在屏幕上移动；
 - MotionEvent.ACTION_UP，手指抬起的瞬间；
@@ -17,7 +18,6 @@ MotionEvent有4种状态:
 - dispatchTouchEvent()，决定事件是否往下分发，返回true表示事件已经被消费，false表示在本层事件不在往下分发由上层的onEvent处理事件，super表示事件由本层的onInterceptTouchEvent决定是否继续向下分发。
 - onInterceptTouchEvent()，是否对事件拦截，返回false的时候，表示不拦截，交由下层的dispatchTouchEvent继续处理，否则拦截事件，由本层的onTouchEvent处理；
 - onTouchEvent()，事件处理，返回true的，表示事件被消费，不再传递，返回false或者super，事件都继续向上层继续传递。
-
 
 ### Android触摸事件流程总结
 

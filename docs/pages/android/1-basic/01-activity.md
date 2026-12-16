@@ -271,7 +271,7 @@ adb shell dumpsys activity activities
 
 ## Activity 的启动流程
 
-参考 [Activity 启动流程源码](../5-framework/23-activity.md)。
+参考 [Activity 启动流程源码](../5-framework/22-activity.md)。
 
 ----
 *参考*  

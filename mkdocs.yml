@@ -107,14 +107,13 @@ nav:
     - View: pages/android/1-basic/06-view.md
     - SurfaceView: pages/android/1-basic/14-surfaceview.md
     - 动画: pages/android/1-basic/07-animations.md
-    - 事件机制: pages/android/1-basic/08-event.md
-    - 消息机制: pages/android/1-basic/09-handler.md
-    - 异步: pages/android/1-basic/10-async.md
+    - 事件分发机制: pages/android/1-basic/08-event.md
+    - 消息循环机制: pages/android/1-basic/09-handler.md
+    - 异步编程: pages/android/1-basic/10-async.md
     - 数据库: pages/android/1-basic/11-database.md
-    - Window: pages/android/1-basic/12-window.md
     - RecyclerView: pages/android/1-basic/13-recyclerview.md
     - AIDL: pages/android/1-basic/25-aidl.md
-    - Android虚拟机: pages/android/1-basic/30-virtual-machine.md
+    - 虚拟机: pages/android/1-basic/30-virtual-machine.md
   - 性能:
     - 理论基础: pages/android/2-performance/00-perf.md
     - 性能优化工具: pages/android/2-performance/00-tools.md
@@ -132,7 +131,7 @@ nav:
     - Jetpack: pages/android/3-arch/0-jetpack.md
     - 组件化: pages/android/3-arch/10-componentization.md
     - 插件化: pages/android/3-arch/11-plugins.md
-  - 三方框架:
+  - 三方库:
     - EventBus: pages/android/4-thirdpart/01-eventbus.md
     - ButterKnife: pages/android/4-thirdpart/02-butterknife.md
     - 图片库: pages/android/4-thirdpart/03-image.md
@@ -149,11 +148,11 @@ nav:
     - 消息机制: pages/android/5-framework/03-message.md
     - Android 虚拟机: pages/android/5-framework/09-art.md
     - 系统启动流程: pages/android/5-framework/11-system-boot.md
-    - Activity 启动流程: pages/android/5-framework/23-activity.md
-    - 窗口添加流程: pages/android/5-framework/31-window.md
-    - 渲染机制: pages/android/5-framework/33-render.md
-    - 包管理机制: pages/android/5-framework/25-package.md
-    - 事件机制: pages/android/5-framework/35-input.md
+    - 包管理机制: pages/android/5-framework/13-package.md
+    - Activity: pages/android/5-framework/22-activity.md
+    - 窗口机制: pages/android/5-framework/23-window.md
+    - 渲染机制: pages/android/5-framework/24-render.md
+    - 事件机制: pages/android/5-framework/25-input.md
   - 工具与工程:
     - Android打包: pages/android/6-tools/00-tools.md
     - 打包流程: pages/android/6-tools/01-apk-build.md

@@ -251,7 +251,6 @@ public class Handler {
 
 无参构造会隐式绑定当前线程的 Looper。如果代码意外在没有准备 Looper 的子线程执行，会直接崩溃；或者开发者误以为它绑定的是主线程，导致逻辑错乱。官方要求显式传入 Looper（如 new Handler(Looper.getMainLooper())）以消除歧义。
 
-
 ## 同步消息与异步消息
 
 ## 同步屏障

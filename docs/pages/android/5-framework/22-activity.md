@@ -257,17 +257,21 @@ ApplicationThread.scheduleTransaction
 
 3、窗口挂载与首帧绘制（onResume）
 
-执行 `ResumeActivityItem` 触发 `onResume` 后，紧接着在 `ActivityThread.handleResumeActivity` 中调用 `WindowManager.addView()` 创建核心对象 `ViewRootImpl`。`ViewRootImpl.setView()` 会触发第一次 `requestLayout()` 并向 `Choreographer` 注册 VSYNC 信号，等下一个 VSYNC 信号到来并完成测量（Measure）、布局（Layout）、绘制（Draw）三大流程后，界面才真正渲染上屏。
+执行 `ResumeActivityItem` 触发 `Activity.onResume` 后，紧接着在 `ActivityThread.handleResumeActivity` 中调用 `WindowManagerImpl.addView()` 创建核心对象 `ViewRootImpl`。`ViewRootImpl.setView()` 会触发第一次 `requestLayout()` 并向 `Choreographer` 注册 VSYNC 信号，等下一个 VSYNC 信号到来并完成测量（Measure）、布局（Layout）、绘制（Draw）三大流程后，界面才真正渲染上屏。
 
 ```text
-       -> ResumeActivityItem.execute
-       -> ActivityThread.handleResumeActivity
-            -> ActivityThread.performResumeActivity -> Instrumentation.callActivityOnResume -> Activity.onResume
-            -> WindowManagerImpl.addView (将 DecorView 交给 WindowManagerGlobal)
-            -> ViewRootImpl.setView (创建 ViewRootImpl 核心桥梁，建立与 WMS 的跨进程双向通道)
-                 -> ViewRootImpl.requestLayout
-                 -> ViewRootImpl.scheduleTraversals (向 Choreographer 注册 VSYNC 垂直同步回调)
-                 -> ViewRootImpl.doTraversal -> ViewRootImpl.performTraversals (收到 VSYNC 后执行 measure/layout/draw，首帧上屏)
+-> ResumeActivityItem.execute
+  -> ActivityThread.handleResumeActivity
+    -> ActivityThread.performResumeActivity
+      ->Activity.performResume 
+      -> Instrumentation.callActivityOnResume
+        -> Activity.onResume
+    -> WindowManagerImpl.addView (将 DecorView 交给 WindowManagerGlobal)
+      -> WindowManagerGlobal.getInstance().addView (初始化进程级单例 WindowManagerGlobal)
+        -> ViewRootImpl.setView (创建 ViewRootImpl，建立与 WMS 的跨进程双向通道)
+          -> ViewRootImpl.requestLayout
+            -> ViewRootImpl.scheduleTraversals (向 Choreographer 注册 VSYNC 垂直同步回调)
+            -> ViewRootImpl.doTraversal -> ViewRootImpl.performTraversals (收到 VSYNC 后执行 measure/layout/draw，首帧上屏)
 ```
 
 ## 总结
