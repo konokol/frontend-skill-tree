@@ -223,7 +223,7 @@ public class Handler {
 
 `synchronized (this)` 内置对象锁。enqueueMessage()（入队）、next()（出队）、removeMessages()（移除）及 quit()（退出）内部均使用 `synchronized (this)` 加锁。
 
-Android 17（API 37）对此组件进行了重大更新：引入了名为 DeliQueue 的无锁实现。
+Android 17（API 37）对此组件进行了重大更新：引入了名为 DeliQueue 的无锁实现。插入消息时，使用基于 CAS 的无锁栈快速入栈，取消息时，将栈中的节点转移到维护在单线程本地的最小堆中。
 
 **5、为什么 Looper.loop() 的死循环不会导致主线程卡死（ANR）？**
 
