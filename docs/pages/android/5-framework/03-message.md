@@ -56,7 +56,7 @@ Message 内部通过静态变量维护了一个无头节点的单向链表作为
 
 ## IdleHandler
 
-当主线程忙完手头所有的到期消息，准备进入休眠之前，如果有些不紧急、但又需要在主线程执行的任务，就可以交给 IdleHandler。
+当主线程处理完所有的到期消息，准备进入休眠之前，如果有些不紧急、但又需要在主线程执行的任务，就可以交给 IdleHandler。
 
 ### 触发时机
 
@@ -103,15 +103,17 @@ queueIdle() 的返回值决定了它的生命周期——返回 false 表示一�
 - Activity 生命周期延迟清理：Activity 跳转时，新页面的 onResume() 会先执行；而旧页面的 onStop() 和 onDestroy() 往往被封装在 Idler 中，等新页面渲染完成、主线程进入空闲后再执行，从而大幅提升页面切换速度。
 - LeakCanary：利用 IdleHandler 在主线程空闲时触发对象弱引用检测与 Heap Dump 分析。
 
-## 跨层唤醒机制 Linux epoll
+## 跨层唤醒机制 Linux epoll & eventfd
 
 Java 层的 MessageQueue 在无消息时释放 CPU、有消息时瞬间唤醒，本质是依赖 C++ 层的 Looper.cpp 封装了 Linux 内核的 epoll 多路复用与 eventfd 事件通知机制。
 
-epoll 是 Linux 内核提供的一种 I/O 多路复用机制，用于监听文件描述符的变化。核心机制跟3个系统调用有关：
+`epoll` 是 Linux 内核提供的一种 I/O 多路复用机制，用于监听文件描述符的变化。核心机制跟3个系统调用有关：
 
 - epoll_create 创建epoll实例，返回fd对象
 - epoll_ctl 向epoll实例注册、修改、删除需要监控的fd
 - epoll_wait 阻塞等待注册注册的fd发生事件
+
+`eventfd` 是一种轻量级的进程间或线程间事件通知机制，它通过创建一个仅占用单个文件描述符（fd）的内核计数器，使线程或进程能够借助标准 I/O 操作（如 read/write）以及 epoll 多路复用机制高效传递事件信号。
 
 <details>
 <summary>MessageQueue.java</summary>
@@ -143,7 +145,7 @@ public final class MessageQueue {
 **阻塞休眠（nativePollOnce）：**
 
 - 队列为空或队头未到时间时，Java 层传入超时时间 timeoutMillis（-1 表示无限期等待，>0 表示精确等待到队头消息触发时间）。
-- Native 层调用 epoll_wait(mEpollFd, eventItems, EPOLL_MAX_EVENTS, timeoutMillis)。此时内核挂起当前线程，彻底释放 CPU 资源，直到超时或监听的 fd 产生事件。
+- Native 层调用 `epoll_wait(mEpollFd, eventItems, EPOLL_MAX_EVENTS, timeoutMillis)`。此时内核挂起当前线程，彻底释放 CPU 资源，直到超时或监听的 fd 产生事件。
 
 **跨线程唤醒（nativeWake）：**
 
