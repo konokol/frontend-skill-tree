@@ -223,6 +223,8 @@ public class Handler {
 
 `synchronized (this)` 内置对象锁。enqueueMessage()（入队）、next()（出队）、removeMessages()（移除）及 quit()（退出）内部均使用 `synchronized (this)` 加锁。
 
+Android 17（API 37）对此组件进行了重大更新：引入了名为 DeliQueue 的无锁实现。
+
 **5、为什么 Looper.loop() 的死循环不会导致主线程卡死（ANR）？**
 
 区分概念：死循环 ≠ 卡死，Looper.loop() 的死循环是为了让主线程保持存活，随时等待并响应用户的点击、绘制等事件；如果循环退出，App 进程也就随之结束了。ANR 的直接原因是某一条消息本身的处理逻辑耗时过长，而不是循环体本身。
@@ -283,4 +285,5 @@ epoll是Linux内核提供的一种I/O多路复用机制，用于监听文件描�
 
 *参考*  
 
-[Handler原理解析，玩转同步屏障](https://juejin.cn/post/7342420969879175219?searchId=20240530235309A0B8DB497A314390ADB0)
+[Handler原理解析，玩转同步屏障](https://juejin.cn/post/7342420969879175219?searchId=20240530235309A0B8DB497A314390ADB0)  
+[深入了解：Android 17 的无锁 MessageQueue](https://developer.android.google.cn/blog/posts/under-the-hood-android-17-lock-free-message-queue?hl=zh-cn)  

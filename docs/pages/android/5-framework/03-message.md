@@ -176,6 +176,28 @@ MessageQueue 构造时主线程传入 mQuitAllowed = false，若强行调用 qui
 
 将标记位 mQuitting = true 并调用 nativeWake(mPtr) 唤醒处于 epoll_wait 的线程；MessageQueue.next() 检测到 mQuitting == true 且无到期消息后返回 null，外层 Looper.loop() 收到 false 随即跳出 for (;;) 死循环，线程自然结束。
 
+## 重大变更
+
+在最新的 Android 17（API 37）中，Android 对沿用了近二十年的 android.os.MessageQueue 进行了史诗级重构，正式引入了名为 DeliQueue 的全新无锁（Lock-Free）实现，彻底摒弃了旧版中导致主线程与后台线程产生锁争用的全局 synchronized 监视器锁。
+
+**旧版痛点**：MessageQueue 一直依赖单个全局对象锁（synchronized (this)）来同步多线程的入队（enqueueMessage）与主线程的出队（next）操作。当多个后台工作线程并发向主线程 Handler 投递任务时，极易引发严重的锁争用，导致主线程在读取消息渲染 UI 时被后台线程阻塞，进而造成界面卡顿（Jank）和掉帧。
+
+**无锁 MessageQueue（DeliQueue）核心原理**：
+
+针对目标平台为 Android 17（targetSdk >= 37） 的应用，系统默认启用新的无锁并发数据结构：
+
+1. 入队无锁化（Treiber Stack）：多线程并发调用 sendMessage / post 插入消息时，不再加互斥锁，而是使用基于原子操作（CAS）的无锁栈（Treiber Stack）快速完成多线程并发入队。
+2. 消费者单线程最小堆（Min-Heap）：主线程（消费者）在提取消息时，将无锁栈中的节点转移并维护在单线程本地的最小堆（Min-Heap）中（替代了原有的单向有序链表），按执行时间 when 高效调度。
+3. 逻辑删除（Tombstoning）：在执行 removeMessages 等移除操作时，采用“墓碑标记（Tombstoning）”机制进行安全无锁标记，避免多线程并发修改指针的开销。
+
+**适配指南**：
+
+由于内部数据结构从单链表彻底变为了无锁栈 + 最小堆，任何通过反射或 JNI 获取 MessageQueue 私有字段的代码都会失效。
+
+- MessageQueue.mMessages 恒为 null：为了保持二进制兼容性，Android 17 保留了 mMessages 字段，但在无锁模式下无论队列中是否有待处理消息，该字段始终返回 null。依赖反射遍历 mMessages.next 的卡顿监控库、APM 工具或自定义调度器将无法再获取队列内容。
+- 使用官方标准 API 替代反射：在测试或监控场景中，应迁移至 Android 16 引入并在 Android 17 完善的公开 API TestLooperManager 来安全检查队列状态。
+- 调试开关：在开发调试阶段，可通过开发者选项或 ADB 命令 `adb am compat disable USE_NEW_MESSAGEQUEUE <package-name>` 临时关闭该特性以排查兼容性问题。
+
 ---
 *参考*  
 
