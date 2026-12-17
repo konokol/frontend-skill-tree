@@ -151,8 +151,9 @@ nav:
     - 包管理机制: pages/android/5-framework/13-package.md
     - Activity: pages/android/5-framework/22-activity.md
     - 窗口机制: pages/android/5-framework/23-window.md
-    - 渲染机制: pages/android/5-framework/24-render.md
-    - 事件机制: pages/android/5-framework/25-input.md
+    - 界面绘制与布局: pages/android/5-framework/24-draw-layout.md
+    - 渲染机制: pages/android/5-framework/25-render.md
+    - 事件机制: pages/android/5-framework/26-input.md
   - 工具与工程:
     - Android打包: pages/android/6-tools/00-tools.md
     - 打包流程: pages/android/6-tools/01-apk-build.md
