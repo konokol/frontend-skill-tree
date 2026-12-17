@@ -233,7 +233,7 @@ class Solution {
 
 ---
 
-## [200.岛屿数量](https://leetcode.cn/problems/number-of-islands)
+## [200 .岛屿数量](https://leetcode.cn/problems/number-of-islands)
 
 难度: 🟡 Medium ⭐️⭐️
 
@@ -322,7 +322,7 @@ class Solution {
 空间复杂度：O($mn$)  
 
 <details>
-  <summary>BFS</summary>
+<summary>BFS</summary>
 
 ```java
 class Solution {
