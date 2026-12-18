@@ -467,6 +467,78 @@ exection -> execution (插入 'u')
 </details>
 ---
 
+## [221. 最大正方形](https://leetcode.cn/problems/maximal-square)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+在一个由 `'0'` 和 `'1'` 组成的二维矩阵内，找到只包含 `'1'` 的最大正方形，并返回其面积。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.com/uploads/2020/11/26/max1grid.jpg)
+
+> **输入：** matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]  
+> **输出：** 4  
+
+**示例 2：**
+
+![图片](https://assets.leetcode.com/uploads/2020/11/26/max2grid.jpg)
+
+> **输入：** matrix = [["0","1"],["1","0"]]  
+> **输出：** 1  
+
+**示例 3：**
+
+> **输入：** matrix = [["0"]]  
+> **输出：** 0  
+
+**提示：**
+
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 300`
+- `matrix[i][j]` 为 `'0'` 或 `'1'`
+
+**解法一** 动态规划
+
+`dp[i][j]` 表示以 i，j 为右下角的正方形的最小边长，有：
+
+- `matrix[i][j] == '0'`，不能构成正方形，`dp[i][j] = 0`;
+- `matrix[i][j] == '1'`，在上、左、下三个方向的最小值基础上扩展，`dp[i][j] = min(dp[i - 1][j], dp[i - 1][j - 1], dp[i][j - 1])`;
+
+时间复杂度：O($mn$)  
+空间复杂度：O($mn$)  
+
+<details>
+<summary>动态规划</summary>
+
+```java
+class Solution {
+    public int maximalSquare(char[][] matrix) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+        int[][] dp = new int[m][n];
+        int max = 0;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (matrix[i][j] == '0') continue;
+                if (i == 0 || j == 0) {
+                    dp[i][j] = 1;
+                } else {
+                    dp[i][j] = Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1])) + 1;
+                }
+                max = Math.max(max, dp[i][j]);
+            }
+        }
+        return max * max;
+
+    }
+}
+```
+
+</details>
+---
+
 ## [1143.最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/description)
 
 难度: 🟡 Medium ⭐️⭐️⭐️

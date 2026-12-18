@@ -1,7 +1,5 @@
 # 贪心算法
 
----
-
 ## [45.跳跃游戏II](https://leetcode.cn/problems/jump-game-ii)
 
 难度: 🟡 Medium ⭐️⭐️⭐️

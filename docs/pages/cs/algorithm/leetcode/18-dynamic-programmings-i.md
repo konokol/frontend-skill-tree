@@ -482,6 +482,87 @@ class Solution {
 <details>
 ---
 
+## [135. 分发糖果](https://leetcode.cn/problems/candy)
+
+难度: 🔴 Hard ⭐⭐⭐⭐
+
+`n` 个孩子站成一排。
+
+给你一个整数数组 `ratings` 表示每个孩子的评分。
+
+你需要按照以下要求，给这些孩子分发糖果：
+
+- 每个孩子 **至少** 分配到 `1` 个糖果。
+- 相邻两个孩子中，评分 **更高** 的那个会获得更多的糖果。
+
+请你给每个孩子分发糖果，计算并返回需要准备的 **最少** 糖果数目。
+
+**示例 1：**
+
+> **输入：** ratings = [1,0,2]  
+> **输出：** 5  
+> **解释：** 你可以分别给第一个、第二个、第三个孩子分发 2、1、2 颗糖果。  
+
+**示例 2：**
+
+> **输入：** ratings = [1,2,2]  
+> **输出：** 4  
+> **解释：** 你可以分别给第一个、第二个、第三个孩子分发 1、2、1 颗糖果。  
+> 第三个孩子只得到 1 颗糖果，这满足题面中的两个条件。  
+
+**提示：**
+
+- `1 <= n == ratings.length <= 5 * 10⁴`
+- `0 <= ratings[i] <= 5 * 10⁴`
+
+**解法一** 动态规划
+
+分两趟扫描，分别从左边和从右边扫描，记录每个方向上需要的最大糖果，记作 `int[] left` 和 `int[] right`。从左往右时，如果位置 i 的元素比前一个要大，就多分一个，即在前一个的基础上加一，否则分最少的 1 就行。从右往左时同理。
+
+两趟扫描之后，比较每个位置 i，取 `left[i]` 和 `right[i]` 的最大值，就能同时满足两边。
+
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
+
+<details>
+<summary>动态规划-左右数组</summary>
+
+```java
+class Solution {
+    public int candy(int[] ratings) {
+        int[] left = new int[ratings.length];
+        int[] right = new int[ratings.length];
+        left[0] = 1;
+
+        for (int i = 1; i < ratings.length; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                left[i] = left[i - 1] + 1;
+            } else {
+                left[i] = 1;
+            }
+        }
+
+        right[ratings.length - 1] = 1;
+        for (int j = ratings.length - 2; j >= 0; j--) {
+            if (ratings[j] > ratings[j + 1]) {
+                right[j] = right[j + 1] + 1;
+            } else {
+                right[j] = 1;
+            }
+        }
+
+        int min = 0;
+        for (int i = 0; i < ratings.length; i++) {
+            min += Math.max(left[i], right[i]);
+        }
+        return min;
+    }
+}
+```
+
+</details>
+---
+
 ## [139.单词拆分](https://leetcode.cn/problems/word-break)
 
 难度: 🟡 Medium ⭐️⭐️⭐️
