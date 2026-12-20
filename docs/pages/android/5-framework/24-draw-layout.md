@@ -264,6 +264,10 @@ ViewRootImpl.performDraw()
 
 **同步完成即刻解放**：一旦同步结束，UI 线程立刻解除阻塞返回，马上可以去响应用户的下一次点击事件或执行其他业务代码，后续繁重的像素计算全权交给 `RenderThread` 和 GPU。
 
+**无锁双套属性状态机制**：每个 RenderNode 内部维护了两套独立的属性存储结构：Staging Properties（暂存属性） 供 UI 线程在测量、布局或设置属性动画（如 setAlpha、setTranslationX）时随时写入；Active Properties（激活属性） 供 RenderThread 在后台驱动 GPU 光栅化上一帧时安全读取。
+
+**单向原子同步点**：两套属性在绝大多数时间里完全隔离、互不加锁，仅在主线程录制完 DisplayList 并调用 syncAndDrawFrame() 进入 syncFrameState() 时，短暂阻塞 UI 线程，将 Staging 属性单向原子拷贝至 Active 属性，随后 UI 线程即刻释放，彻底杜绝多线程并发读写冲突。
+
 **第三阶段：`RenderThread` 异步光栅化与提交（Native C++ 层）**
 
 `RenderThread` 在后台独立运行，执行真正的图形渲染：
@@ -288,8 +292,9 @@ Android 14（API 34）及更高版本中，前三个开关都已经被废弃了�
 
 **坑点**  
 
-- **显存占用问题**：开启硬件加速和离屏缓冲（LAYER_TYPE_HARDWARE）会消耗 GPU 显存（Texture 纹理内存），如果对超大尺寸且不执行动画的 View 滥用 LAYER_TYPE_HARDWARE，反而会增加内存压力。
-- **极少数不支持的 2D API**：1. 虽然 Android 10+ 全面切换至 Skia GPU 后端后已支持绝大多数 API，但在极少数特殊自定义 PathEffect 或复杂裁剪（clipPath 抗锯齿）场景下，局部关闭硬件加速（回退到 LAYER_TYPE_SOFTWARE）可以规避渲染异常。
+- **录制便宜、回放昂贵**：某些录制阶段看起来便宜的操作，会在 RenderThread 执行时触发昂贵的计算。例如 Canvas.drawPath()，主线程只是记录了一条路径命令，但 RenderThread 回放时可能需要在 CPU 上做路径分析再上传 GPU
+- **显存占用问题**：开启硬件加速（LAYER_TYPE_HARDWARE）会消耗 GPU 显存（Texture 纹理内存），如果对超大尺寸且不执行动画的 View 滥用 LAYER_TYPE_HARDWARE，反而会增加内存压力。
+- **极少数不支持的 2D API**：虽然 Android 10+ 全面切换至 Skia GPU 后端后已支持绝大多数 API，但在极少数特殊自定义 PathEffect 或复杂裁剪（clipPath 抗锯齿）场景下，局部关闭硬件加速（回退到 LAYER_TYPE_SOFTWARE）可以规避渲染异常。
 - **自定义 SurfaceView 的 lockCanvas()**：普通的 View 树走 ThreadedRenderer 默认是硬件加速的；但使用 SurfaceView 进行独立线程自绘，调用传统的 surfaceHolder.lockCanvas() 默认拿到的是CPU 软件画布。只有调用 surfaceHolder.lockHardwareCanvas()，才能在 SurfaceView 上启用 GPU 硬件加速绘制。
 - **代码中手动 new Canvas(bitmap) 离屏绘制**：直接通过 new Canvas(bitmap) 往一张内存 Bitmap 上画图时，这个离屏 Canvas 默认走的是 CPU 软件绘制（Skia CPU 后端），不会走 GPU 硬件渲染管线。
 
@@ -306,6 +311,14 @@ Android 14（API 34）及更高版本中，前三个开关都已经被废弃了�
 当一个复杂的 `ViewGroup` 需要执行整体透明度渐变（`alpha`）或旋转缩放动画时，如果开启 `LAYER_TYPE_HARDWARE`，GPU 会先将该 `ViewGroup` 渲染到一块独立的离屏纹理（FBO, Frame Buffer Object）中。
 
 在后续每一帧动画中，GPU 无需重新光栅化内部几十个子 View，只需直接对这块现成的纹理贴图做矩阵旋转或透明度混合即可，性能提升数倍（注意：动画结束后需及时切回 `LAYER_TYPE_NONE` 释放显存）。
+
+## 性能优化抓手--卡顿归因
+
+在硬件加速下，录制与执行的异步耗时分离，UI 线程执行 onDraw(RecordingCanvas) 仅仅是把方法参数序列化存入内存列表，耗时极短。但是主线程 doFrame() 耗时短，绝不代表不会掉帧。三类典型后台阻塞陷阱：
+
+1. **回放光栅化昂贵**：复杂的贝塞尔曲线 canvas.drawPath()、抗锯齿 canvas.clipPath() 以及大半径阴影绘制，在 UI 线程录制时几乎零耗时，但在 RenderThread 回放并交由 GPU 光栅化时会消耗大量算力。
+2. **SYNC 阶段大纹理上传阻塞**：首次绘制超高分辨率 Bitmap 时，必须在 syncFrameState() 阶段将位图数据从系统内存上传至 GPU 显存（uploadTexture），导致 UI 线程与 RenderThread 双双被长时间阻塞。
+3. **onDraw 内存抖动引发 GC 抢占**：在 onDraw() 中频繁 new Paint() 或创建临时对象，虽不直接拖慢单次录制，但会频繁触发后台并发 GC，导致 RenderThread 在 SYNC 阶段因等待内存分配锁而发生卡顿。
 
 ## 常见问题解答
 
