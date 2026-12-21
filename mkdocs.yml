@@ -38,7 +38,8 @@ nav:
     - 锁: pages/java/2-concurrent/06-lock.md
     - ThreadLocal: pages/java/2-concurrent/08-thread-local.md
   - 集合:  
-    - Java的集合框架: pages/java/3-collections/01-collections.md
+    - 集合框架: pages/java/3-collections/00-collections.md
+    - 常见集合: pages/java/3-collections/01-collections.md
     - Android特有的集合: pages/java/3-collections/10-android-collections.md
   - I/O:
     - 序列化: pages/java/4-io/01-serialization.md

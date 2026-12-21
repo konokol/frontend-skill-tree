@@ -44,4 +44,4 @@ LinkedList 和 ArrayList 一样，都实现了 List 接口，但其内部的数�
 
 ## 8. ConcurrentHashMap的原理
 
-Java 8之前的版本中，ConcurrentHashMap底层是一个Segment数组，Segment是一个继承自ReenTrantLock的类，本身可以作为一个锁，其中又包含一个HashEntry的数组，插入数据时，先根据hash值找到对应的Segment，然后再向Segment中插入数据，插入方法和HashMap类似。
+Java 8之前的版本中，ConcurrentHashMap底层是一个Segment数组，Segment是一个继承自ReentrantLock的类，本身可以作为一个锁，其中又包含一个HashEntry的数组，插入数据时，先根据hash值找到对应的Segment，然后再向Segment中插入数据，插入方法和HashMap类似。
