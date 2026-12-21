@@ -62,6 +62,40 @@ Java中的字符串常量池(String Pool)是存储在堆中的中的字符串池
 - 替换 -- replace、replaceAll、replaceFirst
 - 查找 -- constains、indexOf、lastIndexOf、starstWith、endWith
 
+**hashCode**  
+
+String.hashCode() 采用的是基于 31 的多项式滚动哈希算法（Polynomial Rolling Hash），并将计算结果缓存在 String 对象内部的 hash 字段中。
+
+对于长度为 \(n\) 的字符串 \(s\)，其哈希值的计算公式为：
+\(hash=s[0]\cdot 31^{n-1}+s[1]\cdot 31^{n-2}+\dots +s[n-1]\cdot 31^{0}\)
+
+```java
+    public int hashCode() {
+        int h = hash;
+        // BEGIN Android-changed: Implement in terms of charAt().
+        /*
+        if (h == 0 && value.length > 0) {
+            hash = h = isLatin1() ? StringLatin1.hashCode(value)
+                                  : StringUTF16.hashCode(value);
+         */
+        final int len = length();
+        if (h == 0 && len > 0) {
+            for (int i = 0; i < len; i++) {
+                h = 31 * h + charAt(i);
+            }
+            hash = h;
+        // END Android-changed: Implement in terms of charAt().
+        }
+        return h;
+    }
+```
+
+hashCode 选 31 主要有三个原因：
+
+- 它是奇质数，能避免偶数位移造成的低位信息丢失并降低哈希冲突；
+- 31 * i 可以被 JVM 优化为位运算 (i << 5) - i，执行效率极高；
+- 它的大小适中，既能把哈希值充分散开，又不会在计算中等长度字符串时过快导致 int 溢出。
+
 ### StringBuilder
 
 ![字符串的继承关系](../../../img/strings.png)
