@@ -1,4 +1,4 @@
-# 并发容器与原子类
+# 并发容器
 
 ConcurrentHashMap：JDK 1.7（分段锁）与 JDK 1.8+（CAS + synchronized 锁桶首节点）的演进；并发扩容（transfer 多线程协同搬迁）与计数（CounterCell）机制。
 

@@ -31,12 +31,15 @@ nav:
   - 并发:
     - 并发编程基础: pages/java/2-concurrent/00-concurrent.md
     - 多线程: pages/java/2-concurrent/01-thread.md
-    - 线程池: pages/java/2-concurrent/02-thread-pool.md
+    - 线程池: pages/java/2-concurrent/02-threadpool.md
     - synchronized: pages/java/2-concurrent/03-synchronized.md
     - volatile: pages/java/2-concurrent/04-volatile.md
     - final: pages/java/2-concurrent/05-final.md
     - 锁: pages/java/2-concurrent/06-lock.md
-    - ThreadLocal: pages/java/2-concurrent/08-thread-local.md
+    - AQS: pages/java/2-concurrent/07-aqs.md
+    - 原子类: pages/java/2-concurrent/08-atomic.md
+    - ThreadLocal: pages/java/2-concurrent/10-threadlocal.md
+    - wait/notify机制: pages/java/2-concurrent/09-wait-notify.md
   - 集合:  
     - 集合框架: pages/java/3-collections/00-collections.md
     - 常见集合: pages/java/3-collections/01-collections.md

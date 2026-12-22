@@ -71,18 +71,20 @@ Excutors中有几个静态方法newXXXPool，用来创建线程池:
 |newSingleThreadExecutor         |      1       | 1                 | LinkedBlockingQueue |     0min   |   AbortPolicy             |
 |newFixedThreadPool              |     参数传入   | 参数传入           | LinkedBlockingQueue |     0min   |   AbortPolicy             |
 
-- **newCachedThreadPool** 该线程池无限大，只要不存在空闲线程，可以一直创建新线程。
-- **newSingleThreadScheduledExecutor**，只有一个线程，周期性执行任务。
+- **newCachedThreadPool** 该线程池无限大，只要不存在空闲线程，可以一直创建新线程。适用执行大量短生命周期异步小任务、突发并发但执行极快的场景。
+- **newSingleThreadScheduledExecutor**，只有一个线程，周期性执行任务。适用于需要保证所有任务按提交顺序（FIFO）严格串行执行的场景。
 - **newScheduledThreadPool**，周期性执行任务，核心线程数可以通过参数指定。
 - **newSingleThreadExecutor**，单线程的线程池，所有任务都是串行执行。
-- **newFixedThreadPool**，大小固定，即限定最大并发数，超过这个数量，会排队执行。
-- **newWorkStealingPool**，JDK 8 中才加入线程池，使用ForkJoinPool，并发数为处理器的数量。
+- **newFixedThreadPool**，大小固定，即限定最大并发数，超过这个数量，会排队执行。适用于负载较重、任务耗时稳定、需要严格限制最大并发线程数的场景。
+- **newWorkStealingPool**（JDK 8+），使用ForkJoinPool（非ThreadPoolExecutor），并发数为处理器的数量。每个线程维护独立双端队列，空闲线程会从其他繁忙线程队列尾部“窃取”任务。
+- **newVirtualThreadPerTaskExecutor** (JDK 21+)，不池化复用线程，而是为每个提交的任务创建一个全新的轻量级虚拟线程（Virtual Thread），底层由少量平台线程（载体线程）通过 M:N 调度运行。适用于高并发 I/O 密集型任务（如大量网络请求、数据库查询），可彻底摆脱传统线程池调优线程数的烦恼。
 
 ## 线程池参数配置最佳实践
 
-CPU密集型任务，限制线程的数量，一般设置为CPU的核数；
+CPU密集型任务，限制线程的数量，一般核心线程数设置为CPU的核数加一，减少上下文切换；
 
-IO密集型，由于IO的速度远低于CPU速度，可以多配置线程，提升CPU的利用率。
+IO密集型，由于IO的速度远低于CPU速度，可以多配置线程，一盘核心线程数设置为 2N 或者 N*(1 + 等待时间)，提升CPU的利用率。
 
+---
 *参考*  
-[java线程池使用最全详解](https://blog.csdn.net/qq_40093255/article/details/116990431)
+[1][java线程池使用最全详解](https://blog.csdn.net/qq_40093255/article/details/116990431)
