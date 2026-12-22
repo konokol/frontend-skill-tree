@@ -872,7 +872,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/2-concurrent/02-thread-pool/" class="md-nav__link">
+      <a href="../../../java/2-concurrent/02-threadpool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -977,11 +977,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/2-concurrent/08-thread-local/" class="md-nav__link">
+      <a href="../../../java/2-concurrent/07-aqs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AQS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/08-atomic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    原子类
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/10-threadlocal/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     ThreadLocal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/09-wait-notify/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    wait/notify机制
   </span>
   
 
@@ -1044,11 +1107,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../java/3-collections/00-collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    集合框架
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../java/3-collections/01-collections/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Java的集合框架
+    常见集合
   </span>
   
 
@@ -2808,7 +2892,7 @@
         
   
   <span class="md-ellipsis">
-    事件机制
+    事件分发机制
   </span>
   
 
@@ -2829,7 +2913,7 @@
         
   
   <span class="md-ellipsis">
-    消息机制
+    消息循环机制
   </span>
   
 
@@ -2850,7 +2934,7 @@
         
   
   <span class="md-ellipsis">
-    异步
+    异步编程
   </span>
   
 
@@ -2872,27 +2956,6 @@
   
   <span class="md-ellipsis">
     数据库
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../1-basic/12-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Window
   </span>
   
 
@@ -2955,7 +3018,7 @@
         
   
   <span class="md-ellipsis">
-    Android虚拟机
+    虚拟机
   </span>
   
 
@@ -3114,40 +3177,22 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="定指标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      优化策略
+      关键时间节点与阶段划分
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="优化策略">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      常规优化
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      黑科技
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      启动任务优化
+      核心观测指标
     </span>
   </a>
   
@@ -3159,20 +3204,128 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      优化策略全景
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化策略全景">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      常规优化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
-      工具
+      启动任务调度优化（核心架构）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="启动任务调度优化（核心架构）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心思路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      落地机制：分阶段启动 + 有向无环图（DAG）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      底层黑科技
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      工具链矩阵
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
-      治理
+      长效防劣化治理体系
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、 高频面试题与高分回答模板
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、 高频面试题与高分回答模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q1：为什么把所有初始化任务都丢到子线程，启动反而变慢了？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-android-startup-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q2：在使用 Android StartUp 或自研 DAG 框架时，如果存在循环依赖怎么办？主线程任务阻塞了后续异步任务怎么解决？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-baseline-profiles-dex" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q3：讲讲 Baseline Profiles（基线配置文件）的原理，它和早期的 Dex 重排有什么区别？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3515,7 +3668,7 @@
             
   
   <span class="md-ellipsis">
-    三方框架
+    三方库
   </span>
   
 
@@ -3525,7 +3678,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
-            三方框架
+            三方库
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3897,70 +4050,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/23-activity/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Activity 启动流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../5-framework/31-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    窗口添加流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../5-framework/33-render/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    渲染机制
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../5-framework/25-package/" class="md-nav__link">
+      <a href="../../5-framework/13-package/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3981,7 +4071,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../5-framework/35-input/" class="md-nav__link">
+      <a href="../../5-framework/22-activity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Activity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/23-window/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    窗口机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/24-draw-layout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    绘制与布局
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/25-sufaceflinger-vsync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5-framework/26-input/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5713,40 +5887,22 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="定指标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      优化策略
+      关键时间节点与阶段划分
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="优化策略">
-      <ul class="md-nav__list">
+</li>
         
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      常规优化
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      黑科技
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      启动任务优化
+      核心观测指标
     </span>
   </a>
   
@@ -5758,20 +5914,128 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      优化策略全景
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化策略全景">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      常规优化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
-      工具
+      启动任务调度优化（核心架构）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="启动任务调度优化（核心架构）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心思路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      落地机制：分阶段启动 + 有向无环图（DAG）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      底层黑科技
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      工具链矩阵
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
-      治理
+      长效防劣化治理体系
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、 高频面试题与高分回答模板
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、 高频面试题与高分回答模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q1：为什么把所有初始化任务都丢到子线程，启动反而变慢了？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-android-startup-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q2：在使用 Android StartUp 或自研 DAG 框架时，如果存在循环依赖怎么办？主线程任务阻塞了后续异步任务怎么解决？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-baseline-profiles-dex" class="md-nav__link">
+    <span class="md-ellipsis">
+      Q3：讲讲 Baseline Profiles（基线配置文件）的原理，它和早期的 Dex 重排有什么区别？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5792,44 +6056,163 @@
 
 <h1 id="_1">启动优化</h1>
 <h2 id="_2">定指标</h2>
-<p>固定的几个点，application.onAttachBaseContext、application.onCreate、activity.onCreate，首屏渲染完成。</p>
-<p>划分了几个主要阶段。</p>
-<h2 id="_3">优化策略</h2>
-<h3 id="_4">常规优化</h3>
-<p>1、闪屏优化。增加windowBackgroud，或者用SplashScreen（Android 12以上）。替换闪屏的Activity。
-2、低版本Dex加载优化。</p>
-<p><a href="https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&amp;mid=2247485522&amp;idx=1&amp;sn=cddfb1c64642b53ee51ca00ce3c696ca&amp;chksm=e9d0c3b0dea74aa60f7c4266b3ff6264702b1042170f7697f1de67f26654e78abb515478a838&amp;token=1566092111&amp;lang=zh_CN#rd">抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（一）</a><br />
-<a href="https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&amp;mid=2247485530&amp;idx=1&amp;sn=c6f92a614829215d13aec273cbd1022a&amp;chksm=e9d0c3b8dea74aaed9a458e9711d989c780a87d635e377583cc377cd3553d0a8ccbe4aeaa857&amp;token=1566092111&amp;lang=zh_CN#rd">抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（二）</a></p>
-<p>独立进程单独加载dex文件，当执行代码依赖的类不存在时，通过loading等待。</p>
-<p>首次启动时，正常启动普通的odex，再在后台启动一个进程，单独做odex操作。通过JNI的调用查到系统加载的Dex文件，把从apk中直接解压的文件放到PathClassLoader中。</p>
-<p>3、启动阶段耗时操作的优化</p>
+<p>在开展优化前，必须建立精确的打点锚点与衡量标准：</p>
+<h3 id="_3">关键时间节点与阶段划分</h3>
+<p><strong>进程创建阶段</strong>：点击桌面图标 -&gt; <code>Application.attachBaseContext()</code>（系统创建进程、初始化 Runtime、加载 Dex）。
+<strong>Application 初始化阶段</strong>：<code>Application.attachBaseContext()</code> -&gt; <code>Application.onCreate()</code> 结束（主要耗在三方 SDK 初始化、组件注册）。
+<strong>Activity 生命周期与渲染阶段</strong>：<code>Application.onCreate()</code> 结束 -&gt; 首页 <code>Activity.onCreate()</code> / <code>onResume()</code> -&gt; <strong>首帧上屏</strong>（<code>onWindowFocusChanged(true)</code> 或 <code>ViewTreeObserver.OnPreDrawListener</code>）。
+<strong>首屏完全展示阶段（TTFD）</strong>：首帧上屏 -&gt; 异步业务数据请求返回、骨架屏消失、核心内容完整渲染（业务调用 <code>reportFullyDrawn()</code> 埋点）。</p>
+<h3 id="_4">核心观测指标</h3>
+<p>一种划分方式：
+<strong>TTID (Time to Initial Display)</strong>：首帧渲染时间。
+<strong>TTFD (Time to Full Display)</strong>：完全展示时间。</p>
+<p>另一种方式：
+<strong>FP（First Paint）</strong>：首次绘制
+<strong>FFP（First Full Paint）</strong>：首次全屏绘制</p>
+<p><strong>警惕“伪优化”与懒加载集中化</strong>：将任务全丢到异步或延迟到首帧后执行，若缺乏并发与时机控制，会导致首页虽然出来了但卡死十几秒无法操作，甚至白屏。启动优化必须着眼于 T1 -&gt; T4 的完整用户可操作体验。
+<strong>分位数与大盘维度</strong>：线上不看平均值，重点盯防 P50、P90、P95，按高中低端机型、系统版本、冷/温/热启动拆分观测。</p>
+<h2 id="_5">优化策略全景</h2>
+<h3 id="_6">常规优化</h3>
+<p><strong>闪屏体验与页面合并</strong>：</p>
 <ul>
-<li>onCreate中布局的优化。</li>
-<li>IPC的治理，非必要的结果缓存</li>
-<li>IO层面，减少非必要的IO</li>
-<li>CPU方面，线程管控，使用线程池</li>
+<li><strong>Android 12+</strong>：统一适配官方 <code>SplashScreen</code> API。</li>
+<li><strong>预览窗口分级（今日头条实践）</strong>：预览窗口实现闪屏效果在高端机上极度“跟手”，但在中低端机上会拉长整体闪屏停留感知；建议仅在 <strong>Android 6.0 / 7.0 以上或中高配置机型</strong>启用预览闪屏。</li>
+<li><strong>Activity 合并（Single Activity）</strong>：去掉独立的 <code>SplashActivity</code>，将其作为 <code>MainActivity</code> 的子 View 覆盖，动画结束直接移除，可省去约 100ms 左右的 Activity 生命周期与窗口切换开销（注意处理好扫一扫、DeepLink 等外部拉起路由）。</li>
 </ul>
-<p>4、启动任务</p>
-<p>核心思路
-1、解决依赖关系
-2、提高并行度
-3、优化主线程耗时
-4、动态调整任务执行顺序</p>
+<p><strong>业务梳理与场景化降级</strong>：</p>
 <ul>
-<li>分阶段启动</li>
-<li>有向无环图</li>
+<li><strong>按启动场景加载</strong>：区分桌面图标冷启动与外部路由（如扫一扫、Push 通知）拉起，按需加载最小模块集合。</li>
+<li><strong>低端机降级与数据驱动决策</strong>：面对产品经理的预加载诉求，用数据说话——证明启动速度提升带来的全局留存与转化收益 &gt; 1% 边缘功能取消预加载的损耗。</li>
+<li><strong>多进程延迟拉起（防 LMK 雪崩）</strong>：启动期严禁过早拉起下载、音视频、Push 等子进程。新进程不仅会与主进程、System Server 争抢 CPU，在低内存设备上还极易触发 LMK（Low Memory Killer），引发系统频繁杀进程与保活拉起，导致主进程严重卡顿（实测延迟拉起子进程可使低端机启动提速 5%~8%）。</li>
 </ul>
-<h3 id="_5">黑科技</h3>
-<h3 id="_6">启动任务优化</h3>
-<h2 id="_7">工具</h2>
-<h2 id="_8">治理</h2>
+<p><strong>启动期耗时操作治理</strong>：</p>
+<ul>
+<li><strong>布局与渲染</strong>：使用 <code>ConstraintLayout</code> 扁平化层级；非首屏模块（如弹窗、引导层）使用 <code>ViewStub</code> 懒加载；利用 <code>AsyncLayoutInflater</code> 子线程预解析 XML 布局。</li>
+<li><strong>IPC（跨进程通信）治理</strong>：启动期间频繁调用 <code>PackageManagerService</code>、<code>TelephonyManager</code> 等系统 Binder 接口耗时极高，对设备信息、版本号等静态结果进行本地/内存缓存。</li>
+<li><strong>IO 层面</strong>：全量替换 <code>SharedPreferences</code> 为基于 <code>mmap</code> 的 MMKV / DataStore，消除全量 XML 解析及 <code>fsync</code> 阻塞；减少启动期零碎小文件读写。</li>
+<li><strong>GC 抑制与对象复用</strong>：通过 <code>Debug.getRuntimeStat("art.gc.blocking-gc-time")</code> 监控阻塞式 GC 耗时；启动期避免大量字符串拼接与序列化操作，复用 <code>Byte[]</code> / <code>Buffer</code>，减少对象逃逸（尽量让短生命周期对象在栈上分配/销毁）。</li>
+<li><strong>CPU 层面</strong>：严禁业务方私自 <code>new Thread()</code>，收口至全局统一线程池，按 CPU 密集型与 IO 密集型隔离队列，控制启动期并发度。</li>
+</ul>
+<h3 id="_7">启动任务调度优化（核心架构）</h3>
+<h4 id="_8">核心思路</h4>
+<ol>
+<li><strong>解决依赖关系</strong>：明确任务前置依赖，避免时序错乱导致的空指针或异常。</li>
+<li><strong>提高并行度</strong>：利用多核 CPU 让无依赖的任务并发执行。</li>
+<li><strong>优化主线程耗时</strong>：非必须主线程的任务下沉至子线程。</li>
+<li><strong>动态调整任务执行顺序</strong>：解决同步任务阻塞异步任务的问题。</li>
+</ol>
+<h4 id="dag">落地机制：分阶段启动 + 有向无环图（DAG）</h4>
+<p><strong>分阶段调度</strong>：</p>
+<ul>
+<li><strong>阶段一（隐私合规前）</strong>：仅保留崩溃监控等合规允许的极简初始化。</li>
+<li><strong>阶段二（首屏前核心）</strong>：网络、路由、图片库等影响首屏渲染的任务，通过 DAG 并发初始化。</li>
+<li><strong>阶段三（首帧后闲时）</strong>：利用 <code>IdleHandler</code> 或在 <code>onWindowFocusChanged(true)</code> 后延时初始化推送、分享、支付等非首屏 SDK。</li>
+</ul>
+<p><strong>DAG 与 Android StartUp 核心实现原理</strong>：</p>
+<ol>
+<li><strong>拓扑排序（Kahn 算法）</strong>：统计每个任务（<code>Startup</code>）的依赖数作为入度（inDegree），构建子任务映射表（<code>startupChildrenMap</code>）。将入度为 0 的任务放入队列，依次出队并使其子任务入度减 1，直至所有任务排序完成（同时检测是否存在循环依赖）。</li>
+<li><strong>任务间同步等待（<code>CountDownLatch</code>）</strong>：为每个任务分配一个闭锁 <code>CountDownLatch(dependenciesCount)</code>。任务执行 <code>run()</code> 前先调用 <code>toWait()</code> 阻塞等待；前置父任务执行完毕后，通过 <code>notifyChildren()</code> 调用所有子任务的 <code>toNotify()</code>（即 <code>countDown()</code>）唤醒子任务。</li>
+<li><strong>主线程等待机制（<code>waitOnMainThread</code>）</strong>：对于在子线程执行、但首屏渲染前必须完成的任务（<code>!callCreateOnMainThread() &amp;&amp; waitOnMainThread()</code>），在 <code>StartupManager</code> 中维护一个全局 <code>CountDownLatch</code>。主线程在分发完所有任务后调用 <code>await()</code> 阻塞，待这些关键子线程任务全部 <code>countDown()</code> 后再放行主线程继续走 <code>Activity</code> 渲染。</li>
+<li><strong>拓扑排序进阶优化（避免主线程任务阻塞异步分发）</strong>：<ul>
+<li><em>痛点</em>：如果拓扑排序结果中，一个耗时的主线程任务排在前面，会导致后续的异步子线程任务迟迟无法被遍历分发到线程池中。</li>
+<li><em>解法</em>：在拓扑排序输出最终列表时，将任务拆分为 <code>threads</code>（子线程集合）和 <code>main</code>（主线程集合），优先将 <code>threads</code> 集合加入执行队列并分发至线程池，再执行 <code>main</code> 集合，实现真正的极限并发。</li>
+</ul>
+</li>
+<li><strong>自动化注册与 ContentProvider 合并</strong>：三方库各自注册 <code>ContentProvider</code> 会导致应用启动时反射实例化耗时剧增。通过单一的 <code>StartupProvider</code> 扫描 <code>AndroidManifest</code> 中的 <code>&lt;meta-data&gt;</code> 配置，利用反射与递归向上查找所有前置依赖任务，实现零侵入自动注册与统一调度。</li>
+</ol>
+<h3 id="_9">底层黑科技</h3>
+<p><strong>1、低版本 Dex 加载优化（参考抖音 BoostMultiDex 实践）</strong>：</p>
+<p>背景痛点：Android 5.0 以下（Dalvik 虚拟机）首次安装启动时，系统会同步执行 <code>dexopt</code>（将 dex 转为 odex），主线程阻塞严重导致 ANR。</p>
+<p>核心思路：首次启动时，拉起一个独立后台进程专门执行 <code>odex</code> 操作；同时主进程先通过 JNI 找到系统已加载的 Dex 列表，把从 APK 中直接解压出来的 secondary dex 文件直接注入到 <code>PathClassLoader</code> 中执行（跳过阻塞的 <code>dexopt</code>）；若代码执行时依赖的类尚未就绪，通过过渡 Loading 界面等待后台进程 <code>odex</code> 完成后再无缝切换。</p>
+<p><strong>2、二进制重排 / Dex Layout 重排（减少缺页中断 Major Page Fault）</strong>：</p>
+<p>原理：操作系统通过 <code>mmap</code> 以内存页（Page，通常 4KB）为单位按需加载代码。未优化时，启动期调用的类/方法散落在 Dex 或 SO 文件各处，访问未加载的页会触发硬缺页中断，引发频繁磁盘 IO。</p>
+<p>手段：通过字节码插桩或编译器插桩（如 Clang SanitizerCoverage）记录启动期实际执行的方法序列，在打包时将启动热点类/函数集中排列在文件头部，极大提升 Page Cache 命中率。</p>
+<p><strong>3、Baseline Profiles（基线配置文件）</strong>：</p>
+<p>在 Android 7.0+ ART 虚拟机中，打包内置启动与核心路径的 <code>baseline.prof</code> 文件。App 在应用商店安装或设备空闲时，系统会根据该配置提前将热点方法进行 AOT（Ahead-Of-Time）预编译为机器码，避免冷启动时走低效的解释执行或触发 JIT 编译抢占 CPU。</p>
+<p><strong>4、启动期 GC 抑制</strong>：</p>
+<p>原理：启动瞬间大量创建对象极易触发虚拟机 GC，引发 Stop-The-World（STW）卡顿。
+手段：通过 Native Hook（如PLT Hook）拦截 ART 虚拟机触发 GC 的阈值判断函数，在启动黄金 3 秒内临时调大堆内存扩容阈值，延迟非必要的并发标记与回收，待首帧渲染完成后恢复默认策略（需严格监控内存水位防止 OOM）。</p>
+<p><strong>5、CPU 提频与大核绑定（Boost &amp; Thread Affinity）</strong>：</p>
+<p>启动瞬间调用系统或厂商（如高通、MTK、华为/小米）提供的 Performance SDK 申请 CPU 升频（Boost），同时通过 <code>sched_setaffinity</code> 将主线程及关键渲染线程绑定到 CPU 大核（Big Core）上运行。</p>
+<p><strong>6、类预加载（Class Preload）</strong>：</p>
+<p>利用多线程提前触发核心业务类的 <code>Class.forName()</code>，提前完成 <code>ClassLinker::DefineClass</code> 的磁盘解析与字节码校验阶段，分摊主线程首次触达类时的耗时。</p>
+<h2 id="_10">工具链矩阵</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">核心工具</th>
+<th style="text-align: left;">典型应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>系统全局视角</strong></td>
+<td style="text-align: left;"><strong>Perfetto / Systrace</strong></td>
+<td style="text-align: left;">查看主线程状态分布（<code>Running</code> / <code>Runnable</code> / <code>Sleep</code> / <code>Block IO</code>）、锁竞争（Monitor Contention）、渲染管线（Choreographer）及系统调度瓶颈。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>函数级精确定位</strong></td>
+<td style="text-align: left;"><strong>CPU Profiler / FlameGraph (火焰图)</strong></td>
+<td style="text-align: left;">定位具体 Java/Kotlin/Native 函数的自身耗时（Self Time）与总耗时（Wall Time）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>编译期自动化插桩</strong></td>
+<td style="text-align: left;"><strong>ASM / ByteX / Transform</strong></td>
+<td style="text-align: left;">编译期自动在 <code>Application</code>、<code>Activity</code> 及各 <code>Startup</code> 任务前后织入时间戳打点，生成完整启动函数调用树与耗时排行。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>内存与 IO 诊断</strong></td>
+<td style="text-align: left;"><strong>StrictMode / IO Monitor</strong></td>
+<td style="text-align: left;">线下开发阶段开启 <code>StrictMode</code>，强行拦截主线程磁盘读写与网络请求；Hook <code>libc</code> 的 <code>open/read/write</code> 统计启动期高频 IO 文件。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_11">长效防劣化治理体系</h2>
+<p>优化上线只是开始，建立<strong>自动化防劣化机制</strong>才是资深工程师的核心价值：</p>
+<ol>
+<li><strong>CI/CD 准入卡口（防患于未然）</strong>：
+    在每日构建（Daily Build）或合入主干的流水线中，接入自动化云真机测试平台，对固定基线机型执行多次冷启动测试（排除首装干扰，取中位数）。
+    若核心指标（如 TTID）较基线劣化超过阈值（如 &gt; 50ms），自动阻断合入并关联 Git Commit 责任人。</li>
+<li><strong>代码静态扫描与架构守护（Lint / ArchUnit）</strong>：
+    在 MR（Merge Request）阶段定制自定义 Lint 规则：禁止业务模块在 <code>Application</code> 中直接添加代码、禁止直接调用 <code>new Thread()</code>、禁止新增独立的 <code>ContentProvider</code>、禁止直接调用原生的 <code>getSharedPreferences()</code>。</li>
+<li><strong>线上分维度监控与自动化归因</strong>：
+    搭建多维监控大盘（按机型档位、OS 版本、渠道、冷/温启动拆分），设置 P90 耗时告警阈值。<br />
+    结合线上低开销采样（如基于 Linux 信号的无侵入式堆栈抓取），当线上启动耗时超标时自动上报慢函数堆栈，精准定位劣化模块并推动业务方认领修复。</li>
+</ol>
+<hr />
+<h2 id="_12">五、 高频面试题与高分回答模板</h2>
+<h3 id="q1">Q1：为什么把所有初始化任务都丢到子线程，启动反而变慢了？</h3>
+<ul>
+<li><strong>核心考察</strong>：操作系统调度、锁竞争与 IO 瓶颈。</li>
+<li><strong>回答模板</strong>：</li>
+<li><strong>CPU 线程调度开销</strong>：低端机通常只有 4~8 个物理核心，启动瞬间开启几十个线程会导致剧烈的<strong>上下文切换（Context Switch）</strong>，大量线程处于 <code>Runnable</code> 状态抢占主线程的 CPU 时间片。</li>
+<li><strong>锁竞争加剧</strong>：多线程并发初始化极易在 <code>ClassLoader</code> 锁、单例对象锁、数据库锁上发生碰撞，导致主线程陷入 <code>Blocked / Sleep</code> 状态等待。</li>
+<li><strong>磁盘 IOPS 打满</strong>：多线程同时读写配置或数据库文件，引发严重 IO 拥塞。</li>
+<li><strong>解决方案</strong>：通过全局线程池收口并发度（通常核心线程数控制在 CPU 核数左右），区分 CPU 密集型与 IO 密集型队列，并利用 DAG 按优先级分批调度。</li>
+</ul>
+<h3 id="q2-android-startup-dag">Q2：在使用 Android StartUp 或自研 DAG 框架时，如果存在循环依赖怎么办？主线程任务阻塞了后续异步任务怎么解决？</h3>
+<ul>
+<li><strong>核心考察</strong>：对框架底层细节的实战掌握程度。</li>
+<li><strong>回答模板</strong>：</li>
+<li><strong>循环依赖检测</strong>：在拓扑排序（Kahn 算法）执行完毕后，对比<strong>已排序输出的任务总数</strong>与<strong>初始传入的任务总数</strong>。如果输出数量小于总数，说明图中存在入度始终无法降为 0 的环，此时在 Debug 环境直接抛出异常并打印剩余未排序任务列表，快速暴露循环依赖。</li>
+<li><strong>解决主线程阻塞异步分发</strong>：在拓扑排序生成执行序列时，不要直接按出队顺序混合存储，而是将任务拆分为 <code>threads</code>（子线程任务列表）和 <code>main</code>（主线程任务列表），<strong>先遍历 <code>threads</code> 列表将所有异步任务丢进线程池并发跑起来，最后再按序执行 <code>main</code> 列表中的主线程任务</strong>。</li>
+</ul>
+<h3 id="q3-baseline-profiles-dex">Q3：讲讲 Baseline Profiles（基线配置文件）的原理，它和早期的 Dex 重排有什么区别？</h3>
+<ul>
+<li><strong>核心考察</strong>：ART 虚拟机编译机制（JIT/AOT）与 OS 内存映射。</li>
+<li><strong>回答模板</strong>：</li>
+<li><strong>Dex 重排解决的是 IO 缺页问题</strong>：OS 通过 <code>mmap</code> 按 4KB 页加载代码，重排把启动期用到的类集中放在 Dex 头部，让一次磁盘 IO 读入的页 100% 有效，大幅减少硬缺页中断（Major Page Fault）。</li>
+<li><strong>Baseline Profiles 解决的是代码执行效率问题</strong>：Android 7.0 引入混合编译后，新安装的应用默认走解释执行，运行多次后才由后台 <code>dex2oat</code> 进行 AOT 编译。<code>Baseline Profiles</code> 允许开发者将启动热点路径随 APK 一起分发，<strong>在应用安装阶段就强制 ART 提前将这部分热点代码 AOT 编译为原生机器码</strong>，既省去了冷启动时的解释执行开销，又避免了运行时触发 JIT 编译抢占 CPU。两者结合使用效果最佳。</li>
+</ul>
 <hr />
 <p><em>参考</em>  </p>
 <ul>
-<li>https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502  </li>
-<li>https://juejin.cn/post/6844903710020091917  </li>
-<li>https://juejin.cn/post/6844903705028853767</li>
-<li>https://uaxe.github.io/geektime-docs/%E5%89%8D%E7%AB%AF-%E7%A7%BB%E5%8A%A8/- Android%E5%BC%80%E5%8F%91%E9%AB%98%E6%89%8B%E8%AF%BE/07%20-%20%E5%90%AF%E5%8A%A8%E4%BC%98%E5%8C%96%EF%BC%88%E4%B8%8A%EF%BC%89%EF%BC%9A%E4%BB%8E%E5%90%AF%E5%8A%A8%E8%BF%87%E7%A8%8B%E7%9C%8B%E5%90%AF%E5%8A%A8%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96/#_2</li>
+<li><a href="https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502">https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502</a>  </li>
+<li><a href="https://juejin.cn/post/6844903710020091917">https://juejin.cn/post/6844903710020091917</a>  </li>
+<li><a href="https://juejin.cn/post/6844903705028853767">https://juejin.cn/post/6844903705028853767</a>
+<a href="https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&amp;mid=2247485522&amp;idx=1&amp;sn=cddfb1c64642b53ee51ca00ce3c696ca&amp;chksm=e9d0c3b0dea74aa60f7c4266b3ff6264702b1042170f7697f1de67f26654e78abb515478a838&amp;token=1566092111&amp;lang=zh_CN#rd">抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（一）</a><br />
+<a href="https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&amp;mid=2247485530&amp;idx=1&amp;sn=c6f92a614829215d13aec273cbd1022a&amp;chksm=e9d0c3b8dea74aaed9a458e9711d989c780a87d635e377583cc377cd3553d0a8ccbe4aeaa857&amp;token=1566092111&amp;lang=zh_CN#rd">抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（二）</a>  </li>
 </ul>
 
 

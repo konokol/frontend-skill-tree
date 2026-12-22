@@ -18,7 +18,7 @@
         <link rel="prev" href="../00-concurrent/">
       
       
-        <link rel="next" href="../02-thread-pool/">
+        <link rel="next" href="../02-threadpool/">
       
       
       <link rel="icon" href="../../../../assets/book.png">
@@ -933,7 +933,7 @@
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      线程停止
+      线程阻塞
     </span>
   </a>
   
@@ -942,7 +942,25 @@
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
+      线程停止
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
       守护线程
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      实战
     </span>
   </a>
   
@@ -964,7 +982,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-thread-pool/" class="md-nav__link">
+      <a href="../02-threadpool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -1069,11 +1087,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../08-thread-local/" class="md-nav__link">
+      <a href="../07-aqs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AQS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-atomic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    原子类
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-threadlocal/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     ThreadLocal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-wait-notify/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    wait/notify机制
   </span>
   
 
@@ -1136,11 +1217,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../../3-collections/00-collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    集合框架
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../3-collections/01-collections/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Java的集合框架
+    常见集合
   </span>
   
 
@@ -2895,7 +2997,7 @@
         
   
   <span class="md-ellipsis">
-    事件机制
+    事件分发机制
   </span>
   
 
@@ -2916,7 +3018,7 @@
         
   
   <span class="md-ellipsis">
-    消息机制
+    消息循环机制
   </span>
   
 
@@ -2937,7 +3039,7 @@
         
   
   <span class="md-ellipsis">
-    异步
+    异步编程
   </span>
   
 
@@ -2959,27 +3061,6 @@
   
   <span class="md-ellipsis">
     数据库
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/1-basic/12-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Window
   </span>
   
 
@@ -3042,7 +3123,7 @@
         
   
   <span class="md-ellipsis">
-    Android虚拟机
+    虚拟机
   </span>
   
 
@@ -3491,7 +3572,7 @@
             
   
   <span class="md-ellipsis">
-    三方框架
+    三方库
   </span>
   
 
@@ -3501,7 +3582,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
-            三方框架
+            三方库
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3873,70 +3954,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Activity 启动流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    窗口添加流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    渲染机制
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+      <a href="../../../android/5-framework/13-package/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3957,7 +3975,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+      <a href="../../../android/5-framework/22-activity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Activity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/23-window/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    窗口机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/24-draw-layout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    绘制与布局
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-sufaceflinger-vsync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/26-input/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5712,7 +5814,7 @@
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      线程停止
+      线程阻塞
     </span>
   </a>
   
@@ -5721,7 +5823,25 @@
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
+      线程停止
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
       守护线程
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      实战
     </span>
   </a>
   
@@ -5745,35 +5865,70 @@
 <h1 id="_1">线程</h1>
 <h2 id="_2">实现多线程线程的方法</h2>
 <ol>
-<li>直接new Thread()，重写run方法，调用start()执行;</li>
-<li>实现Runnable接口，传入到Thread的构造方法中；</li>
-<li>实现Callable接口，包装成FutureTask，传入到Thread的构造方法中。</li>
+<li>直接new Thread()，重写run方法，调用start()执行；</li>
+<li>实现Runnable接口，传入到Thread的构造方法中，调用Thread.start，或者使用 ExecutorService.submit(runnbale) 提交到线程池；</li>
+<li>实现Callable接口，ExecutorService.submit(callable) 提交到线程池，线程池内部会包装成FutureTask。</li>
 </ol>
-<p>3种方式本质上都是通过Thread类的start方法实现的多线程。</p>
+<p>这几种方式本质上都是通过 Thread 类的 start 方法实现的多线程。</p>
 <h2 id="_3">线程的优先级</h2>
-<p>Java中线程优先级默认有3个，MIN_PRIORITY(1)、NORMAL_PRIORITY(5)、MAX_PRIORITY(10)，新创建线程时，优先级继承自父线程(即创建线程对象的当前线程Thread.currentThread())，默认的优先级是NORMAL_PRIORITY. 设置线程的优先级的数值必须在1~10之间，优先级更高的线程会有更大的几率被调度，但是高优先级的线程并不一定会被低优先级的线程先调度，这取决于操作系统对线程调度的实现。</p>
+<p>Java中线程优先级默认有3个，MIN_PRIORITY(1)、NORMAL_PRIORITY(5)、MAX_PRIORITY(10)，新创建线程时，优先级继承自父线程(即创建线程对象的当前线程Thread.currentThread())，默认的优先级是NORMAL_PRIORITY。设置线程的优先级的数值必须在1~10之间，优先级更高的线程会有更大的几率被调度(实际Thread.priority没有与操作系统的优先级关联)，但是高优先级的线程并不一定会被低优先级的线程先调度，这取决于操作系统对线程调度的实现。</p>
 <p>Android中，设置线程优先级有2种方式：</p>
 <ul>
-<li>Thread.setPriority(int)，Java中的方法；</li>
-<li>Process.setThreadPiority(int)，Android原生的方法；</li>
+<li>Thread.setPriority(int)，Java中的方法，没有与操作系统的优先级关联；</li>
+<li>Process.setThreadPiority(int)，Android原生的方法，直接修改操作系统线程的nice值；</li>
 </ul>
-<p>Process.setThreadPiority(int)是一个native方法，通过修改Linux原生线程的nice值来确定线程的优先级，取值在-20~19(Linux原生的nice值为-20~19)，数值越小优先级越高。Android中线程默认的优先级是0，和用户交互的线程优先级是-2. </p>
+<p>Process.setThreadPiority(int)是一个native方法，通过修改Linux原生线程的nice值来确定线程的优先级，取值在-20~19(Linux原生的nice值为-20~19)，数值越小优先级越高，必须在目标线程内部调用才有效。Android中线程默认的优先级是0，和用户交互的线程优先级是-2。</p>
 <h2 id="_4">线程的状态</h2>
 <ul>
 <li>NEW 新创建的线程，还未开始执行</li>
-<li>RUNNABLE 运行态，在Jvm中正处于运行状态，但是可能在等待操作系统中其他的资源；</li>
+<li>RUNNABLE 运行态，在JVM中正处于运行状态，或者是已经就绪等待运行；</li>
 <li>BLOCKED 阻塞状态，在等待监视器锁(monitor lock)，调用wait之后，等代码进入synchronized或者锁代码块中；</li>
 <li>WAITING 等待状态，等待另一个线程执行操作，调用Object.wait、Thread.join、LockSupport.park都能进入这种状态</li>
 <li>TIMED_WAITING 等待超时，和WAITING类似，但是有超时时间，除了带超时参数调用上面的3个方法外，调用Thread.sleep、LockSupport.parkNano、LockSupport.parkUtil也会进入这种状态</li>
 <li>TERMINATED 终态，运行结束</li>
 </ul>
-<h2 id="_5">线程停止</h2>
+<h2 id="_5">线程阻塞</h2>
+<p>线程阻塞主要源于等待锁资源、主动休眠/挂起、等待异步结果/协作信号，以及同步 I/O 操作，在线程状态上通常对应 BLOCKED、WAITING 或 TIMED_WAITING（部分系统调用在 JVM 层面仍显示为 RUNNABLE）。</p>
+<p><strong>1、锁与同步原语竞争</strong>：</p>
+<ul>
+<li>synchronized 抢锁失败：线程在进入同步代码块/方法时发现锁已被占用，进入 BLOCKED 状态，直到持有锁的线程释放。</li>
+<li>JUC 显式锁与同步器：调用 ReentrantLock.lock()、Semaphore.acquire()、CountDownLatch.await()、CyclicBarrier.await() 等，底层通常依赖 AQS（LockSupport.park()）挂起线程，进入 WAITING 或 TIMED_WAITING。</li>
+</ul>
+<p><strong>2、线程自身调度与等待唤醒</strong>：</p>
+<ul>
+<li>Thread.sleep(long millis)：让当前线程休眠指定时间，不会释放已持有的锁，进入 TIMED_WAITING。</li>
+<li>Object.wait() / Condition.await()：释放当前持有的锁，进入等待队列，直到其他线程调用 notify() / notifyAll() 或 signal() / signalAll() 唤醒（WAITING 或 TIMED_WAITING）。</li>
+<li>Thread.join()：当前线程等待目标线程执行完毕后再继续（底层基于 wait() 实现）。</li>
+<li>LockSupport.park() / parkNanos()：JUC 并发工具最底层的挂起原语，直接阻塞当前线程直到收到 unpark() 许可或被中断。</li>
+</ul>
+<p><strong>3、异步结果获取与阻塞队列</strong>：</p>
+<ul>
+<li>Future.get() / CompletableFuture.get()：任务尚未完成时，调用线程会一直阻塞直到拿到结果、抛异常或超时。</li>
+<li>BlockingQueue 存取元素：队列满时调用 put()，或队列空时调用 take()，线程会挂起等待条件满足。</li>
+</ul>
+<p><strong>4. 阻塞式 I/O 与网络操作</strong>：</p>
+<ul>
+<li>传统 BIO 读写：如 InputStream.read()、Socket.accept()、ServerSocket 等待连接或对端数据，在内核数据就绪前线程一直挂起（注意：在 JVM 的 Thread.State 中，传统 Socket/文件 I/O 阻塞通常仍显示为 RUNNABLE，因为 JVM 认为它正在等待操作系统资源）。</li>
+<li>NIO 阻塞模式：Selector.select() 在未设置超时且没有就绪事件时，也会阻塞当前线程。</li>
+</ul>
+<h2 id="_6">线程停止</h2>
 <p>推荐使用标志来标记线程结束，让线程自行执行完run方法。</p>
 <p>调用stop()方法也可以结束线程，这种方式是通过抛出一个ThreadDeath的错误来结束线程，会使线程持有的锁全部释放，有可能造成状态不一致，出现一些异常的行为，因此不建议使用，从Java 1.2开始，这个方式被弃用了。同样和stop配合使用的suspend()和resume()方法也被弃用了。</p>
 <p>interrupted()方法，只是给线程增加一个中断的状态，并不会真正停止线程的运行。如果线程调用了wait、join、sleep等方法，会抛出一个InterruptedException同时清空中断的标识。</p>
-<h2 id="_6">守护线程</h2>
+<h2 id="_7">守护线程</h2>
 <p>JVM中的线程分为守护线程和用户线程。当进程中不存在任何用户进程后，守护线程会被自动销毁。常见的守护线程时垃圾回收线程。</p>
 <p>通过设置thread.setDaemon(true)设置一个线程为守护线程。</p>
+<h2 id="_8">实战</h2>
+<p><strong>1、T1、T2、T3三个线程，如何让线程串行执行?</strong></p>
+<ul>
+<li>单线程池，Executors.newSingleThreadExecutor()；</li>
+<li>Android 特有，HandlerThread.getThreadExecutor().execute(runnable)；</li>
+<li>Thread.join()，join 之后等待对应线程执行完之后才继续；</li>
+<li>CompletableFuture.runAsync(t1).thenRun(t2).thenRun(t3).join()；</li>
+<li>CountDownLatch，设置 2 个锁表示 t2 和 t3 等待的线程数，按顺序执行完之调用 countDown</li>
+<li>ReentrantLock + Condition，一个 lock，多 condition</li>
+<li>Semaphore，创建两个初始许可为 0 的信号量，执行完毕之后，串行调用 release</li>
+</ul>
 
 
 

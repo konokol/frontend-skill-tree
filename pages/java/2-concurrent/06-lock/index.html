@@ -18,7 +18,7 @@
         <link rel="prev" href="../05-final/">
       
       
-        <link rel="next" href="../08-thread-local/">
+        <link rel="next" href="../07-aqs/">
       
       
       <link rel="icon" href="../../../../assets/book.png">
@@ -879,7 +879,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-thread-pool/" class="md-nav__link">
+      <a href="../02-threadpool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -972,6 +972,17 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    锁
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -981,6 +992,85 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的本质
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的分类
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心锁的底层实现
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的优化与选型
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      死锁
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="死锁">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      四个必要条件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -994,11 +1084,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../08-thread-local/" class="md-nav__link">
+      <a href="../07-aqs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AQS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-atomic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    原子类
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-threadlocal/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     ThreadLocal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-wait-notify/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    wait/notify机制
   </span>
   
 
@@ -1061,11 +1214,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../../3-collections/00-collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    集合框架
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../3-collections/01-collections/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Java的集合框架
+    常见集合
   </span>
   
 
@@ -2820,7 +2994,7 @@
         
   
   <span class="md-ellipsis">
-    事件机制
+    事件分发机制
   </span>
   
 
@@ -2841,7 +3015,7 @@
         
   
   <span class="md-ellipsis">
-    消息机制
+    消息循环机制
   </span>
   
 
@@ -2862,7 +3036,7 @@
         
   
   <span class="md-ellipsis">
-    异步
+    异步编程
   </span>
   
 
@@ -2884,27 +3058,6 @@
   
   <span class="md-ellipsis">
     数据库
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/1-basic/12-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Window
   </span>
   
 
@@ -2967,7 +3120,7 @@
         
   
   <span class="md-ellipsis">
-    Android虚拟机
+    虚拟机
   </span>
   
 
@@ -3416,7 +3569,7 @@
             
   
   <span class="md-ellipsis">
-    三方框架
+    三方库
   </span>
   
 
@@ -3426,7 +3579,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
-            三方框架
+            三方库
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3798,70 +3951,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Activity 启动流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    窗口添加流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    渲染机制
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+      <a href="../../../android/5-framework/13-package/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3882,7 +3972,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+      <a href="../../../android/5-framework/22-activity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Activity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/23-window/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    窗口机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/24-draw-layout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    绘制与布局
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-sufaceflinger-vsync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/26-input/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5601,6 +5775,74 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的本质
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的分类
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心锁的底层实现
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      锁的优化与选型
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      死锁
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="死锁">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      四个必要条件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5615,6 +5857,76 @@
 
 
 <h1 id="_1">锁</h1>
+<h2 id="_2">锁的本质</h2>
+<p>锁的本质是在并发环境下，为了保证共享资源的数据一致性（原子性、可见性、有序性），而引入的一种访问序列化（排队）机制。它用一定程度的性能开销（竞争等待、上下文切换），换取了多线程执行结果的确定性。</p>
+<p>锁解决三个层面的问题：</p>
+<ul>
+<li>互斥：同一时刻只允许一个线程进入临界区，防止状态被并发修改破坏。</li>
+<li>同步：协调线程的执行顺序，比如等待某个条件成立。</li>
+<li>内存可见性：解锁 happens-before 后续加锁，保证临界区内的写操作对下一个持有者可见。</li>
+</ul>
+<h2 id="_3">锁的分类</h2>
+<ol>
+<li>按并发策略分：悲观锁 vs 乐观锁<ul>
+<li>悲观锁默认一定有并发冲突，操作前先加锁独占资源，比如 synchronized、ReentrantLock。</li>
+<li>乐观锁默认大概率无冲突，不加阻塞锁，只在提交更新时通过版本号或底层 CAS 原子指令检测是否被修改过，比如 JUC 下的 AtomicInteger。</li>
+</ul>
+</li>
+<li>按资源共享度分：排他锁（独占锁） vs 共享锁<ul>
+<li>排他锁同一时刻只允许一个线程持有（如写锁）。</li>
+<li>共享锁允许多个线程同时持有读取（如 ReentrantReadWriteLock 的读锁、Semaphore、CountDownLatch），读多写少场景下能大幅提升吞吐量。</li>
+</ul>
+</li>
+<li>按抢占顺序分：公平锁 vs 非公平锁<ul>
+<li>公平锁严格按照请求到达的先后顺序（FIFO 队列）分配锁，避免线程饥饿，但吞吐量较低（每次都要唤醒队头线程，触发上下文切换）。</li>
+<li>非公平锁允许新线程在锁刚释放的瞬间直接插队抢锁（synchronized 和 ReentrantLock 默认都是非公平的），减少了线程挂起/唤醒的开销，整体吞吐量更高。</li>
+</ul>
+</li>
+<li>按可重入性分：可重入锁 vs 非可重入锁<ul>
+<li>可重入锁允许同一个线程在持有锁的情况下，再次进入由同一把锁保护的代码块（通过计数器记录重入次数），核心目的是防止递归调用或嵌套调用时自己把自己死锁。</li>
+</ul>
+</li>
+</ol>
+<p>常见的锁：</p>
+<ul>
+<li><strong>ReentrantLock</strong>：可重入锁，可以通过参数设置公平锁和非公平锁，内部包装了一个 AQS 的实现 <code>Sync</code>（<code>NonfairSync</code>、<code>FairSync</code> 都继承自 <code>Sync</code>），<code>state</code> 表示锁重入次数，为 <code>0</code> 的时候表示无锁；</li>
+<li><strong>ReentrantReadWriteLock</strong>：读写锁，实现和 <code>ReentrantLock</code> 类似，区别是读和写各自有一个锁，<code>state</code> 高 16 位代表读锁的状态（持有总次数），低 16 位代表写锁的状态（重入次数）；支持锁降级（写锁降读锁），不支持锁升级；</li>
+<li><strong>CountDownLatch</strong>：内部同样基于 AQS 的共享模式实现 <code>Sync</code>。构造时初始化 <code>state = count</code>（需要等待的事件/线程数量）；工作线程执行完毕调用 <code>countDown()</code> 通过 CAS 将 <code>state</code> 减 <code>1</code>，调用 <code>await()</code> 的主控线程在 <code>state &gt; 0</code> 时进入 AQS 队列阻塞等待，直到 <code>state</code> 减为 <code>0</code> 时一次性唤醒所有等待线程（注意：计数器归零后不可重置复用）；</li>
+<li><strong>Semaphore</strong>：信号量（并发流量控制器），内部基于 AQS 的共享模式实现 <code>Sync</code>（支持公平与非公平模式），和 CountDownLatch相反，<code>state</code> &gt; 0 时不阻塞；线程执行前调用 <code>acquire()</code> 通过 CAS 扣减许可（<code>state == 0</code> 时阻塞排队），执行完毕调用 <code>release()</code> 归还许可并唤醒等待线程，常用于限制最大并发连接数或资源池访问；</li>
+<li><strong>CyclicBarrier</strong>：循环栅栏（多线程相互等待屏障），底层并非直接继承 AQS，而是组合了 <code>ReentrantLock</code> + <code>Condition</code> 实现；让一组线程到达屏障点（调用 <code>await()</code>）时相互阻塞等待，直到最后一个线程到达（内部计数 <code>count</code> 减为 <code>0</code>）才共同冲破屏障继续执行，且支持自动重置循环复用及触发屏障动作（<code>barrierAction</code>）；</li>
+<li><strong>StampedLock</strong> <em>(JDK 8+)</em>：邮戳锁（高性能读写锁进化版），不基于 AQS 实现（自行维护 <code>state</code> 状态位与 CLH 变体等待队列），支持写锁、悲观读锁、乐观读（Optimistic Reading）三种模式；乐观读完全无锁（仅读取一个 <code>stamp</code> 版本号，读完校验版本号是否被写操作修改），彻底解决了 <code>ReentrantReadWriteLock</code> 在读多写少场景下容易发生的写线程饥饿问题（注意：不支持重入，也不支持 <code>Condition</code>）。</li>
+</ul>
+<h2 id="_4">核心锁的底层实现</h2>
+<p>在 Java 生态中，锁的实现主要分为 JVM 层面的 synchronized 和 JDK API 层面的 J.U.C 锁（基于 AQS）：</p>
+<ul>
+<li>synchronized：
+    基于对象头（Mark Word）和监视器（ObjectMonitor）实现。为了兼顾性能，JVM 引入了锁升级机制——在无竞争或轻微竞争时，在用户态通过 CPU 的 LOCK CMPXCHG 原子指令做轻量级锁自旋；竞争加剧时才升级为重量级锁，依赖操作系统的 futex 系统调用将线程挂起，避免 CPU 空转。</li>
+<li>J.U.C 锁（如 ReentrantLock）：
+    核心骨架是 AQS（抽象队列同步器），通过一个 <code>volatile int state</code> 状态变量配合 CAS 修改状态，抢锁失败的线程会被封装成节点进入双向 CLH 队列，并调用 LockSupport.park() 挂起等待。相比 synchronized，它支持中断响应、超时获取、公平性选择以及多个 Condition 精准唤醒。</li>
+</ul>
+<h2 id="_5">锁的优化与选型</h2>
+<p>移动端开发中，因为我们面临屏幕刷新率（8~16ms 一帧）和设备内存受限的硬约束，我的用锁原则和选型思路非常明确：</p>
+<ol>
+<li>最高铁律：绝对不让 UI 主线程等锁（防掉帧与 ANR）。在移动端解决并发，首选不是加锁，而是‘单线程串行队列’——比如把共享状态的操作统一投递到 Android 的 HandlerThread 或 Kotlin 协程的 Channel / limitedParallelism(1) 中排队顺序执行，彻底消除锁竞争，实现主线程无锁化。</li>
+<li>严格‘快进快出’，把重操作移出临界区。磁盘 I/O、网络请求、大图解码、JSON 解析绝不能放进锁里，只在最后读写内存变量的那几行代码加锁。</li>
+<li>按移动端场景精准选型：<ul>
+<li>常规同步首选 synchronized：移动端线程竞争激烈程度远低于后端，ART 对它的优化已经很成熟，且不需要额外创建锁对象，省内存，还能自动释放防止异常死锁。</li>
+<li>简单状态位与计数用无锁原子类：比如 AtomicBoolean、AtomicInteger，走硬件 CAS 零挂起开销。</li>
+<li>Kotlin 协程异步场景用 Mutex 替代阻塞锁：在协程里严禁直接用 synchronized 或 ReentrantLock 包裹耗时操作（会卡死底层调度线程），应该用协程原生的 Mutex，竞争时只挂起协程而不阻塞物理线程。</li>
+<li>跨进程（IPC）场景用多进程锁：比如主进程与推送/小程序进程共享配置时，JVM 内存锁会失效，必须改用基于 mmap + 进程级文件锁（flock） 的方案（如 MMKV），替代极易出现跨进程数据损坏的 SharedPreferences。”</li>
+</ul>
+</li>
+</ol>
+<h2 id="_6">死锁</h2>
+<p>死锁（Deadlock）是指两个或多个线程（或进程）在执行过程中，因互相争夺资源而造成的一种永久互相等待的僵局；若无外力干预，它们将永远无法继续推进。</p>
+<h3 id="_7">四个必要条件</h3>
+<p>只有当以下 4 个条件同时满足 时，死锁才会发生；只要破坏其中任意一个，就能彻底预防死锁：</p>
+<ol>
+<li>互斥条件（Mutual Exclusion）：资源同一时刻只能被一个线程独占使用（如 synchronized 锁或 ReentrantLock）。</li>
+<li>请求与等待（Hold and Wait）：线程已经持有了至少一个资源，同时又去请求另一个被其他线程占用的资源，且在等待期间不释放自己已持有的资源。</li>
+<li>不剥夺条件（No Preemption）：线程已获得的资源在未使用完之前，不能被其他线程强行抢占，只能由持有者主动释放。</li>
+<li>循环等待条件（Circular Wait）：存在一条线程资源的闭环等待链（例如线程 A 持有锁 1 等锁 2，线程 B 持有锁 2 等锁 1）。</li>
+</ol>
 
 
 

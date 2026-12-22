@@ -872,7 +872,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/2-concurrent/02-thread-pool/" class="md-nav__link">
+      <a href="../../../java/2-concurrent/02-threadpool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -977,11 +977,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../java/2-concurrent/08-thread-local/" class="md-nav__link">
+      <a href="../../../java/2-concurrent/07-aqs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AQS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/08-atomic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    原子类
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/10-threadlocal/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     ThreadLocal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../java/2-concurrent/09-wait-notify/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    wait/notify机制
   </span>
   
 
@@ -1044,11 +1107,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../java/3-collections/00-collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    集合框架
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../java/3-collections/01-collections/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Java的集合框架
+    常见集合
   </span>
   
 
@@ -2808,7 +2892,7 @@
         
   
   <span class="md-ellipsis">
-    事件机制
+    事件分发机制
   </span>
   
 
@@ -2829,7 +2913,7 @@
         
   
   <span class="md-ellipsis">
-    消息机制
+    消息循环机制
   </span>
   
 
@@ -2850,7 +2934,7 @@
         
   
   <span class="md-ellipsis">
-    异步
+    异步编程
   </span>
   
 
@@ -2872,27 +2956,6 @@
   
   <span class="md-ellipsis">
     数据库
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../1-basic/12-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Window
   </span>
   
 
@@ -2955,7 +3018,7 @@
         
   
   <span class="md-ellipsis">
-    Android虚拟机
+    虚拟机
   </span>
   
 
@@ -3404,7 +3467,7 @@
             
   
   <span class="md-ellipsis">
-    三方框架
+    三方库
   </span>
   
 
@@ -3414,7 +3477,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
-            三方框架
+            三方库
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3734,6 +3797,17 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    消息机制
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3743,6 +3817,217 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#threadlocal" class="md-nav__link">
+    <span class="md-ellipsis">
+      ThreadLocal 底层原理
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message" class="md-nav__link">
+    <span class="md-ellipsis">
+      Message 全局对象池
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      消息优先级调度
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="消息优先级调度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vs-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      同步消息 vs 异步消息 vs 同步屏障
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messagequeuenext" class="md-nav__link">
+    <span class="md-ellipsis">
+      MessageQueue.next() 处理消息逻辑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      Framework 实战
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idlehandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      IdleHandler
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IdleHandler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      触发时机
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      经典应用
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linux-epoll-eventfd" class="md-nav__link">
+    <span class="md-ellipsis">
+      跨层唤醒机制 Linux epoll &amp; eventfd
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="跨层唤醒机制 Linux epoll & eventfd">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nativeinit" class="md-nav__link">
+    <span class="md-ellipsis">
+      初始化映射（nativeInit）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nativepollonce-nativewake" class="md-nav__link">
+    <span class="md-ellipsis">
+      阻塞与唤醒（nativePollOnce &amp; nativeWake）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filedescriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      FileDescriptor 回调
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      消息循环的退出
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="消息循环的退出">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      主线程保护
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      两种退出的链表处理差异
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两种退出的链表处理差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      退出循环闭环
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      重大变更
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3798,70 +4083,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../23-activity/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Activity 启动流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../31-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    窗口添加流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../33-render/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    渲染机制
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../25-package/" class="md-nav__link">
+      <a href="../13-package/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3882,7 +4104,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../35-input/" class="md-nav__link">
+      <a href="../22-activity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Activity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23-window/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    窗口机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24-draw-layout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    绘制与布局
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25-sufaceflinger-vsync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26-input/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5601,6 +5907,206 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#threadlocal" class="md-nav__link">
+    <span class="md-ellipsis">
+      ThreadLocal 底层原理
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message" class="md-nav__link">
+    <span class="md-ellipsis">
+      Message 全局对象池
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      消息优先级调度
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="消息优先级调度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vs-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      同步消息 vs 异步消息 vs 同步屏障
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messagequeuenext" class="md-nav__link">
+    <span class="md-ellipsis">
+      MessageQueue.next() 处理消息逻辑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      Framework 实战
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idlehandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      IdleHandler
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IdleHandler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      触发时机
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      经典应用
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linux-epoll-eventfd" class="md-nav__link">
+    <span class="md-ellipsis">
+      跨层唤醒机制 Linux epoll &amp; eventfd
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="跨层唤醒机制 Linux epoll & eventfd">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nativeinit" class="md-nav__link">
+    <span class="md-ellipsis">
+      初始化映射（nativeInit）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nativepollonce-nativewake" class="md-nav__link">
+    <span class="md-ellipsis">
+      阻塞与唤醒（nativePollOnce &amp; nativeWake）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filedescriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      FileDescriptor 回调
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      消息循环的退出
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="消息循环的退出">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      主线程保护
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      两种退出的链表处理差异
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="两种退出的链表处理差异">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      退出循环闭环
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      重大变更
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5616,6 +6122,172 @@
 
 <h1 id="_1">消息机制</h1>
 <p>消息机制（Handler / Looper / MessageQueue）：Native 层 epoll 阻塞唤醒机制、同步屏障（SyncBarrier）与异步消息。</p>
+<h2 id="threadlocal">ThreadLocal 底层原理</h2>
+<p>❌ 错误认知： ThreadLocal 内部维护了一个 <code>Map&lt;Thread, Looper&gt;</code>。<br />
+✅ 真正原理： 在 JDK / Android 源码中，真正存储数据的是每个 Thread 对象自己内部维护的 ThreadLocalMap：</p>
+<ul>
+<li>Thread：内部持有成员变量 <code>ThreadLocal.ThreadLocalMap threadLocals</code>。</li>
+<li>ThreadLocalMap：内部是一个 <code>Entry[] table</code> 数组。</li>
+<li>Entry：继承自 <code>WeakReference&lt;ThreadLocal&lt;?&gt;&gt;</code>，Key 是 ThreadLocal 实例的弱引用，Value 才是线程隔离的数据（即 Looper 对象）。</li>
+</ul>
+<p><strong>哈希冲突</strong>：HashMap 解决哈希冲突用的是数组+链表（拉链法），但 ThreadLocalMap 采用的是线性探测法（开放地址法）——如果当前槽位被占用，就顺着数组下标往后找空位。原因是每个线程里创建的 ThreadLocal 变量通常很少，用数组直接存储更省内存，且缓存局部性更好。</p>
+<p><strong>内存泄漏防护</strong>：Entry 的 Key 设为弱引用，是为了当外部不再持有 ThreadLocal 强引用时，GC 能正常回收 ThreadLocal 对象，此时 Entry 的 key 变为 null（即脏 Entry）。ThreadLocalMap 在每次调用 get()、set()、remove() 时，都会顺带扫描并清理这些 key == null 的脏 Entry，将 Value 置为 null 以防止内存泄漏。</p>
+<h2 id="message">Message 全局对象池</h2>
+<p>在 Android 运行期间，系统每秒会产生和销毁成百上千条 Message。如果每次都通过 new Message() 分配内存，会频繁触发 GC（垃圾回收）导致界面卡顿。因此，Message 采用了享元模式（对象池复用）。</p>
+<p>Message 内部通过静态变量维护了一个无头节点的单向链表作为对象池，最大容量硬编码为 50。</p>
+<p>复用（obtain）时，取头节点对象，并将头节点更新；回收（recycleUnchecked）时，将业务字段清空，头插法放回对象池（未满 50 个才回收）。</p>
+<p>复用和回收都使用了 <code>sPoolSync</code> 锁，因为多线程场景下任意线程都可能调用 Message.obtain() 获取对象，而目标 Looper 线程在消息执行完毕后会自动调用 recycleUnchecked() 回收对象，存在多线程并发读写链表头指针的竞争。</p>
+<h2 id="_2">消息优先级调度</h2>
+<p>默认情况下，所有发往 MessageQueue 的消息都是同步消息，严格按照执行时间戳 when 排队。但在 UI 渲染等场景下，屏幕刷新信号（VSync）必须拥有最高优先级，绝不能被前面的普通业务逻辑阻塞。为此，Android 引入了同步屏障（SyncBarrier）与异步消息（Asynchronous Message）。</p>
+<h3 id="vs-vs">同步消息 vs 异步消息 vs 同步屏障</h3>
+<ol>
+<li><strong>普通消息（同步消息）</strong>：默认消息，msg.target 指向发送它的 Handler，msg.isAsynchronous() 为 false。</li>
+<li><strong>异步消息</strong>：通过 msg.setAsynchronous(true) 或使用 Handler.createAsync(Looper) 发送的消息，msg.target 同样指向 Handler，但异步标记位为 true。</li>
+<li><strong>同步屏障（SyncBarrier）</strong>：一种特殊的“占位节点”，通过 MessageQueue.postSyncBarrier() 插入队列。它的唯一识别特征是 msg.target == null（普通消息入队时会校验 target 不能为空，因此只有系统内部能插入同步屏障。</li>
+</ol>
+<h3 id="messagequeuenext">MessageQueue.next() 处理消息逻辑</h3>
+<p>当 MessageQueue.next() 从链表头部取消息时，如果发现队头节点的 msg.target == null（遇到同步屏障）：</p>
+<ul>
+<li>它会跳过后面所有的普通同步消息（即使这些普通消息的 when 已经到期）。</li>
+<li>沿着 next 指针向后遍历，专门寻找第一条 msg.isAsynchronous() == true 的异步消息。</li>
+<li>如果找到到期的异步消息，立即取出执行；如果异步消息还没到时间或不存在，就继续休眠等待，普通消息全部被“屏障”挡在后面，直到调用 removeSyncBarrier(token) 移除屏障。</li>
+</ul>
+<h3 id="framework">Framework 实战</h3>
+<p><strong>ViewRootImpl 如何保障 UI 渲染？</strong></p>
+<p>在界面刷新（requestLayout() / invalidate()）时，ViewRootImpl 会执行以下经典联动：</p>
+<ol>
+<li>调用 mHandler.getLooper().getQueue().postSyncBarrier() 插入同步屏障，记录返回的 mTraversalBarrier 令牌。</li>
+<li>向 Choreographer 注册下一帧的 VSync 回调。</li>
+<li>当硬件底层发出 VSync 信号时，Choreographer 通过内部的异步 Handler（FrameHandler）发送一条异步消息（执行 doTraversal() 测量、布局、绘制）。</li>
+<li>由于同步屏障的存在，这条绘制消息无视队列中积压的普通消息，第一时间被主线程执行；执行开始时立即调用 removeSyncBarrier(mTraversalBarrier) 撤销屏障，恢复普通消息的正常调度</li>
+</ol>
+<h2 id="idlehandler">IdleHandler</h2>
+<p>当主线程处理完所有的到期消息，准备进入休眠之前，如果有些不紧急、但又需要在主线程执行的任务，就可以交给 IdleHandler。</p>
+<h3 id="_3">触发时机</h3>
+<p>在 MessageQueue.next() 的循环中，当发现队列为空，或者队头消息的执行时间 when &gt; now（还没到执行时间）时，线程并不会立刻陷入内核休眠，而是先检查 mIdleHandlers 列表：</p>
+<details>
+<summary>MessageQueue.next()</summary>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="c1">// MessageQueue.next() 片段</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pendingIdleHandlerCount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">mMessages</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">mMessages</span><span class="p">.</span><span class="na">when</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">    </span><span class="n">pendingIdleHandlerCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mIdleHandlers</span><span class="p">.</span><span class="na">size</span><span class="p">();</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="p">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pendingIdleHandlerCount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="c1">// 确实没有空闲任务，准备进入下一轮 nativePollOnce 阻塞休眠</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="n">mBlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="k">continue</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="c1">// 拷贝到临时数组 mPendingIdleHandlers 中逐个执行</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pendingIdleHandlerCount</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">IdleHandler</span><span class="w"> </span><span class="n">idler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mPendingIdleHandlers</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">    </span><span class="n">mPendingIdleHandlers</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="c1">// 释放引用</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">        </span><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idler</span><span class="p">.</span><span class="na">queueIdle</span><span class="p">();</span><span class="w">   </span><span class="c1">// 执行回调！</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Throwable</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">keep</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a><a href="#__codelineno-0-22"><span class="linenos" data-linenos="22 "></span></a><span class="w">            </span><span class="n">mIdleHandlers</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">idler</span><span class="p">);</span><span class="w"> </span><span class="c1">// 返回 false 则执行一次后自动移除</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a><a href="#__codelineno-0-23"><span class="linenos" data-linenos="23 "></span></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a><a href="#__codelineno-0-24"><span class="linenos" data-linenos="24 "></span></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a><a href="#__codelineno-0-25"><span class="linenos" data-linenos="25 "></span></a><span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+<p>queueIdle() 的返回值决定了它的生命周期——返回 false 表示一次性任务，执行完即自动注销；返回 true 表示常驻任务，每次消息队列空闲时都会再次触发。</p>
+<h3 id="_4">经典应用</h3>
+<ul>
+<li>ActivityThread.GcIdler：Android 系统在主线程空闲时，利用 IdleHandler 触发低优先级的垃圾回收，避免在界面动画或滑动过程中引发 GC 卡顿。</li>
+<li>Activity 生命周期延迟清理：Activity 跳转时，新页面的 onResume() 会先执行；而旧页面的 onStop() 和 onDestroy() 往往被封装在 Idler 中，等新页面渲染完成、主线程进入空闲后再执行，从而大幅提升页面切换速度。</li>
+<li>LeakCanary：利用 IdleHandler 在主线程空闲时触发对象弱引用检测与 Heap Dump 分析。</li>
+</ul>
+<h2 id="linux-epoll-eventfd">跨层唤醒机制 Linux epoll &amp; eventfd</h2>
+<p>Java 层的 MessageQueue 在无消息时释放 CPU、有消息时瞬间唤醒，本质是依赖 C++ 层的 Looper.cpp 封装了 Linux 内核的 epoll 多路复用与 eventfd 事件通知机制。</p>
+<p><code>epoll</code> 是 Linux 内核提供的一种 I/O 多路复用机制，用于监听文件描述符的变化。核心机制跟3个系统调用有关：</p>
+<ul>
+<li>epoll_create 创建epoll实例，返回fd对象</li>
+<li>epoll_ctl 向epoll实例注册、修改、删除需要监控的fd</li>
+<li>epoll_wait 阻塞等待注册注册的fd发生事件</li>
+</ul>
+<p><code>eventfd</code> 是一种轻量级的进程间或线程间事件通知机制，它通过创建一个仅占用单个文件描述符（fd）的内核计数器，使线程或进程能够借助标准 I/O 操作（如 read/write）以及 epoll 多路复用机制高效传递事件信号。</p>
+<details>
+<summary>MessageQueue.java</summary>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MessageQueue</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos=" 2 "></span></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">nativeInit</span><span class="p">();</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">nativeDestroy</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">ptr</span><span class="p">);</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="nd">@UnsupportedAppUsage</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">nativePollOnce</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeoutMillis</span><span class="p">);</span><span class="w"> </span><span class="cm">/*non-static for callbacks*/</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">nativeWake</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">ptr</span><span class="p">);</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><a href="#__codelineno-1-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">nativeIsPolling</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">ptr</span><span class="p">);</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><a href="#__codelineno-1-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">native</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">nativeSetFileDescriptorEvents</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">events</span><span class="p">);</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><a href="#__codelineno-1-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+<h3 id="nativeinit">初始化映射（nativeInit）</h3>
+<p>当 Java 层创建 MessageQueue 时，构造方法中会调用 <code>nativeInit()</code>， 在 Native 层实例化 <code>NativeMessageQueue</code> 与 C++ <code>Looper</code>：</p>
+<ol>
+<li>调用 <code>eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC)</code> 创建一个用于进程内线程间通知的文件描述符 mWakeEventFd。</li>
+<li>调用 <code>epoll_create1()</code> 创建 epoll 实例（mEpollFd），并通过 <code>epoll_ctl(..., EPOLL_CTL_ADD, mWakeEventFd, ...)</code> 将 mWakeEventFd 的可读事件注册到 epoll 监听列表。</li>
+</ol>
+<h3 id="nativepollonce-nativewake">阻塞与唤醒（nativePollOnce &amp; nativeWake）</h3>
+<p><strong>阻塞休眠（nativePollOnce）：</strong></p>
+<ul>
+<li>队列为空或队头未到时间时，Java 层传入超时时间 timeoutMillis（-1 表示无限期等待，&gt;0 表示精确等待到队头消息触发时间）。</li>
+<li>Native 层调用 <code>epoll_wait(mEpollFd, eventItems, EPOLL_MAX_EVENTS, timeoutMillis)</code>。此时内核挂起当前线程，彻底释放 CPU 资源，直到超时或监听的 fd 产生事件。</li>
+</ul>
+<p><strong>跨线程唤醒（nativeWake）：</strong></p>
+<ul>
+<li>当其他线程插入新消息且满足唤醒条件（needWake == true）时，调用 nativeWake()。</li>
+<li>Native 层向 mWakeEventFd 写入一个 8 字节整型数字（uint64_t inc = 1）。</li>
+<li>epoll_wait() 瞬间检测到 mWakeEventFd 可读，立即返回并清空计数器，主线程恢复执行。</li>
+</ul>
+<h2 id="filedescriptor">FileDescriptor 回调</h2>
+<p>除了 mWakeEventFd，Native Looper 还支持通过 addFd() 监听任意文件描述符（Java 层对应 MessageQueue.addOnFileDescriptorEventListener）。</p>
+<p>典型应用：Android 输入系统（InputDispatcher）正是通过向主线程 Looper 注册 InputChannel（本质是 Socket Pair 文件描述符），从而在屏幕被触摸时直接唤醒主线程分发事件。</p>
+<h2 id="_5">消息循环的退出</h2>
+<p>调用 Looper.quit() 或 Looper.quitSafely() 最终都会走到 MessageQueue.quit(boolean safe)，其核心逻辑是清理链表并唤醒线程退出循环。</p>
+<h3 id="_6">主线程保护</h3>
+<p>MessageQueue 构造时主线程传入 mQuitAllowed = false，若强行调用 quit 会直接抛出 <code>IllegalStateException("Main thread not allowed to quit.")</code>。</p>
+<h2 id="_7">两种退出的链表处理差异</h2>
+<ul>
+<li>quit()（safe = false）：调用 removeAllMessagesLocked()，无差别清空队列中的所有消息（无论是否到期），直接回收。</li>
+<li>quitSafely()（safe = true）：调用 removeAllFutureMessagesLocked()，以当前时间 now 为界，保留已经到期的消息（when &lt;= now）继续执行完，仅清空尚未到期的延迟消息（when &gt; now）。</li>
+</ul>
+<h3 id="_8">退出循环闭环</h3>
+<p>将标记位 mQuitting = true 并调用 nativeWake(mPtr) 唤醒处于 epoll_wait 的线程；MessageQueue.next() 检测到 mQuitting == true 且无到期消息后返回 null，外层 Looper.loop() 收到 false 随即跳出 for (;;) 死循环，线程自然结束。</p>
+<h2 id="_9">重大变更</h2>
+<p>在最新的 Android 17（API 37）中，Android 对沿用了近二十年的 android.os.MessageQueue 进行了史诗级重构，正式引入了名为 DeliQueue 的全新无锁（Lock-Free）实现，彻底摒弃了旧版中导致主线程与后台线程产生锁争用的全局 synchronized 监视器锁。</p>
+<p><strong>旧版痛点</strong>：MessageQueue 一直依赖单个全局对象锁（synchronized (this)）来同步多线程的入队（enqueueMessage）与主线程的出队（next）操作。当多个后台工作线程并发向主线程 Handler 投递任务时，极易引发严重的锁争用，导致主线程在读取消息渲染 UI 时被后台线程阻塞，进而造成界面卡顿（Jank）和掉帧。</p>
+<p><strong>无锁 MessageQueue（DeliQueue）核心原理</strong>：</p>
+<p>针对目标平台为 Android 17（targetSdk &gt;= 37） 的应用，系统默认启用新的无锁并发数据结构：</p>
+<ol>
+<li>入队无锁化（Treiber Stack）：多线程并发调用 sendMessage / post 插入消息时，不再加互斥锁，而是使用基于原子操作（CAS）的无锁栈（Treiber Stack）快速完成多线程并发入队。</li>
+<li>消费者单线程最小堆（Min-Heap）：主线程（消费者）在提取消息时，将无锁栈中的节点转移并维护在单线程本地的最小堆（Min-Heap）中（替代了原有的单向有序链表），按执行时间 when 高效调度。</li>
+<li>逻辑删除（Tombstoning）：在执行 removeMessages 等移除操作时，采用“墓碑标记（Tombstoning）”机制进行安全无锁标记，避免多线程并发修改指针的开销。</li>
+</ol>
+<p><strong>适配指南</strong>：</p>
+<p>由于内部数据结构从单链表彻底变为了无锁栈 + 最小堆，任何通过反射或 JNI 获取 MessageQueue 私有字段的代码都会失效。</p>
+<ul>
+<li>MessageQueue.mMessages 恒为 null：为了保持二进制兼容性，Android 17 保留了 mMessages 字段，但在无锁模式下无论队列中是否有待处理消息，该字段始终返回 null。依赖反射遍历 mMessages.next 的卡顿监控库、APM 工具或自定义调度器将无法再获取队列内容。</li>
+<li>使用官方标准 API 替代反射：在测试或监控场景中，应迁移至 Android 16 引入并在 Android 17 完善的公开 API TestLooperManager 来安全检查队列状态。</li>
+<li>调试开关：在开发调试阶段，可通过开发者选项或 ADB 命令 <code>adb am compat disable USE_NEW_MESSAGEQUEUE &lt;package-name&gt;</code> 临时关闭该特性以排查兼容性问题。</li>
+</ul>
+<hr />
+<p><em>参考</em>  </p>
+<p>frameworks/base/core/java/android/os/MessageQueue.java<br />
+frameworks/base/core/java/android/os/Looper.java<br />
+frameworks/base/core/java/android/os/Message.java<br />
+frameworks/base/core/java/android/os/Handler.java<br />
+frameworks/base/core/jni/android_os_MessageQueue.cpp<br />
+system/core/libutils/Looper.cpp<br />
+<a href="https://developer.android.google.cn/reference/android/os/MessageQueue">MessageQueue</a></p>
 
 
 

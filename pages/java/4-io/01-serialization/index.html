@@ -877,7 +877,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../2-concurrent/02-thread-pool/" class="md-nav__link">
+      <a href="../../2-concurrent/02-threadpool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -982,11 +982,74 @@
   
   
     <li class="md-nav__item">
-      <a href="../../2-concurrent/08-thread-local/" class="md-nav__link">
+      <a href="../../2-concurrent/07-aqs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AQS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2-concurrent/08-atomic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    原子类
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2-concurrent/10-threadlocal/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
     ThreadLocal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2-concurrent/09-wait-notify/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    wait/notify机制
   </span>
   
 
@@ -1049,11 +1112,32 @@
   
   
     <li class="md-nav__item">
+      <a href="../../3-collections/00-collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    集合框架
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../3-collections/01-collections/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Java的集合框架
+    常见集合
   </span>
   
 
@@ -1148,6 +1232,17 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    序列化
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1157,6 +1252,109 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#java" class="md-nav__link">
+    <span class="md-ellipsis">
+      Java 中的序列化机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Java 中的序列化机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serializable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Serializable 接口（标准原生序列化）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#externalizable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Externalizable 接口
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Java 原生序列化的痛点与主流替代方案
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android 中的序列化机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android 中的序列化机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcelable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parcelable 接口原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android 实战使用规范与选型
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、 核心机制对比总结
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2820,7 +3018,7 @@
         
   
   <span class="md-ellipsis">
-    事件机制
+    事件分发机制
   </span>
   
 
@@ -2841,7 +3039,7 @@
         
   
   <span class="md-ellipsis">
-    消息机制
+    消息循环机制
   </span>
   
 
@@ -2862,7 +3060,7 @@
         
   
   <span class="md-ellipsis">
-    异步
+    异步编程
   </span>
   
 
@@ -2884,27 +3082,6 @@
   
   <span class="md-ellipsis">
     数据库
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/1-basic/12-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Window
   </span>
   
 
@@ -2967,7 +3144,7 @@
         
   
   <span class="md-ellipsis">
-    Android虚拟机
+    虚拟机
   </span>
   
 
@@ -3416,7 +3593,7 @@
             
   
   <span class="md-ellipsis">
-    三方框架
+    三方库
   </span>
   
 
@@ -3426,7 +3603,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
-            三方框架
+            三方库
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3798,70 +3975,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/23-activity/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Activity 启动流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/31-window/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    窗口添加流程
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/33-render/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    渲染机制
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../android/5-framework/25-package/" class="md-nav__link">
+      <a href="../../../android/5-framework/13-package/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3882,7 +3996,91 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../android/5-framework/35-input/" class="md-nav__link">
+      <a href="../../../android/5-framework/22-activity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Activity
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/23-window/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    窗口机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/24-draw-layout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    绘制与布局
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/25-sufaceflinger-vsync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    渲染机制
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../android/5-framework/26-input/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -5601,6 +5799,98 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#java" class="md-nav__link">
+    <span class="md-ellipsis">
+      Java 中的序列化机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Java 中的序列化机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serializable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Serializable 接口（标准原生序列化）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#externalizable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Externalizable 接口
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Java 原生序列化的痛点与主流替代方案
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android 中的序列化机制
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Android 中的序列化机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parcelable" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parcelable 接口原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android 实战使用规范与选型
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、 核心机制对比总结
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5615,6 +5905,116 @@
 
 
 <h1 id="_1">序列化</h1>
+<p><strong>序列化（Serialization）</strong>是将内存中的对象状态转换为可存储或可传输的字节流（或特定数据结构）的过程。<br />
+<strong>反序列化（Deserialization）</strong>则是将字节流还原为内存中对象的逆向过程。</p>
+<p>在 Java 后端与 Android 移动端开发中，虽然底层目标一致，但由于运行环境（如移动端内存受限、跨进程通信 Binder 机制）的差异，两者演化出了截然不同的序列化方案。</p>
+<h2 id="java">Java 中的序列化机制</h2>
+<h3 id="serializable"><code>Serializable</code> 接口（标准原生序列化）</h3>
+<p><code>java.io.Serializable</code> 是 Java 提供的标记接口（无任何抽象方法），通过 <code>ObjectOutputStream</code> 和 <code>ObjectInputStream</code> 配合反射完成对象的读写。</p>
+<ul>
+<li><strong><code>serialVersionUID</code> 版本控制.</strong> 显式声明 <code>private static final long serialVersionUID = 1L;</code> 用于校验类版本一致性。若不显式声明，编译器会根据类结构（字段、方法签名等）自动生成哈希值；一旦类新增或修改字段，自动生成的 UID 就会改变，反序列化旧数据时将直接抛出 <code>InvalidClassException</code>。</li>
+<li><strong><code>transient</code> 与 <code>static</code> 关键字.</strong> 被 <code>transient</code>（瞬态）修饰的实例变量以及 <code>static</code> 修饰的类变量（属于类而非对象状态）均不会参与默认序列化。反序列化后，<code>transient</code> 字段将被赋予对应类型的默认值（如 <code>null</code>、<code>0</code>、<code>false</code>）。</li>
+<li>
+<p><strong>父类与引用成员要求</strong></p>
+<ul>
+<li>对象图中的所有非瞬态引用成员都必须实现 <code>Serializable</code>，否则运行时抛出 <code>NotSerializableException</code>。</li>
+<li>若子类实现 <code>Serializable</code> 而父类未实现，父类必须提供无参构造方法，否则反序列化初始化父类状态时会抛出 <code>InvalidClassException</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>自定义序列化钩子方法</strong> 开发者可在类中定义特定签名的 <code>private</code> 方法干预序列化流程：</p>
+<ul>
+<li><code>writeObject(ObjectOutputStream out)</code> / <code>readObject(ObjectInputStream in)</code>：自定义字段加密或选择性读写（如 <code>ArrayList</code> 仅序列化有效元素 <code>size</code> 而非整个预留数组）。</li>
+<li><code>writeReplace()</code> / <code>readResolve()</code>：在序列化前替换写入对象，或在反序列化后替换返回实例（常用于防止反序列化破坏<strong>单例模式</strong>）。</li>
+</ul>
+</li>
+<li><strong>Java 16+ <code>Record</code> 类的序列化改进</strong> 传统类反序列化通过反射直接绕过构造方法赋值，容易导致业务校验失效或反序列化安全漏洞；而实现了 <code>Serializable</code> 的 <code>Record</code> 类在反序列化时强制调用规范构造方法（Canonical Constructor），天然保证数据不变性与更高的安全性。</li>
+</ul>
+<h3 id="externalizable"><code>Externalizable</code> 接口</h3>
+<p><code>Externalizable</code> 继承自 <code>Serializable</code>，提供了完全手动控制的序列化机制。</p>
+<ul>
+<li><strong>核心方法</strong> 必须实现 <code>writeExternal(ObjectOutput out)</code> 和 <code>readExternal(ObjectInput in)</code>。</li>
+<li><strong>与 <code>Serializable</code> 的差异</strong> <code>Externalizable</code> 不会自动序列化任何字段（哪怕未加 <code>transient</code>），完全由开发者手动指定读写顺序；且反序列化时会先调用类的 <code>public</code> 无参构造方法创建实例，再执行 <code>readExternal</code> 填充数据。</li>
+</ul>
+<h3 id="java_1">Java 原生序列化的痛点与主流替代方案</h3>
+<p>Java 原生二进制序列化存在性能较低（大量反射与临时对象）、字节码体积庞大、无法跨语言、存在严重反序列化安全漏洞（如利用 gadget 链执行任意代码）等问题。现代开发通常按场景选用以下跨语言方案：</p>
+<ul>
+<li><strong>文本协议（可读性好）</strong> JSON（Jackson、Gson、Fastjson2），广泛用于 HTTP RESTful API 通信。</li>
+<li><strong>二进制协议（高性能、小体积）</strong> Protocol Buffers (Protobuf)、Hessian、Kryo、FlatBuffers，常用于微服务 RPC 框架（如 gRPC、Dubbo）与大数据传输。</li>
+</ul>
+<h2 id="android">Android 中的序列化机制</h2>
+<p>Android 早期受限于移动设备的 CPU 算力与内存空间，认为 Java 原生 <code>Serializable</code> 频繁使用反射会产生大量临时对象并触发频繁 GC，因此专门设计了高性能的 <code>Parcelable</code> 接口。</p>
+<h3 id="parcelable"><code>Parcelable</code> 接口原理</h3>
+<p><code>android.os.Parcelable</code> 是 Android 特有的序列化接口，其核心并非将数据转换为传统的磁盘字节流，而是将对象“打平（Flatten）”写入内存中的 <code>Parcel</code>（数据包裹容器）。</p>
+<ul>
+<li><strong>底层机制（Binder 共享内存）</strong> <code>Parcel</code> 底层由 C++ 实现（<code>Parcel.cpp</code>），在进程间通信（IPC）时直接依托 Android 的 Binder 驱动（通过 <code>mmap</code> 内存映射减少数据拷贝次数），在共享内存缓冲区中直接按顺序读写基本数据类型与引用。</li>
+<li><strong>核心组成结构</strong><ul>
+<li><code>writeToParcel(Parcel dest, int flags)</code>：将对象成员变量按顺序写入 <code>Parcel</code>。</li>
+<li><code>describeContents()</code>：内容描述接口，几乎所有情况返回 <code>0</code>（仅当对象包含文件描述符 <code>FileDescriptor</code> 时返回 <code>CONTENTS_FILE_DESCRIPTOR</code>）。</li>
+<li><code>CREATOR</code>（<code>Parcelable.Creator&lt;T&gt;</code> 静态常量）：提供 <code>createFromParcel(Parcel in)</code>（按写入时的<strong>严格相同顺序</strong>读取字段重构对象）和 <code>newArray(int size)</code>。</li>
+</ul>
+</li>
+<li><strong>现代 Kotlin 简化方案（<code>@Parcelize</code>）</strong> 手写 <code>Parcelable</code> 模板代码繁琐且字段顺序写错极易崩溃。现代 Android 开发统一使用 <code>kotlin-parcelize</code> 插件，只需在类上添加 <strong><code>@Parcelize</code></strong> 注解并实现 <code>Parcelable</code>，编译器即自动生成所有底层读写代码，零反射且零样板代码。</li>
+</ul>
+<h3 id="android_1">Android 实战使用规范与选型</h3>
+<ul>
+<li>
+<p><strong>内存中组件传递（首选 <code>Parcelable</code>）</strong> 在 <code>Activity</code>、<code>Fragment</code>、<code>Service</code> 之间通过 <code>Intent</code> 或 <code>Bundle</code> 传递数据，以及 AIDL 跨进程通信时，必须优先使用 <code>Parcelable</code>。</p>
+</li>
+<li>
+<p><strong>持久化存储或网络传输（禁止 <code>Parcelable</code>）</strong> <code>Parcelable</code> 的内存布局高度依赖当前 Android 系统版本的底层 C++ 实现，<strong>不具备向后兼容性</strong>；一旦系统升级，写入磁盘的 <code>Parcel</code> 数据可能无法解析。持久化到本地文件或网络传输应使用 <strong>JSON、Protobuf</strong> 或 <code>Serializable</code>。</p>
+</li>
+<li><strong>Android 13（API 33）安全升级</strong> 旧版 <code>intent.getParcelableExtra(name)</code> 和 <code>getSerializableExtra(name)</code> 因存在类型混淆漏洞已被废弃，API 33+ 强制要求传入目标 <code>Class</code> 类型参数（如 <code>getParcelableExtra(name, User::class.java)</code>）进行类型安全校验。</li>
+</ul>
+<h2 id="_2">三、 核心机制对比总结</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">Java <code>Serializable</code></th>
+<th style="text-align: left;">Java <code>Externalizable</code></th>
+<th style="text-align: left;">Android <code>Parcelable</code></th>
+<th style="text-align: left;">现代跨语言方案（JSON / Protobuf）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>底层实现原理</strong></td>
+<td style="text-align: left;">Java 反射机制自动递归解析对象图</td>
+<td style="text-align: left;">开发者手动控制字节流读写</td>
+<td style="text-align: left;">内存打平（Flatten），依托 C++ <code>Parcel</code> 与 Binder 机制</td>
+<td style="text-align: left;">基于 Schema 或文本格式解析序列化</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>运行性能与内存</strong></td>
+<td style="text-align: left;">较差（反射开销大、产生大量临时对象与 GC）</td>
+<td style="text-align: left;">较高（无反射自动扫描开销）</td>
+<td style="text-align: left;"><strong>极高</strong>（直接内存读写，零反射，极少临时对象）</td>
+<td style="text-align: left;">JSON 中等；Protobuf <strong>极高</strong>且体积最小</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>编码复杂度</strong></td>
+<td style="text-align: left;">极低（仅需实现空标记接口）</td>
+<td style="text-align: left;">较高（需手动实现读写与无参构造）</td>
+<td style="text-align: left;">Java 手写繁琐；Kotlin 配合 <strong><code>@Parcelize</code></strong> 极简</td>
+<td style="text-align: left;">需引入第三方库或编写 <code>.proto</code> 文件</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>版本兼容性</strong></td>
+<td style="text-align: left;">支持（通过 <code>serialVersionUID</code> 校验控制）</td>
+<td style="text-align: left;">支持（通过 <code>serialVersionUID</code> 控制）</td>
+<td style="text-align: left;"><strong>不支持</strong>（随 Android OS 底层变动，不可用于持久化）</td>
+<td style="text-align: left;">支持（Protobuf 字段编号天然兼容演进）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>核心适用场景</strong></td>
+<td style="text-align: left;">简单的本地对象持久化、非性能敏感传输</td>
+<td style="text-align: left;">需要精细裁剪字节流的 Java 持久化场景</td>
+<td style="text-align: left;"><strong>Android 内存组件传值（Intent/Bundle）与 AIDL IPC</strong></td>
+<td style="text-align: left;"><strong>网络接口通信、微服务 RPC、跨平台持久化</strong></td>
+</tr>
+</tbody>
+</table>
 
 
 
