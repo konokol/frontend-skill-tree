@@ -173,10 +173,12 @@ Activity 可以通过 `onCreate()` 或 `onRestoreInstanceState()` 恢复状态�
 #### 使用清单文件（`android:launchMode`
 
 - **`standard`（标准模式）**  
-   默认模式。每次启动均创建新的 Activity 实例，并压入发起启动的 Activity 所在任务栈的栈顶。使用 `ApplicationContext` 等非 Activity 的 `Context` 启动时，因为没有任务栈，必须添加 `FLAG_ACTIVITY_NEW_TASK`，否则会报错。
+   默认模式。每次启动均创建新的 Activity 实例，并压入发起启动的 Activity 所在任务栈的栈顶。使用 `ApplicationContext` 等非 Activity 的 `Context` 启动时，因为没有任务栈，必须添加 `FLAG_ACTIVITY_NEW_TASK`，否则会报错。  
+   默认的大部分场景都是这种模式。
 
 - **`singleTop`（栈顶复用模式）**  
    目标 Activity 已位于任务栈栈顶时，直接复用该实例并回调 `onNewIntent()`，生命周期依次执行 `onPause() -> onNewIntent() -> onResume()`。若目标不在栈顶，则与 `standard` 一样创建新实例。  
+   常见的功能性页面一般用这种模式，比如登录页、通知页，防止快速点击时打开两个。
 
 - **`singleTask`（栈内复用模式）**  
    系统先根据目标 Activity 的 `taskAffinity`（默认等于应用包名）查找对应任务栈：
@@ -184,12 +186,15 @@ Activity 可以通过 `onCreate()` 或 `onRestoreInstanceState()` 恢复状态�
       - 已存在匹配的任务栈：检查栈内是否已有目标 Activity。
         1. 若没有，则在该栈栈顶创建新实例。
         2. 若已有，则销毁它上方的所有 Activity（自带 `CLEAR_TOP` 效果），复用该实例并回调 `onNewIntent()`。
+   一般用作首页。
 
 - **`singleInstance`（单实例模式）**  
-   系统专门为该 Activity 创建新的任务栈，且栈中只能容纳这一个 Activity 实例，不允许其他 Activity 进入。后续启动均直接复用该实例并回调 `onNewIntent()`。
+   系统专门为该 Activity 创建新的任务栈，且栈中只能容纳这一个 Activity 实例，不允许其他 Activity 进入。后续启动均直接复用该实例并回调 `onNewIntent()`。  
+   一般用在系统级或跨应用共享页面，比如电话、闹钟等。
 
 - **`singleInstancePerTask`（Android 12 / API 31 新增）**  
-   该 Activity 只能作为任务栈根节点。实例不存在时，系统创建新任务栈并将其置于栈底。与 `singleInstance` 不同，它允许普通 Activity 继续压入同一个任务栈。配合 `FLAG_ACTIVITY_MULTIPLE_TASK` 时，可在多个任务栈中分别创建实例，但每个栈最多一个且必须位于栈底。
+   该 Activity 只能作为任务栈根节点。实例不存在时，系统创建新任务栈并将其置于栈底。与 `singleInstance` 不同，它允许普通 Activity 继续压入同一个任务栈。配合 `FLAG_ACTIVITY_MULTIPLE_TASK` 时，可在多个任务栈中分别创建实例，但每个栈最多一个且必须位于栈底。  
+   主要适用于大屏设备（如平板、折叠屏）的多窗口并行任务场景，比如独立的小程序页面，一个小程序一个任务栈。
 
 #### 使用 Intent 标记（`Intent.addFlags`）
 

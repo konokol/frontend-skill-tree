@@ -44,20 +44,27 @@ service.submit(() -> { ... });
 
 ### 各参数意义
 
-- corePoolSize  
-  向线程池中提交一个线程时，如果线程池中已有线程的数小于corePoolSize，即使存在空闲的线程，也会创建新的线程，创建新的线程使用的是threadFactory.newThread()来创建。如果线程数已经超过corePoolSize，看是否有空闲的线程，存在空闲的线程，则用空闲线程执行任务，如果没有，则根据maximumPoolSize来决定是否创建线程。
-- maximumPoolSize
-  提交任务时，如果线程池中线程数量超过corePoolSize，且没有空闲的线程，检查线程数量是否超过了maximumPoolSize，超过了则会执行拒绝策略，交由handle处理，没超过最大线程数，将线程放入等待队列。如workQueue为无界队列，这个参数会被忽略。
-- workQueue
-  等待队列，工作线程超过corePoolSize后，会被放入等待队列。
-- threadFactory
-  创建线程的工厂方法，可以指定线程的分组，线程优先级，线程名等。
-- rejectedExecutionHandler  
-  提交的线程数量超过了最大线程数，交给rejectedExecutionHandler处理，参数包括Runnable和executor。JDK中默认内置了4种处理策略：  
-    1. ThreadPoolExecutor.AbortPolicy，拒绝执行任务，并抛出RejectedExecutionException异常；
-    2. ThreadPoolExecutor.DiscardPolicy，丢弃任务，什么也不做；
-    3. ThreadPoolExecutor.DiscardOldestPolicy，丢弃排队最久的任务，重试执行，如果线程池已经关闭，直接丢弃任务；
-    4. ThreadPoolExecutor.CallerRunsPolicy，由调用者所在的线程执行该任务，如果线程池已经关闭了，直接丢弃任务；
+- corePoolSize（核心线程数）  
+  向线程池提交一个任务（Runnable / Callable）时，如果当前池中运行的线程数小于 corePoolSize，即使存在空闲的核心线程，也会直接创建新的核心线程（通过 threadFactory.newThread() 创建）来执行该任务。当线程数达到 corePoolSize 后，后续新提交的任务会进入 workQueue 排队（核心线程默认会一直存活，除非设置了 allowCoreThreadTimeOut(true)）。
+
+- workQueue（阻塞等待队列）  
+  当池中线程数已经达到 corePoolSize 时，新提交的任务不会直接创建非核心线程，而是优先放入 workQueue 等待。池中空闲的工作线程会主动循环从该队列中拉取（take / poll）任务执行。
+
+- maximumPoolSize（最大线程数）  
+  只有当池中线程数已达到 corePoolSize，并且 workQueue 已经放满（入队失败）时，线程池才会检查当前总线程数是否小于 maximumPoolSize：若小于，则创建新的非核心线程来立即执行当前新提交的任务；若已达到 maximumPoolSize，则触发拒绝策略。（注：如果 workQueue 使用的是无界队列，队列永远不会满，此参数将彻底失效。）
+
+- keepAliveTime 与 unit（非核心线程空闲存活时间及单位）  
+  当池中总线程数超过 corePoolSize 时，多出来的非核心线程在空闲时间超过 keepAliveTime（时间单位由 unit 指定，如 TimeUnit.SECONDS）后会被自动销毁回收，直到线程数收缩回 corePoolSize。
+
+- threadFactory（线程工厂）  
+  用于创建新线程的工厂接口，可以统一自定义线程名称（极利于线上排查 CPU 飙高或死锁堆栈）、线程组、守护线程属性（daemon）以及线程优先级等。
+
+- rejectedExecutionHandler（拒绝策略）  
+  当工作队列已满且池中总线程数已达到 maximumPoolSize（或者线程池已处于 SHUTDOWN 等非运行状态）时，新提交的任务会交给 RejectedExecutionHandler 处理（回调参数为当前被拒的 Runnable r 和 ThreadPoolExecutor executor）。JDK 默认内置了 4 种策略：  
+    1. ThreadPoolExecutor.AbortPolicy（默认策略）：直接拒绝执行任务，并抛出 RejectedExecutionException 运行时异常；
+    2. ThreadPoolExecutor.DiscardPolicy：静默丢弃当前新提交的任务，不抛出任何异常；
+    3. ThreadPoolExecutor.DiscardOldestPolicy：丢弃 workQueue 队头排队最久的未执行任务，然后重新尝试提交当前任务（若线程池已关闭，则直接丢弃）；
+    4. ThreadPoolExecutor.CallerRunsPolicy：由提交任务的调用者所在线程（如 main 线程）同步执行该任务（起到负反馈限流降级作用；若线程池已关闭，则直接丢弃任务）。
 
 ## JDK常用的线程池
 

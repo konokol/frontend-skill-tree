@@ -133,6 +133,7 @@ nav:
     - 进程保活: pages/android/2-performance/21-keep-alive.md
   - 架构:
     - Jetpack: pages/android/3-arch/0-jetpack.md
+    - 架构: pages/android/3-arch/09-arch.md
     - 组件化: pages/android/3-arch/10-componentization.md
     - 插件化: pages/android/3-arch/11-plugins.md
   - 三方库:
@@ -145,6 +146,8 @@ nav:
     - OkHttp: pages/android/4-thirdpart/06-okhttp.md
     - Retrofit: pages/android/4-thirdpart/07-retrofit.md
     - RxJava: pages/android/4-thirdpart/08-rxjava.md
+    - matricx: pages/android/4-thirdpart/09-matricx.md
+    - MMKV: pages/android/4-thirdpart/10-mmkv.md
   - Framework:
     - 源码阅读: pages/android/5-framework/00-source-code.md
     - JNI: pages/android/5-framework/01-jni.md

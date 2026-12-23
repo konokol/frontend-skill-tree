@@ -72,10 +72,26 @@ JVM中的线程分为守护线程和用户线程。当进程中不存在任何�
 
 **1、T1、T2、T3三个线程，如何让线程串行执行?**
 
+⭐⭐⭐⭐⭐ 性能优秀（低 CPU、低唤醒开销，推荐）
+
+- CountDownLatch，设置 2 个锁表示 t2 和 t3 等待的线程数，按顺序执行完之调用 countDown；
+- Semaphore，创建两个许可为 0 的信号量，t2和t3 执行前先 acquire()，t1和t2执行完之后，调用下一个线程等待条件的 release()；
+- ReentrantLock + Condition，一个 lock，多 condition 分别代表每个线程执行完，依次记录等待关系，精确唤醒；
 - 单线程池，Executors.newSingleThreadExecutor()；
-- Android 特有，HandlerThread.getThreadExecutor().execute(runnable)；
-- Thread.join()，join 之后等待对应线程执行完之后才继续；
+
+⭐⭐⭐⭐ 性能良好（可用，少量额外开销或需要理解语义）
+
+- synchronized + wait()/notifyAll()，用一个 state 字段表示当前已经执行的阶段，把方法整体放在锁种，批次唤醒；
+- synchronized + 两个lock，用 state 标记状态，线程执行前获取锁并通过 wait() 自旋等待，结束后获取下一个线程的锁更新状态；
+- BlockingQueue，创建容量为 1 的阻塞队列，t2和t3执行调用take()等待，t1和t2执行完之后，调用下一个线程队列的 offer() 放一个元素；
+- CompletableFuture，两个变量标记每个线程是否结束，complete()标记结束，join()表示等待；
 - CompletableFuture.runAsync(t1).thenRun(t2).thenRun(t3).join()；
-- CountDownLatch，设置 2 个锁表示 t2 和 t3 等待的线程数，按顺序执行完之调用 countDown
-- ReentrantLock + Condition，一个 lock，多 condition
-- Semaphore，创建两个初始许可为 0 的信号量，执行完毕之后，串行调用 release
+- CyclicBarrier，两个变量，构造函数传 2，t1和t2共享一个，t2和t3共享一个，方法调用前后都await()；
+- Thread.join()，join 之后等待对应线程执行完之后才继续；
+- Android 特有，HandlerThread.getThreadExecutor().execute(runnable)；
+
+⭐⭐ 性能较差（自旋空转，CPU 占用高，不推荐生产使用）
+
+- volatile + 自旋，用 state 记录执行的状态，如果状态不对，在循环等待状态，并调用 Thread.yield() 释放当前 CPU 的控制权；
+- AtomicBoolean，两个变量标记线程是否结束，不满足条件调用 Thread.yield() 释放当前 CPU 的控制权，执行结束调用 set()更改状态；
+- AtomicInteger，一个变量记录线程执行状态，不满足条件调用 Thread.yield() 释放当前 CPU 的控制权，执行结束调用 compareAndSet()/incrementAndGet()更改状态；
