@@ -115,12 +115,8 @@ Android官网上并没定义后台Service的概念，这里的后台Service是�
 
     AIDL文件中定义接口，客户端访问Service时，拷贝.aidl文件，获取到Stub接口之后，可以调用到Service的方法。一般来说同一个应用中不建议使用AIDL，只有不同APP之间跨进程通信时才需要用到。
 
-   
-
-
 ![已启动且允许绑定的服务的生命周期](../../../img/service_binding_tree_lifecycle.png)
 
 ### IntentService
 
-&#8195;&#8195;Service在onStartCommand中，仍然是在主线程中，IntentService在onCreate方法中实例化了一个HandlerThread，在onStartCommand中通过Handler把消息post到子线程上，提供一个onHandleIntent()的抽象方法，在onHandleIntent中，实际是在子线程中处理，可以进行耗时操作，之后onHandleIntent执行完调用stopSelf()结束自己。
-
+Service在onStartCommand中，仍然是在主线程中，IntentService在onCreate方法中实例化了一个HandlerThread，在onStartCommand中通过Handler把消息post到子线程上，提供一个onHandleIntent()的抽象方法，在onHandleIntent中，实际是在子线程中处理，可以进行耗时操作，之后onHandleIntent执行完调用stopSelf()结束自己。

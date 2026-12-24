@@ -6,7 +6,7 @@ BroadCastReceiver是Android四大组件之一，主要用于接收系统或者ap
 
 接受广播的方式有两种
 
-- **清单文件注册**    
+- **清单文件注册**
 
 在Manifest文件中声明广播，注册intent-filter.
 
@@ -19,6 +19,7 @@ BroadCastReceiver是Android四大组件之一，主要用于接收系统或者ap
 ```
 
 实现BroadcastReceiver，在onReceive中处理收到的广播。
+
 ```java
 public class MyBroadcastReceiver extends BroadcastReceiver {
     @Override
@@ -52,17 +53,17 @@ ContextCompat.unregisterReceiver(context);
 
 ## 发送广播
 
-- **常规广播**   
+- **常规广播**
 context.sendBroadCastReceiver(Intent)，会向所有的接收器发送广播，顺序不固定。如果接收器跨进程了，也能收到广播。优点是效率高，缺点是接收器只能被动接受广播，无法阻止发送者发送。
 
-- **有序广播**      
+- **有序广播**
 context.sendOrderedBroadcast(Intent, String)，按顺序向接收者发送广播，顺序按接收者注册的的intent-filter的`android:priority`确定。接收器可以在收到广播后继续处理将广播往下发，也可以中断广播。
 
-- **黏性广播**    
+- **黏性广播**
 context.sendStickyBroadcast(Intent)，黏性广播是指在发送之后，即使接收器后没有注册，也能在注册之后收到广播。接受黏性关闭需要权限`android.permission.BROADCAST_STICKY`。由于存在安全问题，黏性广播已经被废弃了。
 
-- **本地广播**    
-LocalBroadcastManager.getInstance(Context).sendBroadCastReceiver(Intent)，LocalBroadcastManager是support包中提供的一个工具方法，其发送的广播只能在当前进程内接受，安全性更高。底层实现是一个Handler在接受消息，并对不同类型消息进行分发。
+- **本地广播**
+LocalBroadcastManager.getInstance(Context).sendBroadCastReceiver(Intent)，LocalBroadcastManager是support、androidx包中提供的一个工具方法，其发送的广播只能在当前进程内接受，安全性更高。底层实现是一个Handler在接受消息，并对不同类型消息进行分发。
 
 ## API行为变更
 
@@ -77,14 +78,13 @@ LocalBroadcastManager.getInstance(Context).sendBroadCastReceiver(Intent)，Local
 
 ## 实现原理
 
-**注册**
+**注册**  
 
-注册广播时，通过Binder通信调用到AMS.registerReceiverWithFeature中，将调用者信息保存起来，AMS中保存这些信息是通过一个HashMap<IBinder, ReceiverList>.
+注册广播时，通过Binder通信调用到AMS.registerReceiverWithFeature中，将调用者信息保存起来，AMS中保存这些信息是通过一个`HashMap<IBinder, ReceiverList>`.
 
-**发送**
+**发送**  
 
 发送广播时通过两个队列，mParallelBroadcasts和mOrderedBroadcasts，分别分发无序广播和有序广播。
-
 
 ## 最佳实践
 
@@ -94,8 +94,9 @@ LocalBroadcastManager.getInstance(Context).sendBroadCastReceiver(Intent)，Local
 - 广播操作的命名空间是全局性的，需要指定好命名空间，防止因为重名，导致其他应用接受到广播。
 - 广播中不要发送隐私信息，容易被其他应用接受到，可以在发送广播时指定权限。
 
-*参考*
+---
+*参考*  
 
-1. [Android Developer 广播概览 ](https://developer.android.com/develop/background-work/background-tasks/broadcasts?hl=zh-cn#changes-system-broadcasts)  
+1. [Android Developer 广播概览](https://developer.android.com/develop/background-work/background-tasks/broadcasts?hl=zh-cn#changes-system-broadcasts)  
 2. [理解四大组件Broadcast 发送与接收流程(基于Android10)](https://juejin.cn/post/7123570621346217992)  
 3. [一文彻底搞懂Android广播的所有知识--四大组件系统](https://juejin.cn/post/7456448405100478515)  

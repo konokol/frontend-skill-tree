@@ -22,7 +22,9 @@
 
 ### 工作机制
 
-当开发者调用 `view.requestLayout()` 时，请求会顺着 `mParent` 一路向上冒泡，最终抵达顶级父容器 `ViewRootImpl`：
+ActivityThread 在执行完 onResume() 后，调用 WindowManagerImpl.addView() -> WindowManagerGlobal.addView() -> new ViewRootImpl() -> ViewRootImpl.setView(decorView) -> ViewRootImpl.requestLayout()。。
+
+或者当开发者主动调用 `view.requestLayout()` 时，请求会顺着 `mParent` 一路向上冒泡，最终抵达顶级父容器 `ViewRootImpl`：
 
 <details>
 <summary>ViewRootImpl.java</summary>
@@ -112,6 +114,32 @@ void scheduleTraversals() {
    - 再处理 `ANIMATION`（更新当前帧的动画属性）；
    - 最后执行 `TRAVERSAL`（调用 `ViewRootImpl.doTraversal()`，即最开始通过 postVsyncCallback注册的回调）。
 4. `ViewRootImpl.doTraversal()` 执行的第一件事就是 **`mHandler.getLooper().getQueue().removeSyncBarrier(mTraversalBarrier)`** 撤销同步屏障，紧接着正式进入 **`performTraversals()`**。
+
+**performTraversals() 触发绘制流程：**
+
+1. 首次绘制，通过 DecorView 触发 Activity 和 View 的 onAttachToWindow() 回调
+2. relayoutWindow()，跨进程向 WMS 拿到尺寸和 Surface 画布
+3. performMeasure()，触发测量
+4. performLayout()，触发布局
+5. performDraw()，开始绘制
+6. 通知 WMS 首帧写入 BufferQueue，WMS 收到后通知 SurfaceFlinger 开始合成
+
+```text
+ViewRootImpl.performTraversals()     // 首次执行遍历！（核心触发点）
+    ├─> 【1】 if (mFirst) --> host.dispatchAttachedToWindow(mAttachInfo, 0)  // host 即 DecorView
+    │         ├─> 1. DecorView.onAttachedToWindow()
+    │         │         └─> mWindow.getCallback().onAttachedToWindow()
+    │         │               └─> 【触发 Activity.onAttachedToWindow()】
+    │         └─> 2. 递归遍历所有子 View：
+    │                   └─> child.dispatchAttachedToWindow()
+    │                         └─> 【触发每个 View.onAttachedToWindow()】
+    │                         └─> 执行之前暂存在 View.post() 里的 Runnable 任务！
+    ├─> 【2】 relayoutWindow()         // 跨进程向 WMS 拿到尺寸与 Surface 画布
+    ├─> 【3】 performMeasure()         // 开始第一次测量（此时 getWidth() 依然为 0，测量完才有值）
+    ├─> 【4】 performLayout()          // 开始第一次布局
+    ├─> 【5】 performDraw()            // 开始第一次绘制
+    └─> 【6】 if (mFirst) -> IWindowSession.finishDrawing() // 通知 WMS 首帧已写入 BufferQueue，WMS 指示 SurfaceFlinger 合成显示
+```
 
 ## 测量阶段
 

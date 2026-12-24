@@ -19,6 +19,10 @@ WMS 之所以能把状态栏放在最上面、应用页面放在中间、壁纸�
 
 在 `WindowManager.LayoutParams` 中定义了一系列的常量值来规定 Window 的层级，这些层级把 Window 分成三类：
 
+- 应用窗口（Application windows ）
+- 子窗口（Sub-window）
+- 系统窗口（System windows）
+
 ### 应用窗口
 
 应用窗口（Application windows ）是顶级的窗口，type 取值 1~99。
@@ -35,7 +39,7 @@ WMS 之所以能把状态栏放在最上面、应用页面放在中间、壁纸�
 - 不能独立存在，必须依附于某个父窗口（如 PopupWindow、ContextMenu、SurfaceView）。
 - token 必须是父窗口的 IWindow Binder 对象。
 
-PopupWindow、SurfaceView、Spinner组件的下拉菜单都是子窗口。
+PopupWindow、Dialog、SurfaceView、Spinner组件的下拉菜单都是子窗口。
 
 ### 系统窗口
 
@@ -85,6 +89,7 @@ WindowToken 有两个作用：
 在 `ActivityThread.performLaunchActivity` 中，App 进程通过 `Instrumentation` 反射创建 Activity 实例，并执行 `Activity.attach` 完成基础环境绑定。
 
 **实例化 PhoneWindow**：`Activity.attach` 内部直接 `new PhoneWindow(this)`，作为窗口抽象的基类。
+
 **实例化 WindowManagerImpl**：紧接着调用了 `Window.setWindowManager()`，内部通过 `WindowManagerImpl.createLocalWindowManager(this)` 在本地创建一个绑定了当前 PhoneWindow（作为 mParentWindow）的 WindowManagerImpl 实例。
 
 ```text
@@ -123,7 +128,7 @@ ActivityThread.handleLaunchActivity()
 
 **预约首帧绘制**：调用 `ViewRootImpl.requestLayout()` -> `scheduleTraversals()`，向 Choreographer 注册 VSYNC 回调，准备在收到下一次 VSYNC 信号后执行 performTraversals()（measure / layout / draw）完成首帧上屏。
 
-**向 WMS 跨进程注册**：通过 IWindowSession.addToDisplayAsUser() 跨进程调用 system_server 中的 WMS.addWindow()，校验权限与 WindowToken 后创建服务端对应的 WindowState，并建立 WMS 反向回调 App（IWindow）的双向 Binder 通道。
+**向 WMS 跨进程注册**：通过 `IWindowSession.addToDisplayAsUser()` 跨进程调用 system_server 中的 WMS.addWindow()，校验权限与 WindowToken 后创建服务端对应的 WindowState，并建立 WMS 反向回调 App（IWindow）的双向 Binder 通道。
 
 ```text
 ActivityThread.handleResumeActivity()
@@ -137,14 +142,15 @@ ActivityThread.handleResumeActivity()
                     │     └─> scheduleTraversals() // 向 Choreographer 注册 VSYNC 回调，等待触发 performTraversals()
                     └─> IWindowSession.addToDisplayAsUser(mWindow, ...) // 跨进程调用 system_server
                           └─> WMS.addWindow(session, client(IWindow), attrs, ...)
-                                ├─> checkAddPermission() // 校验系统窗口权限（如 SYSTEM_ALERT_WINDOW）
-                                ├─> findWindowToken()    // 校验 WindowToken 合法性（不合法直接抛出 BadTokenException）
-                                ├─> new WindowState()    // 创建服务端对应的 WindowState 实体
-                                ├─> token.addWindow(win) // 将 WindowState 挂载到 WindowToken（WindowContainer 树）下
-                                └─> win.attach()         // 绑定 Session，建立 WMS 反向回调 App (IWindow) 的通道
+                                ├─> checkAddPermission()   // 校验系统窗口权限（如 SYSTEM_ALERT_WINDOW）
+                                ├─> findWindowToken()      // 校验 WindowToken 合法性（不合法直接抛出 BadTokenException）
+                                ├─> new WindowState()      // 创建服务端对应的 WindowState 实体
+                                ├─> token.addWindow(win)   // 将 WindowState 挂载到 WindowToken（WindowContainer 树）下
+                                ├─> win.openInputChannel() //（向 InputManagerService 注册触摸接收管道）
+                                └─> win.attach()           // 绑定 Session，建立 WMS 反向回调 App (IWindow) 的通道
 ```
 
-Window 窗口添加、ViewRootImpl 绘制、RenderThread 硬件加速与 SurfaceFlinger 合成
+WMS 中，完成 权限校验、Token 归属查找、服务端状态建模、挂载窗口树与注册输入通道 五件大事。
 
 ## 常见问题解答
 

@@ -96,26 +96,28 @@ Fragment的状态保存同Activity一样，在onSavedInstanceState和onRestoreIn
 
 ## 通信
 
-- Fragment与Fragment
-   1、通过共同的Activity桥接
-   2、直接用EventBus之类的事件订阅来通信
-   3、官网推荐用ViewModel来实现通信，多个Fragment可以共享一个ViewModule  
-   4、通过fragmentManager的ResultApi，用观察者模式实现
-   ![同级Fragment之间的通信](../../../img/fragment-a-to-b.png)
+**Fragment与Fragment：**
 
-- Activity与Fragment
-  Activity通过`fragment.setArgument(Bundle)`向Fragment传递参数，拿到Fragment对象，直接调用fragment方法。
-  Fragment通过`getContext()`获取到宿主Activity，通过回调的方式调用Activity中的方法。
+1、通过共同的Activity桥接；  
+2、直接用EventBus之类的事件订阅来通信；  
+3、官网推荐用ViewModel来实现通信，多个Fragment可以共享一个ViewModule；  
+4、通过fragmentManager的ResultApi，用观察者模式实现；  
+5、通过jetpack提供的safeargs插件，在xml中配置，在代码中调用；
+
+![同级Fragment之间的通信](../../../img/fragment-a-to-b.png)
+
+**Activity与Fragment：**
+
+1、Activity通过`fragment.setArgument(Bundle)`向Fragment传递参数，拿到Fragment对象，直接调用fragment方法。
+2、Fragment通过`getContext()`获取到宿主Activity，通过回调的方式调用Activity中的方法。
 
 ## Fragment事务的工作原理
 
 1. 通过FragmentManager.beganTransaction开启事务，即FragmentTransaction，FragmentTransaction是一个抽象类，它的实现类通常是BackStackRecord。
-
-2. FragmentTransaction中以ArrayList<Op>的形式维护了一系列的操作队列，执行add/remove等方法时，都会创建一个新的Op对象。  
-
-3. 当执行FragmentTransaction的commit()方法时，将FragmentTransaction对象放入到FragmentManager的mPendingActions队列中，异步执行。如果使用的是commitNow()相关的方法，会立即执行。
-
-4. 在FragmentManager中经过一系列的状态校验后，会调用到moveState方法，在其中进行Fragment的状态流转，并执行生命周期方法。
+2. FragmentTransaction中以 `ArrayList<Op>` 的形式维护了一系列的操作队列，执行add/remove等方法时，都会创建一个新的Op对象，并加入队列中。  
+3. 当执行FragmentTransaction的commit()方法时，`FragmentManager.enqueueAction(action,allowStateLoss)`将FragmentTransaction对象放入到的mPendingActions队列中，异步执行。如果使用的是commitNow()相关的方法，会立即执行。
+4. `FragmentManager.enqueueAction(action,allowStateLoss)` 中进行了状态的校验，可能会抛出IllegalStateException，如果通过commitAllowingStateLoss()提交则不会校验，
+5. 在FragmentManager中经过一系列的状态校验后，会调用到moveState方法，在其中进行Fragment的状态流转，并执行生命周期方法。
     Fragment的状态有8个:
      - INITIALIZING = -1;          // Not yet attached.
      - ATTACHED = 0;               // Attached to the host.
