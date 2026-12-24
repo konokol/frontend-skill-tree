@@ -1,4 +1,4 @@
-# SurfaceFlinger 与 VSync
+# 渲染
 
 在 `RenderThread` 驱动 GPU 完成光栅化、调用 `queueBuffer()` 提交画布之后，画面需要跨越进程边界，与状态栏、导航栏、壁纸等其他系统窗口按层级叠加合成，最终点亮屏幕物理像素。
 
@@ -10,28 +10,28 @@
 
 ### 核心对象
 
-```text
-【App 进程】                          【SystemServer (WMS)】            【SurfaceFlinger 进程】
-ViewRootImpl
-  ├─> mSurfaceControl (Java/Native) ──(Binder)──> WindowStateAnimator ──(Binder)──> Layer (图层对象)
-  └─> mSurface ──> BLASTBufferQueue (Producer) ─────────(共享 GraphicBuffer fd)──────> Layer::mBufferInfo (Consumer)
-```
+![跨进程句柄映射与缓冲流转](../../../img/framework-sufaceflinger.jpg)
 
-- **`SurfaceControl`（控制面句柄）**：持有 SurfaceFlinger 中对应 `Layer` 的 Binder 引用（`IBinder mHandle`??）。应用或 WMS 调整窗口的位置（Position）、大小（Crop）、层级（Z-Order）、透明度（Alpha）、圆角与阴影等几何属性，全部通过 `SurfaceControl.Transaction` 修改 `Layer` 状态。
-- **`Surface`（数据面句柄）**：封装了指向缓冲队列生产者端（`IGraphicBufferProducer`）的引用。`RenderThread` 通过 `Surface` 不断申请和提交包含像素数据的 `GraphicBuffer`。
-- **`Layer`（合成基本单元）**：`SurfaceFlinger` 中的核心对象（现代架构统一为 `BufferStateLayer` 演进体系）。每个可见窗口（如 App 主窗口、`SurfaceView`、状态栏、输入法、系统弹窗）在 `SurfaceFlinger` 中都对应一个独立的 `Layer`。
+- **App 进程 `Surface`（数据面句柄）**：持有 IGraphicBufferProducer（生产者代理）。`RenderThread` 通过 `Surface` 不断申请和提交包含像素数据的 `GraphicBuffer`。
+- **App/system_server 进程 `SurfaceControl`（控制面句柄）**：持有 SurfaceFlinger 中对应 `Layer` 的 Binder 引用（`IBinder mHandle`??）。应用或 WMS 调整窗口的位置（Position）、大小（Crop）、层级（Z-Order）、透明度（Alpha）、圆角与阴影等几何属性，全部通过 `SurfaceControl.Transaction` 修改 `Layer` 状态。
+- **SurfaceFlinger 进程 `Layer`（合成基本单元）**：`SurfaceFlinger` 中的核心对象（现代架构统一为 `BufferStateLayer` 演进体系）。每个可见窗口（如 App 主窗口、`SurfaceView`、状态栏、输入法、系统弹窗）在 `SurfaceFlinger` 中都对应一个独立的 `Layer`。
 
-### 零拷贝共享内存
+### 数据同步机制
 
-**`GraphicBuffer` 与 `Gralloc`**：`GraphicBuffer` 本质是一块由底层硬件抽象层 `Gralloc`（Graphics Memory Allocator） 分配的 DMA-BUF / ION 共享物理内存。同一块物理显存会同时映射到应用进程（CPU/GPU 可写）与 `SurfaceFlinger` / 显示控制器（GPU/DPU 可读）的虚拟地址空间中，跨进程传递的仅仅是一个轻量级的文件描述符（`fd`）句柄，彻底避免动辄几十 MB 的像素内存拷贝（Zero-Copy）。
+高分辨率屏幕（如 2K 120Hz）单帧 RGBA8888 像素数据高达 1440 × 3200 × 4 Bytes ≈ 18.4 MB，每秒吞吐量超过 2.2 GB，因此绝对不能走 Binder 内存拷贝。使用的是 GraphicBuffer 零拷贝与 SyncFence 硬件异步同步。
 
-### 16KB 内存页底层影响
+**Gralloc HAL 与 DMA-BUF 零拷贝**：
 
-**16KB 内存页大小（Page Size）对图形缓冲的底层增益**：在 Android 15/16+ 全面支持的 16KB 内存页环境下，单块高分辨率（如 2K/120Hz）`GraphicBuffer` 往往占用 10MB~15MB 连续/离散物理显存。内存页从 4KB 升级至 16KB 后，单块 Buffer 所需的页表项（PTE）数量直接减少为原来的 1/4，显著降低了 GPU 与显示控制器（DPU）在跨进程映射和扫描大块显存时的 TLB 缓存未命中（TLB Miss） 率与缺页中断（Page Fault）开销，直接提升了高刷大屏设备的帧率稳定性。
+- 底层通过硬件抽象层 Gralloc（Graphics Memory Allocator） 在内核态直接分配一块支持 DMA-BUF 的连续物理内存页（GraphicBuffer）。
+- App 进程、GPU 硬件、以及 SurfaceFlinger 进程仅通过 Binder 传递轻量级的文件描述符（File Descriptor, FD），分别将该物理内存映射到各自的虚拟地址空间，实现真正的跨进程零拷贝。
+- 现代底层增益（16KB Page Size）：在 Android 15/16+ 支持 16KB 内存页的设备上，Gralloc 分配大块 GraphicBuffer 时所需管理的页表项（PTE）数量减少为原来的 1/4，显著降低了 GPU 与显示控制器跨进程访问显存时的 TLB 缓存未命中（TLB Miss） 与缺页中断（Page Fault）开销。
 
-### 无锁异步硬件同步 `SyncFence`
+**SyncFence（硬件同步栅栏）异步流水线**：
 
-**无锁异步硬件同步（`SyncFence`）**：在渲染管线中，CPU（`RenderThread`）、GPU（图形渲染管线）和 DPU（屏幕显示控制器）是三个完全异步工作的硬件单元。Android 引入内核级的 `SyncFence`（基于 Linux `dma_fence`） 实现零 CPU 阻塞的硬件接力：
+- 当 App 的 RenderThread 调用 queueBuffer() 提交画布时，GPU 往往才刚刚接收完渲染指令，像素光栅化尚未真正执行完毕。
+- 如果让 CPU 死等 GPU 画完再提交，流水线性能将暴跌。因此，系统在提交 GraphicBuffer 时会附带一个内核态同步原语——AcquireFence。
+- SurfaceFlinger 与底层显示控制器（DPU）拿到缓冲区后，无需在 CPU 侧阻塞等待，直接提前编排合成指令并下发给硬件；硬件内部会自动监听 AcquireFence 信号，直到 GPU 彻底写完最后一个像素并触发 Fence 信号后，显示硬件才开始真正读取像素。
+- 同理，当显示硬件扫描输出完毕、释放该缓冲区回队列时，会附带一个 ReleaseFence，确保 App 下次 dequeueBuffer 复用该画布时，不会覆盖屏幕正在扫描的旧画面。
 
 ```text
 时刻 T1: RenderThread 向 GPU 提交渲染指令，立刻返回（不等 GPU 画完！）
@@ -70,66 +70,78 @@ SurfaceFlinger (Consumer)
 
 ### `SurfaceFlinger` 核心合成主循环
 
-当 `VSYNC-sf` 脉冲到达 `SurfaceFlinger` 主线程时，会触发核心调度方法 `SurfaceFlinger::onMessageInvalidate()` / `composite()`，整个合成管线严格分为 **五大阶段**：
+当 `VSYNC-sf` 脉冲到达 `SurfaceFlinger` 主线程时，会触发核心调度方法 `SurfaceFlinger::onMessageInvalidate()` / `composite()`，整个合成管线严格分为五大阶段：
+
+1. 事务提交与新帧锁存：应用图层几何变更，取出队列最新 GraphicBuffer；若 AcquireFence 未就绪（GPU 没画完）则直接跳过本帧，绝不阻塞主循环。
+2. 可见区域与遮挡剔除（Rebuild Layer Stacks）：按 Z-Order 计算各层屏幕可见区域，直接剔除被上层不透明窗口完全遮挡的底层图层以节省算力。
+3. HWC 硬件能力裁决（HWC Validate）：将可见图层发给底层芯片 HWC 评估，决定哪些走 DPU 硬件叠加（DEVICE），哪些超出能力降级给 GPU（CLIENT）。
+4. GPU 兜底离屏合成（Client Composition）：仅当存在 CLIENT 降级图层时按需触发，调用 GPU（RenderEngine）将它们预先合成为一张整屏 ClientTargetBuffer。
+5. 打包送显与旧帧回收（Present & Post）：调用 presentDisplay() 驱动 DPU 硬件混合输出点亮屏幕，同时为被替换的旧 Buffer 注入 ReleaseFence 退回 App 队列复用。
 
 ```cpp
 // frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp
-void SurfaceFlinger::composite(nsecs_t frameTime, int64_t vsyncId) {
-    // 1. 提交事务与锁存新帧（Latch Buffer）
-    // 取出应用队列头部 GraphicBuffer；若其 AcquireFence 尚未触发（GPU 还没画完），直接跳过本帧延后至下个 VSYNC，绝不阻塞主循环
-    commit(frameTime, vsyncId, ...);
-    
-    // 2. 收集可见图层与遮挡剔除（Rebuild Layer Stacks & Occlusion Culling）
-    // 计算每个图层的可见区域（Visible Region）；若不透明图层完全盖住底层壁纸/窗口，直接剔除被遮挡图层以节省算力
+SurfaceFlinger::onMessageReceived() / Scheduler
+  │
+  ├──> SurfaceFlinger::commit(frameTime, vsyncId, expectedVsyncTime) // 【1】事务提交
+  │         ├──> applyTransactions()          // 应用所有挂起的 SurfaceControl::Transaction
+  │         ├──> latchBuffers()               // 锁存新帧，检查 AcquireFence 是否触发（未就绪则跳过）
+  │         └──> updateLayerGeometry()        // 更新图层位置、缩放矩阵与裁剪区域
+  │
+  └──> SurfaceFlinger::composite(frameTime, vsyncId)
+            └──> mCompositionEngine->present(refreshArgs)
+                   └──> Output::present(refreshArgs)  // frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp
+                          ├──> prepareFrame()         // 【2】准备合成帧（包含可见性计算与 HWC 预校验）
+                          │      ├──> rebuildLayerStacks()          // 计算遮挡剔除与可见区域 (VisibleRegion)
+                          │      └──> chooseCompositionStrategy()   // 【3】HWC 三步决策：validateDisplay -> getChangedCompositionTypes -> acceptDisplayChanges
+                          │
+                          └──> finishFrame()          // 【4】执行实际合成与上屏
+                                 ├──> composeSurfaces()             // 若有 CLIENT 合成层，调用 RenderEngine (GPU) 离屏绘制
+                                 └──> postFramebuffer()             // 【5】调用 HWC::presentDisplay() 交由 DPU 送显，并生成 ReleaseFence
 
-    // 3. 硬件合成器三步预校验（HWC Validate -> GetChangedTypes -> AcceptChanges）
-    // 将所有可见图层属性发给 HWC HAL，由芯片驱动决定每个 Layer 走 Device（DPU）还是 Client（GPU）合成
-
-    // 4. GPU 兜底合成（Client Composition，按需执行）
-    // 若存在 HWC 标记为 Client 合成的图层，调用 RenderEngine（SkiaGL/SkiaVulkan）将它们渲染到 Client Target Buffer
-
-    // 5. 提交送显（HWC Present）
-    // 将最终合成指令提交给 HWC，触发显示控制器（DPU）通过 MIPI/DP 接口扫描点亮屏幕物理像素
-}
 ```
 
-### 硬件合成器（HWC 2/3）的三步交互状态机与合成路径对比
+### HWC2 / HWC3 HAL 标准三步交互状态机
 
-手机 SoC 内部有一块专门的硬件电路——显示处理单元（DPU，Display Processing Unit）。它拥有多个独立的硬件图层面（Overlay Planes），在向屏幕发送像素流的同时，直接按行实时读取多块 `GraphicBuffer` 并做硬件 Alpha 混合，不需要把混合结果写回内存。
-
-在 `SurfaceFlinger` 与 HWC HAL 交互时，严格执行以下 三步协商状态机 + 最终送显：
-
-1. **`validateDisplay()`（硬件能力预校验）**：`SurfaceFlinger` 将所有可见 `Layer` 的属性（格式、分辨率、旋转角度、缩放比例、Z-Order）提交给 HWC 驱动，询问芯片 DPU 哪些图层可以直接走硬件通道（`DEVICE`）。
-2. **`getChangedCompositionTypes()`（获取降级变更列表）**：HWC 驱动返回一份被修改了合成类型的图层列表——对于超出 DPU 硬件通道数量（通常 4~8 层）或包含复杂特效（如高斯模糊、特殊色彩矩阵）的图层，HWC 会强行将其从 `DEVICE` 降级为 `CLIENT`。
-3. **`acceptDisplayChanges()`（确认变更并准备混合）**：`SurfaceFlinger` 接收并确认 HWC 的降级决策；若存在 `CLIENT` 图层，先调用基于 GPU 的 **`RenderEngine`** 把这些图层混合渲染进一块单独的 `Client Target` 缓冲区中，最后再通过 `presentDisplay()` 将 `Client Target` 与其余 `DEVICE` 图层一并交给 DPU 硬件叠加输出。
+在屏幕输出的最末端，硬件芯片上有一颗专门负责图像混合的处理器——DPU（Display Processing Unit，对应 Android HAL 层的 HWC：Hardware Composer）。根据图层复杂度，SurfaceFlinger 与 HWC 会将每个图层划分为两种合成模式：
 
 | 对比维度 | Device 合成（HWC 硬件合成，首选路径） | Client 合成（GPU / RenderEngine 合成，兜底路径） |
 | :--- | :--- | :--- |
-| **执行硬件** | 专用显示控制器硬件（**DPU / MDP**，在扫描输出到屏幕的同时实时叠加图层） | **GPU**（通过 `RenderEngine` 将多个图层先渲染到一块独立的 `Client Target` Framebuffer 中） |
-| **功耗与内存带宽** | **极低**（不占用 GPU 通用算力，也无需额外读写中间缓冲区的显存带宽） | **较高**（GPU 需要把多个图层读入再写出，增加显存带宽占用与机身发热） |
-| **触发条件** | 图层数量未超出 DPU 硬件通道（Overlay Pipe）上限，且变换在硬件支持范围内 | 屏幕上悬浮窗/图层过多超出 DPU 通道数、存在复杂 3D 变换、或部分图层带有特殊模糊/着色特效 |
+| **执行硬件** | DPU 显示控制器直接在扫描输出每一行像素时，实时从多个 GraphicBuffer 读取数据并硬件混合 | SurfaceFlinger 调用 GPU（RenderEngine），先将多层画面绘制到一块巨大的离屏临时 FrameBuffer 中，再把这 1 张成品图交给 DPU |
+| **性能与功耗表现** | 极高效率、极低功耗。完全不占用 GPU 算力，也无需开辟额外的离屏临时显存带宽 | 高功耗、高内存带宽占用。GPU 需要额外读写整屏显存，高刷下极易与游戏/App 抢占 GPU 算力导致合成超时掉帧 |
+| **触发条件** | 图层总数未超出 DPU 硬件叠加通道（Pipe/Plane）上限（手机芯片通常为 4~8 层），且无复杂旋转、非标准圆角遮罩或高斯模糊 | 屏幕可见图层数超过 DPU 通道上限（如状态栏 + 导航栏 + Activity + 悬浮窗 + 画中画 + 录屏水印同时存在）；图层包含 DPU 硬件不支持的变换（如 3D 矩阵旋转、实时毛玻璃模糊、特殊混合模式） |
+
+在 `SurfaceFlinger` 与 HWC HAL 交互时，严格执行三步交互协议完成裁决，最终送显：
+
+1. **`validateDisplay()`（硬件能力预校验）**：`SurfaceFlinger` 将所有可见 `Layer` 的属性（位置、大小、格式、Z-Order）和建议合成方式（默认全设为 DEVICE）提交给 HWC 驱动，询问芯片 DPU 哪些图层可以直接走硬件通道（`DEVICE`）；HWC 驱动根据当前 DPU 硬件通道剩余数量及硬件能力进行评估，将超出硬件处理能力的图层强制修改为 CLIENT 类型。
+2. **`getChangedCompositionTypes()`（获取降级变更列表）**：SurfaceFlinger 向 HWC 查询有哪些图层的合成类型被修改了（即被 HWC 退回给 SurfaceFlinger 自己用 GPU 合成的图层列表）。
+3. **`acceptDisplayChanges()`和 `presentDisplay()`（确认变更并执行送显）**：`SurfaceFlinger` 接收并确认 HWC 的降级决策；若存在 `CLIENT` 图层，先调用基于 GPU 的 `RenderEngine`（基于 OpenGL ES 或 Vulkan）把这些图层混合渲染进一块单独的 `Client Target` 缓冲区中，最后再通过 `presentDisplay()` 将 `Client Target` 与其余 `DEVICE` 图层实时混合，通过 MIPI DSI 总线输出电信号点亮屏幕像素。
 
 ## 缓冲区与 VSYNC
 
 屏幕刷新率（如 60Hz 对应 16.6ms，120Hz 对应 8.3ms）是恒定的物理节拍。为了防止“屏幕正在读取显示缓冲区扫描像素时，GPU 刚好往同一块缓冲区写入新帧”导致的画面撕裂（Screen Tearing），Android 采用了多缓冲与错峰调度机制。
 
-### 双缓冲（Double Buffering）
+### 双缓冲
 
 双缓冲（Double Buffering）包含两块缓冲区：**Front Buffer（屏幕正在读取显示）** 和 **Back Buffer（GPU 正在后台渲染）**。
 
 **正常情况**：在 16.6ms 内 GPU 画完 Back Buffer，VSYNC 到来时二者指针互换（Page Flip），丝滑流畅。
 
+![双缓冲](https://changliu.cc/img/double-buffering.png)
+
 **掉帧卡顿（Jank）连锁反应**：假设第 1 帧因为主线程耗时导致 GPU 渲染花了 20ms（超过了 16.6ms）：
   
-  1. 当第 1 个 VSYNC（16.6ms）到来时，第 1 帧还没画完，屏幕只能被迫继续显示第 0 帧（发生掉帧）；
-  2. 更致命的是，直到 20ms 第 1 帧画完，它占用的 Back Buffer 必须等到第 2 个 VSYNC（33.2ms）才能交换给屏幕——这意味着 在 20ms ~ 33.2ms 这整整 13.2ms 期间，两块 Buffer 全被占满，CPU 和 GPU 彻底无 Buffer 可用（`dequeueBuffer` 阻塞），只能空转干等，进而连锁拖累第 2 帧也无法按时开始！
+1. 当第 1 个 VSYNC（16.6ms）到来时，第 1 帧还没画完，屏幕只能被迫继续显示第 0 帧（发生掉帧）；
+2. 更致命的是，直到 20ms 第 1 帧画完，它占用的 Back Buffer 必须等到第 2 个 VSYNC（33.2ms）才能交换给屏幕——这意味着 在 20ms ~ 33.2ms 这整整 13.2ms 期间，两块 Buffer 全被占满，CPU 和 GPU 彻底无 Buffer 可用（`dequeueBuffer` 阻塞），只能空转干等，进而连锁拖累第 2 帧也无法按时开始！
 
-### 三重缓冲（Triple Buffering）
+### 三重缓冲
 
-当系统检测到连续掉帧、双缓冲不够用时，缓冲队列会动态扩充第 3 块缓冲区（Buffer A / B / C 轮转）：
+当系统检测到连续掉帧、双缓冲不够用时，缓冲队列会动态扩充第 3 块缓冲区（Buffer A / B / C 轮转）。
 
-- **提升吞吐**：即使第 1 帧超时（20ms 才画完）仍在等待下一个 VSYNC 交换，第 2 帧在 16.6ms 的 VSYNC 到来时，依然能立刻从队列里拿到空闲的 Buffer C 开始渲染，让 CPU、GPU 和屏幕扫描完全并行流水线化，大幅减少连续掉帧。
-- **代价与动态策略**：三重缓冲虽然提升了吞吐流畅度，但会增加 1 帧的触控到显示延迟（Input Latency，在 60Hz 下多出 16.6ms），且多占一份高分辨率显存。因此现代 Android（尤其是 120Hz 高刷屏）平时优先维持双缓冲以保证极致跟手性，仅在检测到渲染超时时动态启用三重缓冲。
+![三重缓冲](https://changliu.cc/img/tripple-buffering.png)
+
+即使第 1 帧超时（20ms 才画完）仍在等待下一个 VSYNC 交换，第 2 帧在 16.6ms 的 VSYNC 到来时，依然能立刻从队列里拿到空闲的 Buffer C 开始渲染，让 CPU、GPU 和屏幕扫描完全并行流水线化，大幅减少连续掉帧。
+
+**代价与动态策略**：三重缓冲虽然提升了吞吐流畅度，但会增加 1 帧的触控到显示延迟（Input Latency，在 60Hz 下多出 16.6ms），且多占一份高分辨率显存。因此现代 Android（尤其是 120Hz 高刷屏）平时优先维持双缓冲以保证极致跟手性，仅在检测到渲染超时时动态启用三重缓冲。
 
 ### VSYNC 错峰调度
 
