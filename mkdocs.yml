@@ -111,7 +111,7 @@ nav:
     - View: pages/android/1-basic/06-view.md
     - SurfaceView: pages/android/1-basic/14-surfaceview.md
     - 动画: pages/android/1-basic/07-animations.md
-    - 事件分发机制: pages/android/1-basic/08-event.md
+    - 事件分发机制: pages/android/1-basic/08-input-dispatch.md
     - 消息循环机制: pages/android/1-basic/09-handler.md
     - 异步编程: pages/android/1-basic/10-async.md
     - 数据库: pages/android/1-basic/11-database.md
@@ -152,7 +152,7 @@ nav:
     - 源码阅读: pages/android/5-framework/00-source-code.md
     - JNI: pages/android/5-framework/01-jni.md
     - Binder机制: pages/android/5-framework/02-binder.md
-    - 消息机制: pages/android/5-framework/03-message.md
+    - 消息机制: pages/android/5-framework/03-handler.md
     - Android 虚拟机: pages/android/5-framework/09-art.md
     - 系统启动流程: pages/android/5-framework/11-system-boot.md
     - 包管理机制: pages/android/5-framework/13-package.md

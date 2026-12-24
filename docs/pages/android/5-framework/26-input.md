@@ -4,7 +4,7 @@
 
 ## 底层输入系统流程
 
-触摸事件在进入 `Activity` 之前，必须经过 Linux 内核驱动 --> `SystemServer` 进程（`InputManagerService`） --> 应用进程（`ViewRootImpl`） 的跨进程接力。
+触摸事件在进入 `Activity` 之前，必须经过 Linux 内核驱动 --> system_server 进程（`InputManagerService`） --> 应用进程（`ViewRootImpl`） 的跨进程接力。
 
 ### 双线程架构：`InputReader` 与 `InputDispatcher`
 

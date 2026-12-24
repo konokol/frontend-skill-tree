@@ -13,11 +13,32 @@ MotionEvent有4种状态:
 
 事件分发的过程中，由上层向下层传递，直到事件被处理，如果传到最底层也没有处理，则继续向外层分发。
 
-### 3个重要方法
+### 三个重要方法
 
 - dispatchTouchEvent()，决定事件是否往下分发，返回true表示事件已经被消费，false表示在本层事件不在往下分发由上层的onEvent处理事件，super表示事件由本层的onInterceptTouchEvent决定是否继续向下分发。
 - onInterceptTouchEvent()，是否对事件拦截，返回false的时候，表示不拦截，交由下层的dispatchTouchEvent继续处理，否则拦截事件，由本层的onTouchEvent处理；
 - onTouchEvent()，事件处理，返回true的，表示事件被消费，不再传递，返回false或者super，事件都继续向上层继续传递。
+
+```text
+  Activity.dispatchTouchEvent()
+        │
+        ▼
+  PhoneWindow.superDispatchTouchEvent()
+        │
+        ▼
+  DecorView -> ViewGroup.dispatchTouchEvent()
+        │
+        ├──> onInterceptTouchEvent() == true ──> ViewGroup.onTouchEvent()
+        │                                                │ (返回 false)
+        └──> onInterceptTouchEvent() == false            ▼
+                    │                         Activity.onTouchEvent()
+                    ▼
+             View.dispatchTouchEvent()
+                    │
+                    ├──> OnTouchListener.onTouch() (优先级最高)
+                    ▼
+             View.onTouchEvent() ──> OnClickListener.onClick() (在 ACTION_UP 时触发)
+```
 
 ### Android触摸事件流程总结
 
