@@ -1,5 +1,228 @@
 # 矩阵
 
+## [36. 有效的数独](https://leetcode.cn/problems/valid-sudoku)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+请你判断一个 `9 x 9` 的数独是否有效。只需要 **根据以下规则** ，验证已经填入的数字是否有效即可。
+
+1. 数字 `1-9` 在每一行只能出现一次。
+2. 数字 `1-9` 在每一列只能出现一次。
+3. 数字 `1-9` 在每一个以粗实线分隔的 `3x3` 宫内只能出现一次。（请参考示例图）
+
+**注意：**
+
+- 一个有效的数独（部分已被填充）不一定是可解的。
+- 只需要根据以上规则，验证已经填入的数字是否有效即可。
+- 空白格用 `'.'` 表示。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2021/04/12/250px-sudoku-by-l2g-20050714svg.png)
+
+> **输入：** board = [  
+> ["5","3",".",".","7",".",".",".","."]  
+> ["6",".",".","1","9","5",".",".","."],  
+> [".","9","8",".",".",".",".","6","."],  
+> ["8",".",".",".","6",".",".",".","3"],  
+> ["4",".",".","8",".","3",".",".","1"],  
+> ["7",".",".",".","2",".",".",".","6"],  
+> [".","6",".",".",".",".","2","8","."],  
+> [".",".",".","4","1","9",".",".","5"],  
+> [".",".",".",".","8",".",".","7","9"]  
+> ]  
+> **输出：** true  
+
+**示例 2：**
+
+> **输入：** board = [  
+> ["8","3",".",".","7",".",".",".","."],  
+> ["6",".",".","1","9","5",".",".","."],  
+> [".","9","8",".",".",".",".","6","."],  
+> ["8",".",".",".","6",".",".",".","3"],  
+> ["4",".",".","8",".","3",".",".","1"],  
+> ["7",".",".",".","2",".",".",".","6"],  
+> [".","6",".",".",".",".","2","8","."],  
+> [".",".",".","4","1","9",".",".","5"],  
+> [".",".",".",".","8",".",".","7","9"],
+> ]  
+> **输出：** false  
+> **解释：** 除了第一行的第一个数字从 **5** 改为 **8** 以外，空格内其他数字均与 示例1 相同。 但由于位于左上角的 3x3 宫内有两个 8 存在, 因此这个数独是无效的。  
+
+**提示：**
+
+- `board.length == 9`
+- `board[i].length == 9`
+- `board[i][j]` 是一位数字（`1-9`）或者 `'.'`
+
+**解法一** 数组 + 位运算
+
+只需记录每一行、列、九宫格内每个数字是否出现即可，可以用二维数组 `boolean[][] row`，`row[i][n]` 表示第 i 行上的数字 n 是否出现，列和网格类似。因为只有 9 个数字，所以可以用一维数组 + 位运算来标记。
+
+时间复杂度：O($1$)  
+空间复杂度：O($1$)  
+
+<details>
+<summary>数组 + 位运算</summary>
+
+```java
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        int[] row = new int[9];
+        int[] col = new int[9];
+        int[] grid = new int[9];
+
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
+                if (board[i][j] == '.') {
+                    continue;
+                }
+                int v = board[i][j] - '1';
+                int mask = 1 << v;
+                if ((row[i] & mask) != 0) {
+                    return false;
+                } else {
+                    row[i] |= mask;
+                }
+                if ((col[j] & mask) != 0) {
+                    return false;
+                } else {
+                    col[j] |= mask;
+                }
+                if ((grid[i / 3 * 3 + j / 3] & mask) != 0) {
+                    return false;
+                } else {
+                    grid[i / 3 * 3 + j / 3] |= mask;
+                }
+            }
+        }
+        return true;
+    }
+}
+```
+
+</details>
+---
+
+## [37. 解数独](https://leetcode.cn/problems/sudoku-solver)
+
+难度: 🔴 Hard ⭐⭐⭐⭐
+
+编写一个程序，通过填充空格来解决数独问题。
+
+数独的解法需**遵循如下规则**：
+
+1. 数字 `1-9` 在每一行只能出现一次。
+2. 数字 `1-9` 在每一列只能出现一次。
+3. 数字 `1-9` 在每一个以粗实线分隔的 `3x3` 宫内只能出现一次。（请参考示例图）
+
+数独部分空格内已填入了数字，空白格用 `'.'` 表示。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2021/04/12/250px-sudoku-by-l2g-20050714svg.png)
+
+> **输入：** board = [  
+> ["5","3",".",".","7",".",".",".","."],  
+> ["6",".",".","1","9","5",".",".","."],  
+> [".","9","8",".",".",".",".","6","."],  
+> ["8",".",".",".","6",".",".",".","3"],  
+> ["4",".",".","8",".","3",".",".","1"],  
+> ["7",".",".",".","2",".",".",".","6"],  
+> [".","6",".",".",".",".","2","8","."],  
+> [".",".",".","4","1","9",".",".","5"],  
+> [".",".",".",".","8",".",".","7","9"]  
+> ]  
+> **输出：** [  
+> ["5","3","4","6","7","8","9","1","2"],  
+> ["6","7","2","1","9","5","3","4","8"],  
+> ["1","9","8","3","4","2","5","6","7"],  
+> ["8","5","9","7","6","1","4","2","3"],  
+> ["4","2","6","8","5","3","7","9","1"],  
+> ["7","1","3","9","2","4","8","5","6"],  
+> ["9","6","1","5","3","7","2","8","4"],  
+> ["2","8","7","4","1","9","6","3","5"],  
+> ["3","4","5","2","8","6","1","7","9"]  
+> ]  
+> **解释：** 输入的数独如上图所示，唯一有效的解决方案如下所示：  
+> ![图片]( https://assets.leetcode.cn/aliyun-lc-upload/uploads/2021/04/12/250px-sudoku-by-l2g-20050714_solutionsvg.png)  
+
+**提示：**
+
+- `board.length == 9`
+- `board[i].length == 9`
+- `board[i][j]` 是一位数字或者 `'.'`
+- 题目数据 **保证** 输入数独仅有一个解
+
+**解法一** 数组 + 回溯
+
+只需记录每一行、列、九宫格内每个数字是否出现即可，可以用二维数组 `boolean[][] row`，`row[i][n]` 表示第 i 行上的数字 n 是否出现，列和网格类似。先遍历一遍所有的位置，把没有填充数字的位置记录下来，然后深度遍历，对于每一个位置，枚举 1~9 的所有数字尝试，如果得出正确结果了，直接返回。
+
+时间复杂度：O($1$)  
+空间复杂度：O($1$)  
+
+<details>
+<summary>二维数组 + 回溯</summary>
+
+```java
+class Solution {
+
+    private boolean solved = false;
+
+    public void solveSudoku(char[][] board) {
+        boolean[][] row = new boolean[9][9];
+        boolean[][] col = new boolean[9][9];
+        boolean[][] grid = new boolean[9][9];
+        List<int[]> list = new ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (board[i][j] == '.') {
+                    list.add(new int[] {i, j});
+                } else {
+                    int v = board[i][j] - '1';
+                    row[i][v] = true;
+                    col[j][v] = true;
+                    grid[ i / 3 * 3 + j / 3][v] = true;
+                }
+            }
+        }
+        dfs(board, row, col, grid, 0, list);
+    }
+
+    private void dfs(char[][] board, 
+        boolean[][] row, 
+        boolean[][] col,
+        boolean[][] grid, 
+        int index, List<int[]> list) {
+        if (solved || index == list.size()) {
+            solved = true;
+            return;
+        }
+        int[] p = list.get(index);
+        int r = p[0];
+        int c = p[1];
+
+        for (int i = 0; i < 9; i++) {
+            if (row[r][i]) continue;
+            if (col[c][i]) continue;
+            if (grid[r / 3 * 3 + c / 3][i]) continue;
+            row[r][i] = true;
+            col[c][i] = true;
+            grid[r / 3 * 3 + c / 3][i] = true;
+            board[r][c] = (char)('1' + i);
+
+            dfs(board, row, col, grid, index + 1, list);
+            if (solved) return;
+            row[r][i] = false;
+            col[c][i] = false;
+            grid[r / 3 * 3 + c / 3][i] = false;
+            board[r][c] = '.';
+        }
+    }
+}
+```
+
+</details>
 ---
 
 ## [48.旋转图像](https://leetcode.cn/problems/rotate-image)
@@ -33,7 +256,7 @@
 
 顺时针循环，每次将4个位置的值轮换。为了防止旋转之后恢复原状，只需要遍历1/2。
 
-![原地旋转](https://pic.leetcode.cn/1638557961-AVzCQb-ccw-01-07.001.png?x-oss-process=image%2Fformat%2Cwebp)
+![原地旋转](https://pic.leetcode.cn/1638557961-AVzCQb-ccw-01-07.001.png)
 
 时间复杂度：O($n^2$)  
 空间复杂度：O($1$)  
@@ -92,7 +315,6 @@
   ```
 
 </details>
-
 ---
 
 ## [54.螺旋矩阵](https://leetcode.cn/problems/spiral-matrix)
@@ -103,18 +325,24 @@
 
 **提示：**
 
-- m == matrix.length
-- n == matrix[i].length
-- 1 <= m, n <= 10
-- -100 <= matrix[i][j] <= 100
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 10`
+- `-100 <= matrix[i][j] <= 100`
 
 **解法一** 模拟
+
 用额外 m*n 的矩阵记录特定每个位置是否被访问过。题目没有要求不能修改原始矩阵，也可以直接修改原始矩阵。对于移动的方向，可以用一个二维数组来记录，可以简化写法。
+
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
 
 <details>
 <summary>直接访问</summary>
 
 ```java
+class Solution {
+
     public List<Integer> spiralOrder(int[][] matrix) {
         List<Integer> list = new ArrayList<>();
         int m = matrix.length;
@@ -137,18 +365,24 @@
         }
         return list;
     }
+}
 ```
 
 </details>
 
 **解法二** 按层遍历
 
-记录上下左右边界，在循环中向4个方向移动。
+记录上下左右边界，在循环中向4个方向移动。注意边界条件，满足条件之后要提前退出。
+
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
 
 <details>
-  <summary>循环按层遍历</summary>
+<summary>循环按层遍历</summary>
   
 ```java
+class Solution {
+
   public List<Integer> spiralOrder(int[][] matrix) {
         int left = 0;
         int top = 0;
@@ -180,10 +414,10 @@
         }
         return list;
     }
+}
 ```
 
 </details>
-
 ---
 
 ## [73. 矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes)
@@ -211,7 +445,7 @@
 - m == matrix.length
 - n == matrix[0].length
 - 1 <= m, n <= 200
-- -2<sup>31</sup> <= matrix[i][j] <= 2<sup>31</sup> - 1
+- -2<sup>31</sup> <= `matrix[i][j]` <= 2<sup>31</sup> - 1
 
 进阶：
 
@@ -221,7 +455,7 @@
 
 **解法一** 标记数组
 
-用两个个数组，分别记录行和列的数组中是否有 0，第一次遍历填充标记数组，第二次遍历，对矩阵中元素置零。
+用两个数组，分别记录行和列的数组中是否有 0，第一次遍历填充标记数组，第二次遍历，对矩阵中元素置零。
 
 时间复杂度：O($mn$)  
 空间复杂度：O($m + n$)  
@@ -257,7 +491,12 @@ class Solution {
 
 **解法二** 标记变量
 
-基于解法一，利用第 0 行和第 0 列，同时用额外两个变量标记之前第 0 行和第 0 列是否本来就有 0
+基于解法一，利用第 0 行和第 0 列，同时用额外两个变量标记之前第 0 行和第 0 列是否本来就有 0。注意需要遍历四趟：
+
+- 第一趟，先记录第 0 行和第 0 列是否有 0，用两个变量
+- 第二趟，遍历所有元素，把每一行和每一列是否有零保存到第 0 行和第 0 列，**这一步不可省略，如果省略了，从前往后遍历的过程中，如果 0 在后面，前面是感知不到后面有 0 的**
+- 第三趟，遍历所有元素，根据第二趟的结果标 0
+- 第四趟，根据第一趟的结果，对第 0 行和第 0 列的所有元素标记 0
 
 时间复杂度：O($mn$)  
 空间复杂度：O($1$)  
@@ -329,14 +568,14 @@ class Solution {
 
 **示例 1：**
 
-![](https://assets.leetcode.com/uploads/2020/10/05/mat.jpg)
+![示例 1](https://assets.leetcode.com/uploads/2020/10/05/mat.jpg)
 
 > 输入：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3  
 > 输出：true  
 
 **示例 2：**
 
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/mat2.jpg)
+![示例 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/mat2.jpg)
 
 > 输入：matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13  
 > 输出：false  
@@ -346,9 +585,9 @@ class Solution {
 - m == matrix.length
 - n == matrix[i].length
 - 1 <= m, n <= 100
-- -10<sup>4</sup> <= matrix[i][j], target <= 10<sup>4</sup>
+- -10<sup>4</sup> <= `matrix[i][j]`, target <= 10<sup>4</sup>
 
-**解法一** 2 次二分查找
+**解法一** 两次二分查找
 
 第一次在第 0 列中从上到下搜索，找到第一个小于 target 的行，第二次在找到的行中搜索。注意的是，第一次二分查找边界需要向上取整。
 
@@ -356,10 +595,10 @@ class Solution {
 空间复杂度：O($1$)
 
 <details>
-  <summary>2次二分查找</summary>
+<summary>两次二分查找</summary>
 
 ```java
-  class Solution {
+class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int m = matrix.length;
         int n = matrix[0].length;
@@ -407,10 +646,10 @@ class Solution {
 空间复杂度：O($1$)
 
 <details>
-  <summary>1次二分查找</summary>
+  <summary>一次二分查找</summary>
 
 ```java
-  class Solution {
+class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int m = matrix.length;
         int n = matrix[0].length;
@@ -455,13 +694,13 @@ class Solution {
 - 每列的元素从上到下升序排列。
 
 **示例 1：**
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/searchgrid2.jpg)
+![示例 1](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/searchgrid2.jpg)
 
 > 输入：matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5  
 > 输出：true  
 
 **示例 2：**
-![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/searchgrid.jpg)
+![示例 2](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/11/25/searchgrid.jpg)
 
 > 输入：matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20  
 > 输出：false  
@@ -471,7 +710,7 @@ class Solution {
 - m == matrix.length
 - n == matrix[i].length
 - 1 <= n, m <= 300
-- -10<sup>9</sup> <= matrix[i][j] <= <sup>9</sup>
+- -10<sup>9</sup> <= `matrix[i][j]` <= 10<sup>9</sup>
 - 每行的所有元素从左到右升序排列
 - 每列的所有元素从上到下升序排列
 - -10<sup>9</sup> <= target <= 10<sup>9</sup>
@@ -481,9 +720,10 @@ class Solution {
 从右上或者左下开始遍历。从左上或右下看，矩阵正好是一个二叉搜索树。
 
 <details>
-  <summary>Z字形遍历</summary>
+<summary>Z字形遍历</summary>
   
-  ```java
+```java
+class Solution {
      public boolean searchMatrix(int[][] matrix, int target) {
         int m = matrix.length, n = matrix[0].length;
         int x = 0, y = n - 1;
@@ -499,7 +739,8 @@ class Solution {
         }
         return false;
     }
-  ```
+}
+```
 
 </details>
 
@@ -508,9 +749,10 @@ class Solution {
 按行遍历矩阵，对每一行进行二分查找。
 
 <details>
-  <summary>按行二分查找</summary>
+<summary>按行二分查找</summary>
 
-  ```java
+```java
+class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         for (int i = 0; i < matrix.length; i++) {
             // 剪枝
@@ -539,9 +781,11 @@ class Solution {
         }
         return false;
     }
-  ```
+}
+```
 
 </details>
+---
 
 ## [289.生命游戏](https://leetcode.cn/problems/game-of-life)
 
@@ -564,14 +808,14 @@ class Solution {
 
 **示例 1：**
 
-![](https://assets.leetcode.com/uploads/2020/12/26/grid1.jpg)
+![示例 1](https://assets.leetcode.com/uploads/2020/12/26/grid1.jpg)
 
 > **输入**：board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]  
 > **输出**：[[0,0,0],[1,0,1],[0,1,1],[0,1,0]]
 
 **示例 2：**
 
-![](https://assets.leetcode.com/uploads/2020/12/26/grid2.jpg)
+![ 示例 2](https://assets.leetcode.com/uploads/2020/12/26/grid2.jpg)
 
 > 输入：board = [[1,1],[1,0]]  
 > 输出：[[1,1],[1,1]]
@@ -581,11 +825,14 @@ class Solution {
 - m == board.length
 - n == board[i].length
 - 1 <= m, n <= 25
-- board[i][j] 为 0 或 1
+- `board[i][j]` 为 0 或 1
 
 **解法一**：拷贝矩阵
 
 拷贝一个 m * n 的矩阵存放原始值，计算状态时根据原始值更新。
+
+时间复杂度：O($mn$)  
+空间复杂度：O($mn$)  
 
 代码：略
 
@@ -602,10 +849,15 @@ class Solution {
 
 第二次再遍历，恢复成目标态。
 
+时间复杂度：O($mn$)  
+空间复杂度：O($1$)  
+
 <details>
-    <summary>增加状态标记</summary>
+<summary>增加状态标记</summary>
 
 ```java
+class Solution {
+
     public void gameOfLife(int[][] board) {
         int m = board.length;
         int n = board[0].length;
@@ -652,6 +904,7 @@ class Solution {
             }
         }
     }
+}
 ```
 
 </details>
