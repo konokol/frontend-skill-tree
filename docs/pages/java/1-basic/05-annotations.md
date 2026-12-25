@@ -10,9 +10,9 @@
 
 @符号告诉编译器这是一个注解，@后面是注解的名字，注解也可以带参数，参数只有一个时，参数key可以省略。
 
-### 可以使用注解的地方
+### 注解的使用
 
-注解可以应用在类、变量、方法、方法参数的声明中。Java 8之后，注解还可以应用在使用类型上：
+注解可以应用在类、变量、方法、方法参数的声明中。Java 8 之后，注解还可以应用在使用类型上：
 
 - 对类实例化对象的注解  
   `new @Interned MyObject();`
@@ -21,10 +21,10 @@
   `str = (@NonNull String) strings;`
 
 - implements语句  
-   ` class UnmodifiableList<T> implements @Readonly List<@Readonly T> {  ... } `
+   `class UnmodifiableList<T> implements @Readonly List<@Readonly T> {  ... }`
 
 - 异常声明  
-  ` void monitorTemperature() throws @Critical TemperatureException { ... } `
+  `void monitorTemperature() throws @Critical TemperatureException { ... }`
 
 ### 注解类型
 
@@ -60,9 +60,9 @@ public class Generation3List extends Generation2List {
 // class code goes here
 
 }
-当自定义的注解带有```@Documented```注解时，javadoc生成的文档也会带上注解。
-
 ```
+
+当自定义的注解带有 `@Documented` 注解时，javadoc生成的文档也会带上注解。
 
 ## Java预置注解
 
@@ -72,7 +72,7 @@ public class Generation3List extends Generation2List {
 - ```@Override```，重写父类的方法时需要加上，不过也可以不加，但是，在父类没有的方法上加上了这个注解编译就会报错；
 - ```@SuppressWarnings```，用来忽略编译器的警告；
 - ```@SafeVarargs```，用在构造方法或普通方法上，可以用来忽略unchecked警告；
-- ```@FunctionalInterface```，Java 8才有的注解，用来表明类型是函数式接口（即只有一个方法的接口）。
+- ```@FunctionalInterface```，Java 8 才有的注解，用来表明类型是函数式接口（即只有一个方法的接口）。
 
 ### 元注解
 
@@ -123,7 +123,7 @@ Java 8才支持的注解，表明注解可以注解多次。
 
 **自定义注解的要点：**  
 
-- 必须用@interface类声明注解
+- 必须用`@interface`类声明注解
 - 可以用元注解对自定义注解来标记注解的声明周期，作用等
 - 注解的值可以是任意类型，如8种基本类型、String、Class、枚举、数组等
 
@@ -143,6 +143,12 @@ Java 8才支持的注解，表明注解可以注解多次。
 public interface MyAnnotation extends java.lang.annotation.Annotation
 ```
 
+根据 @Retention 保留策略的不同，注解在编译和运行期的处理机制有所区别：
+
+- SOURCE 级别：在编译期直接丢弃；
+- CLASS级别：写入字节码属性表但运行时反射不可见，通常供 APT / KSP（编译期生成代码）或 ASM（字节码插桩）使用，运行时零反射开销。
+• RUNTIME 级别：写入字节码的 RuntimeVisibleAnnotations（DEX 中为 annotation_item）区域。运行时通过反射调用 getAnnotation() 获取到的并非注解接口的直接实现类，而是虚拟机在运行期生成的动态代理类实例（$Proxy）。
+
 由于注解是一种特殊的接口，所以通过getAnnotatoin获取到的注解实际是一个动态代理的类。
 
 ```java
@@ -151,7 +157,11 @@ public class $Proxy1 extends Proxy implements MyAnnotation {
 }
 ```
 
-通过AnnotationParser来生成代理对象，用AnnotationInvocationHandler来处理注解的取值，注解的值都存在memberValues中，取值时以注解的方法作为key。
+底层代理创建机制（以标准 JVM 为例）：
+
+1、首次调用 getAnnotation() 时，由 AnnotationParser 解析字节码中的注解属性表，将注解的成员变量名与值存入 `Map<String, Object> memberValues` 中（并缓存到 Class 对象的 AnnotationData 内，避免重复解析）。
+
+2、接着调用 JDK 动态代理创建实现该注解接口的代理对象，并将 AnnotationInvocationHandler 作为调用处理器：
 
 ```java
 public static Annotation annotationForMap(
@@ -162,5 +172,8 @@ public static Annotation annotationForMap(
 }
 ```
 
+3、当代码调用注解方法（如 myAnnotation.value()）时，请求会被转发到 AnnotationInvocationHandler.invoke()，以方法名 "value" 为 Key 从 memberValues 中取出对应的值返回（若为数组等可变对象还会返回克隆副本以防止外部篡改）。
+
+---
 *参考*  
-[The Java™ Tutorials - Annotations](https://docs.oracle.com/javase/tutorial/java/annotations/QandE/questions.html)
+[1] [The Java™ Tutorials - Annotations](https://docs.oracle.com/javase/tutorial/java/annotations/QandE/questions.html)

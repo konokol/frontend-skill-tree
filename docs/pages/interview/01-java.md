@@ -96,19 +96,20 @@
 14. ThreadPoolExecutor 如何设置核心线程数？[💡][java-threadpool-size]
 15. wait和sleep的区别[💡][java-wait-sleep]
 16. 谈谈wait和notify关键字的理解[💡][java-wait-notify]
-17. AtomicInteger 原理？[💡][java-atomic]
-18. CAS 缺点？[💡][java-cas-cons]
-19. AQS 是什么？[💡][java-aqs]
-20. 常见的锁，应用场景[💡][java-locks]
-21. ReentrantLock 公平锁和非公平锁区别？[💡][java-fair-lock]
-22. CountDownLatch 和 CyclicBarrier 区别？[💡][java-latch-barrier]
-23. 如何控制某个方法允许并发访问线程的个数？[💡][java-semaphore]
-24. 如何让多个线程串行执行？[💡][java-serial-threads]
-25. [补充] CompletableFuture 组合编排原理与常用方法？[💡][java-completable-future]
-26. [补充] LongAdder 为什么比 AtomicLong 高并发性能更好？[💡][java-longadder]
-27. [补充] Java 内存模型（JMM）与 happens-before 原则？[💡][java-jmm-happens-before]
-28. [补充] 死锁的四个必要条件及预防与排查方法？[💡][java-deadlock]
-29. [补充] StampedLock 乐观读锁原理与适用场景？[💡][java-stampedlock]
+17. 介绍一下Java中的锁机制？[💡][java-lock]
+18. AtomicInteger 原理？[💡][java-atomic]
+19. CAS 缺点？[💡][java-cas-cons]
+20. AQS 是什么？[💡][java-aqs]
+21. 常见的锁，应用场景[💡][java-locks]
+22. ReentrantLock 公平锁和非公平锁区别？[💡][java-fair-lock]
+23. CountDownLatch 和 CyclicBarrier 区别？[💡][java-latch-barrier]
+24. 如何控制某个方法允许并发访问线程的个数？[💡][java-semaphore]
+25. 如何让多个线程串行执行？[💡][java-serial-threads]
+26. [补充] CompletableFuture 组合编排原理与常用方法？[💡][java-completable-future]
+27. [补充] LongAdder 为什么比 AtomicLong 高并发性能更好？[💡][java-longadder]
+28. [补充] Java 内存模型（JMM）与 happens-before 原则？[💡][java-jmm-happens-before]
+29. [补充] 死锁的四个必要条件及预防与排查方法？[💡][java-deadlock]
+30. [补充] StampedLock 乐观读锁原理与适用场景？[💡][java-stampedlock]
 
 [java-thread-create]: #java-concurrency "1.继承Thread重写run；2.实现Runnable接口，直接给线程或提交到线程池；3.实现Callable接口提交到线程池+封装成FutureTask获取返回值;"
 [java-process-thread]: #java-concurrency "进程是资源分配基本单位，线程是CPU调度基本单位(共享进程堆和方法区)。线程创建销毁开销小、切换快、通信便捷"
@@ -126,6 +127,7 @@
 [java-threadpool-size]: #java-concurrency "CPU密集型：N+1(减少上下文切换)；IO密集型：2N 或 N*(1 + 等待时间/计算时间)，需结合压测调整"
 [java-wait-sleep]: #java-concurrency "wait属于Object，释放对象锁，需在同步块中调用并由notify唤醒；sleep属于Thread，不释放锁，到期自动恢复"
 [java-wait-notify]: #java-concurrency "实现线程间等待/通知协作。调用前必须持有同一对象监视器锁，notify随机唤醒一个WAIT线程进入EntryList重新争锁"
+[java-lock]: #java-concurrency "锁的本质（一致性，性能换稳定性）&#10;锁的分类（并发策略：悲/乐观、资源共享:独占/共享、抢占顺序: 公平/非公平、可重入）&#10;底层实现（JVM synchronized+ API 层面的AQS）&#10;选型"
 [java-atomic]: #java-concurrency "基于volatile保证可见性 + Unsafe类的CAS(Compare-And-Swap)硬件原子指令实现无锁自旋更新"
 [java-cas-cons]: #java-concurrency "1.ABA问题(可用AtomicStampedReference加版本号解决)；2.自旋失败循环时间长CPU开销大；3.只能保证单个共享变量原子性"
 [java-aqs]: #java-concurrency "AbstractQueuedSynchronizer，并发同步器基石。内部维护volatile int state状态 + CLH双向虚拟等待队列，子类重写tryAcquire/tryRelease实现独占或共享锁"
@@ -146,17 +148,19 @@
 2. Java 中的异常体系？[💡][java-exception-tree]
 3. 受检异常和非受检异常？[💡][java-checked-unchecked]
 4. try-with-resources 作用？[💡][java-try-with-resources]
-5. 泛型擦除是什么？[💡][java-generics-erasure]
-6. 泛型通配符 ? extends 和 ? super？[💡][java-generics-wildcard]
-7. 反射优缺点？[💡][java-reflection-pros-cons]
-8. 反射的原理？[💡][java-reflection-principle]
-9. 获取 Class 的方式？[💡][java-get-class]
-10. 注解保留策略？[💡][java-annotation-retention]
+5. 对泛型的理解？[💡][java-generics]
+6. 泛型擦除是什么？[💡][java-generics-erasure]
+7. 泛型通配符 ? extends 和 ? super？[💡][java-generics-wildcard]
+8. 反射优缺点？[💡][java-reflection-pros-cons]
+9. 反射的原理？[💡][java-reflection-principle]
+10. 获取 Class 的方式？[💡][java-get-class]
+11. 注解保留策略？[💡][java-annotation-retention]
 
 [java-error-exception]: #java-exceptions-generics-reflection-annotations "都继承Throwable。Error是JVM严重系统错误(如OOM、StackOverflowError)，程序无法恢复；Exception是程序可捕获处理的异常"
 [java-exception-tree]: #java-exceptions-generics-reflection-annotations "Throwable根类 -> Error 和 Exception；Exception分为RuntimeException(运行时异常)和其他受检异常(如IOException、SQLException)"
 [java-checked-unchecked]: #java-exceptions-generics-reflection-annotations "受检异常(Checked)编译期强制try-catch或throws声明；非受检异常(Unchecked，即Error和RuntimeException如NPE)编译期不强制处理"
 [java-try-with-resources]: #java-exceptions-generics-reflection-annotations "JDK7语法糖，自动关闭实现AutoCloseable接口的资源，编译期生成finally块调用close()并保留主异常(addSuppressed)"
+[java-generics]: #java-exceptions-generics-reflection-annotations "是什么（类型参数化，编译期检查类型，省略类型强转，复用模板代码，）&#10; 怎么实现（伪泛型，类型擦除规则，无法直接new泛型对象，桥接方法，元数据存 Signature 属性表）&#10;型变和通配符（类型不可变，上界、下界）&#10;工程实践（gson、retrofit）"
 [java-generics-erasure]: #java-exceptions-generics-reflection-annotations "Java泛型仅存在于编译期类型检查，编译后字节码会擦除类型参数替换为Object或上界类型，并自动插入强转指令(桥接方法保证多态)"
 [java-generics-wildcard]: #java-exceptions-generics-reflection-annotations "? extends T限定上界(最高为T)，适合只读集合；? super T限定下界(最低为T)，适合只写集合；无界通配符<?>表示任意类型"
 [java-reflection-pros-cons]: #java-exceptions-generics-reflection-annotations "优点：运行时动态获取类信息、解耦框架设计(Spring/Retrofit)；缺点：绕过编译检查、破坏封装、性能略低(无法JIT内联)"

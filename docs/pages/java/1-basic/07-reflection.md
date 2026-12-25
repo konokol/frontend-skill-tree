@@ -29,6 +29,7 @@ Java中在运行时动态获取类的信息和动态调用对象方法的机制�
 - 安全性，在运行时调用需要有权限，会产生权限问题以及异常
 - 开放性，反射可以调用任何API，破坏了封装性，使得任意私有的API都能对外暴露。
 
+---
 *参考*  
 
-[Trail: The Reflection API](https://docs.oracle.com/javase/tutorial/reflect/TOC.html)
+[1] [Trail: The Reflection API](https://docs.oracle.com/javase/tutorial/reflect/TOC.html)

@@ -2,7 +2,7 @@
 
 ## 方法论
 
-###  数据感知
+### 数据感知
 
 - 监控手段
 - 快速定位
@@ -18,10 +18,19 @@
 
 ## Java层的Crash
 
-### 数据感知
+### 数据收集
 
-- 如何收集Crash
-- 收集哪些信息（设备状态、用户的操作路径）
+**如何收集异常**：
+
+当线程抛出未捕获异常时，ART 会调用 ThreadGroup.uncaughtException，最终分发给 Thread.getDefaultUncaughtExceptionHandler()。
+
+接入多个 SDK（如 Firebase Crashlytics、Bugly、自研 APM）时，注册自定义 Handler 前必须先保存系统或前序 SDK 的 mDefaultHandler。自定义落盘完成后，务必调用 mDefaultHandler.uncaughtException(t, e) 将控制权交回系统，否则系统弹窗与系统级退出记录（ApplicationExitInfo）会被破坏，甚至导致进程僵尸化卡死。
+
+如果是 OutOfMemoryError 触发的崩溃，在 Handler 里拼装大字符串或序列化 JSON 会引发二次 OOM 导致日志丢失。高可用 APM 通常会在启动时预留一块 64KB~256KB 的内存缓冲区，进入 OOM 捕获路径时先置空释放该缓冲，再执行极简本地文件写入，留到下次冷启动再解析上报。
+
+拦截时进程即将终止；子线程崩溃默认也会杀掉整进程，落盘须极快且避免再次触发 OOM。
+
+发生崩溃时，需要收集 Java 堆栈、线程名、内存水位、用户操作路径。
 
 ### 常见Crash的处理方式
 
