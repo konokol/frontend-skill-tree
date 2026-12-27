@@ -132,7 +132,6 @@ Activity 生命周期有超时机制，但设计目标是“防止单页面卡�
 * CI/CD 研发卡口：代码合入前通过自定义 Lint 与字节码插桩（ASM）拦截主线程危险 API（`File` 读写、`Thread.sleep`、同步网络/Binder）；发版前结合自动化遍历压测（Monkey / 专项遍历工具）实现 0 容忍拦截。
 
 ---
-
 *参考*  
 
 https://mp.weixin.qq.com/s/3dubi2GVW_rVFZZztCpsKg
