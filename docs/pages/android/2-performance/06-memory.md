@@ -42,7 +42,7 @@ RSS、PSS 和 USS：
 
 - RSS（常驻内存），用于衡量进程使用的总页数，包括共享页。
 - USS（独占内存），仅由自己的进程使用、不与其他任何进程共享的页数。
-- PSS（按比例分摊的内存）， USS 加上您的进程与其他进程共享的页面的比例份额。
+- PSS（按比例分摊的内存），USS 加上您的进程与其他进程共享的页面的比例份额。
 
 极值预警指标：
 
@@ -60,7 +60,7 @@ GC 频率与阻塞时长（可通过 Debug.getRuntimeStat() 采集）：
 
 ### 内存泄漏
 
-常见的内存泄漏场景：
+常见的 Java 层内存泄漏场景：
 
 1. **单例模式的不当使用**：静态的单例模式会在应用的生命周期内一直存在，如果穿入Activity的Context对象，会导致Activity对象一直得不到释放，造成内存泄漏。  
    ***解决办法：*** 单例模式必要的时候才使用，使用单例的时候，如果需要传入Context，尽量使用Application的Context。
@@ -99,13 +99,32 @@ GC 频率与阻塞时长（可通过 Debug.getRuntimeStat() 采集）：
 
 ## 工具
 
-### 检查内存泄漏的方法
+### 常用工具
 
-1. **Android Studio Memory Profiler**：实时观察内存曲线（定位锯齿状抖动），录制 Allocation Tracking（分配堆栈），手动触发 GC 并 Dump `hprof` 文件。
-2. **MAT（Memory Analyzer Tool）**：导入转换后的 `hprof`，通过 Histogram（直方图）查看类实例数量，利用 Dominator Tree（支配树） 定位大对象（Retained Heap）及到 GC Roots 的最短强引用链。
-3. **Perfetto（`heapprofd`）**：排查 Native 内存泄漏，无侵入追踪 C/C++ 层 `malloc/new` 的调用堆栈。
-4. **LeakCanary（线下自动化）**：`WeakReference` + `ReferenceQueue`。页面 `onDestroy` 时创建关联 `ReferenceQueue` 的 `KeyedWeakReference`；延时 5 秒后触发 GC，若引用未进入 `ReferenceQueue`（二次确认后仍未回收），判定为内存泄漏并自动导出解析 `hprof`。
-5. **KOOM / Matrix（线上无感监控）**：利用 Linux `fork()` 的写时复制（COW）机制，在子进程中无感导出 `hprof`（避免主进程冻结导致 ANR），端侧裁剪 `Bitmap.mBuffer` 等冗余数据后压缩上报；Native 泄漏线上通过 PLT Hook 拦截 `malloc/free` 采样定位。
+**adb 命令行**：
+
+- `adb shell dumpsys meminfo <pkg>`：查看各分区实时内存（`Java/Native Heap`、`Graphics`、`TOTAL PSS`）及存活 `Activities/Views` 数量。
+- `adb shell am dumpheap <pid> /data/local/tmp/test.hprof`：命令行导出堆快照。
+
+**Android Studio Memory Profiler**：实时观察内存曲线（定位锯齿状抖动），录制 Allocation Tracking（分配堆栈），手动触发 GC 并 Dump `hprof` 文件。
+
+**MAT**：导入转换后的 `hprof`，通过 Histogram（直方图）查看类实例数量，利用 Dominator Tree（支配树） 定位大对象（Retained Heap）及到 GC Roots 的最短强引用链。
+
+**Perfetto（`heapprofd`）**：排查 Native 内存泄漏，无侵入追踪 C/C++ 层 `malloc/new` 的调用堆栈。
+
+### 开源工具
+
+**LeakCanary（线下自动化）**：`WeakReference` + `ReferenceQueue`。页面 `onDestroy` 时创建关联 `ReferenceQueue` 的 `KeyedWeakReference`；延时 5 秒后触发 GC，若引用未进入 `ReferenceQueue`（二次确认后仍未回收），判定为内存泄漏并自动导出解析 `hprof`。
+
+**KOOM / Matrix（线上无感监控）**：利用 Linux `fork()` 的写时复制（COW）机制，在子进程中无感导出 `hprof`（避免主进程冻结导致 ANR），端侧裁剪 `Bitmap.mBuffer` 等冗余数据后压缩上报；Native 泄漏线上通过 PLT Hook 拦截 `malloc/free` 采样定位。
+
+### Native 内存监控与分析
+
+初步分析：先通过 `adb dumpsys meminfo` 观测，若 `Java Heap` 平稳但 `Native Heap` / `Graphics` 单向增长不回落，即可定界为 Native 泄漏。
+
+线下分析（Perfetto (`heapprofd`)）：（Android 10+ 首选）无侵入采样追踪 `malloc/free`，通过火焰图（FlameGraph）直接锁定未释放内存的 C++ 调用栈。
+
+线上监控（PLT Hook ）：利用 `bhook` / `xHook` 修改目标 SO 的 GOT 表，拦截 `libc.so` 中的 `malloc/calloc/realloc/free`；分配时记录 `{ptr, size, stack_id}` 至全局映射表，`free` 时移除；水位超标时按 `stack_id` 聚合上报未释放内存的 Top 堆栈。
 
 ## 核心优化实践
 
