@@ -33,7 +33,15 @@
 
 1. **目标窗口命中测试（Hit-Test）**：`SurfaceFlinger` / `WMS` 会将屏幕上所有可见窗口的几何边界（`TouchRegion`）、层级（Z-Order）以及特殊标志位（如 `FLAG_NOT_TOUCHABLE`、`FLAG_NOT_FOCUSABLE`）实时同步给 `InputDispatcher`。`InputDispatcher` 根据触摸坐标自顶向下匹配，找到接收该事件的目标窗口。
 2. **`InputChannel` 跨进程通信**：创建窗口（`ViewRootImpl.setView()`）时，系统会创建一对全双工的 Unix Domain Socket Pair（`InputChannel`），一端留给 `InputDispatcher`（Server 端），另一端通过 Binder 传给应用进程的 `ViewRootImpl`（Client 端）。使用 Socket 而非 Binder 传递高频触摸事件，是因为 Socket 具备极低的单次传输延迟且支持与 `Looper` 的 `epoll` 原生集成。
-3. **输入无响应（Input ANR）的底层触发点**：`InputDispatcher` 把事件塞入应用侧的 `InputChannel` 后，会将该事件加入等待队列（`waitQueue`）并记录时间戳。如果应用主线程因为耗时操作卡住，未能在 5 秒内处理完事件并通过 `InputChannel` 发回 `FINISHED` 确认信号，`InputDispatcher` 就会直接触发 Input Dispatching Timed Out（5 秒 ANR）。
+
+**核心三队列流转与“埋雷/拆弹”机制**：
+
+事件进入 `InputDispatcher` 后，依次流经三个核心队列完成状态流转：
+
+1. `mInboundQueue`（全局 1 个，属于 `InputDispatcher`）：存放 `InputReader` 刚交过来的事件，等待 `InputDispatcher` 寻窗。
+2. `outboundQueue`（每窗口 1 个，属于 `Connection`）：已锁定目标窗口，排队等待写入 `InputChannel`（SocketPair）。
+3. `waitQueue`（每窗口 1 个，属于 `Connection`）：已成功写入 Socket 发给 App，正在等待 App 主线程处理完毕并返回 `FINISHED`（`finishInputEvent`）确认回执。
+      - **埋雷与拆弹**：事件进入 `waitQueue` 时记录时间戳，并将其超时时间（`eventTime + 5000ms`）注册到 `AnrTracker` 优先队列，算出最近截止时间作为 `Looper::pollOnce()` 的休眠唤醒参数。App 消费完发回 `FINISHED` 信号后将其移出 `waitQueue` 并取消计时（拆弹）。
 
 ### Input ANR 的触发边界
 
