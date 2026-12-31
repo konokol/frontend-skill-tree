@@ -146,7 +146,7 @@ nav:
     - OkHttp: pages/android/4-thirdpart/06-okhttp.md
     - Retrofit: pages/android/4-thirdpart/07-retrofit.md
     - RxJava: pages/android/4-thirdpart/08-rxjava.md
-    - matrix: pages/android/4-thirdpart/09-matricx.md
+    - Matrix: pages/android/4-thirdpart/09-matricx.md
     - MMKV: pages/android/4-thirdpart/10-mmkv.md
   - Framework:
     - 源码阅读: pages/android/5-framework/00-source-code.md

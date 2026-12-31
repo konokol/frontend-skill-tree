@@ -128,7 +128,7 @@ Linux两种监听信号的方法：
 - sigwait 同步监听，比如 SignalCatcher 线程使用的
 - sigaction 注册 signal handler 异步监听
 
-Linux 内核处理 signal 信号时，异步 sigaction 的优先级高于同步 sigwait，只有当 所有线程都屏蔽了 sigaction 信号时，才会由 sigwait 处理。 ART 虚拟机中，所有的线程都通过`sigprocmask(SIG_BLOCK, &signals, nullptr)` 把 SIGQUIT 加入信号屏蔽掩码，因此只能由 Signal Catcher 处理 sigwait。
+Linux 内核处理 signal 信号时，异步 sigaction 的优先级高于同步 sigwait，只有当所有线程都屏蔽了 sigaction 信号时，才会由 sigwait 处理。 ART 虚拟机中，所有的线程都通过`sigprocmask(SIG_BLOCK, &signals, nullptr)` 把 SIGQUIT 加入信号屏蔽掩码，因此只能由 Signal Catcher 处理 sigwait。
 
 当多个线程同时对同一信号调用 sigwait 时，内核唤醒哪一个是不确定的。因此，监控初始化时必须先调用 pthread_sigmask(SIG_UNBLOCK, &sigSet, nullptr) 解除当前线程的信号屏蔽，再通过 sigaction 注册自定义异步信号处理函数 mySignalHandler，从而抢在系统 Signal Catcher 之前收到信号。
 
@@ -168,7 +168,7 @@ Signal Catcher线程通过 socket 的 write 方法来写 Trace，采用 PLT Hook
 
 由于堆栈漂移问题，原生 Trace 中主线程经常已经跑完耗时任务，停在 MessageQueue.next -> nativePollOnce() 空闲态。
 
-- API 28+ 反射调用 Looper.Observer
+- Android 10+ 可以反射 Looper.Observer
 - 编译期字节码插桩：在 Handler.dispatchMessage(Message) 和 IdleHandler.queueIdle() 出入口记录 long 类型时间戳，同步记录每条消息的 Wall Time（SystemClock.uptimeMillis() 差值，物理挂钟耗时）和 CPU Time（SystemClock.currentThreadTimeMillis() 差值，线程实际占用 CPU 耗时）。若 Wall Time 极长而 CPU Time 极短，可直接定界为等锁、Sync Binder IPC、磁盘 I/O 或 CPU 调度剥夺。
 - 设计环形缓冲区记录主线程执行轨迹：在内存中开辟固定长度（如 100 个槽位）的环形数组，保留最近 10 秒 的主线程执行轨迹。单条 >= 300ms 的慢消息单独占一个槽位（记录 Handler、Callback、what 及耗时）；连续多条 < 300ms 短消息自动合并为一个统计槽位（记录条数、累计耗时及期间最慢 Top 1 消息），防止海量短消息冲刷现场，同时能揪出“数百条短消息连环积压”的集群 ANR。
 - 收集内核与资源快照：触发上报时同步读取 `/proc/[pid]/stat`（utime/stime、硬缺页次数 majorFaults）、`/proc/[pid]/sched`（主/被动上下文切换与 iowait）、`/proc/loadavg`、可用内存/Swap 水位及线程/FD 数量；若主线程处于 Blocked，自动解析并置顶展示持锁子线程（held by tid=xx）的完整堆栈。
@@ -189,7 +189,7 @@ Android 11 引入了 `ActivityManager.getHistoricalProcessExitReasons()`，可�
 
 ### 看整机负载环境
 
-首先查看 `EventLog` 中的 `am_anr` 记录及 `traces.txt` 头部的 CPU 统计，判断是**代码问题**还是**整机资源枯竭**：
+首先查看 `EventLog` 中的 `am_anr` 记录及 `traces.txt` 头部的 CPU 统计，判断是代码问题还是整机资源枯竭：
 
 - `user` 占比极高：自身或同进程代码存在死循环、密集计算或高频遍历。
 - `iowait` 占比极高：磁盘 I/O 严重阻塞，或低内存引发频繁 Page Fault（缺页中断）抖动。
@@ -198,7 +198,7 @@ Android 11 引入了 `ActivityManager.getHistoricalProcessExitReasons()`，可�
 ### 看主线程状态与调用栈
 
 - `Runnable` 状态：关注其实际 CPU 执行时间（`utm + stm`）是否远小于真实流逝时间（Wall Time）。若远小于，说明主线程并未死循环，而是发生了严重的CPU 调度剥夺。
-- `Blocked` 状态：主线程在等 Java 监视器锁。提取锁地址（`waiting to lock <0x...>`），在全局线程中搜索 `locked <0x...>` 定位持锁罪魁祸首。
+- `Blocked` 状态：主线程在等 Java synchronized 监视器锁。提取锁地址（`waiting to lock <0x...>`），在全局线程中搜索 `locked <0x...>` 定位持锁罪魁祸首。
 - `Waiting` / `TimedWaiting` 状态：主线程主动调用了 `wait()`、`join()`、`CountDownLatch.await()` 或 `Future.get()` 等跨线程同步等待。
 - `Native` 状态：重点排查是否在执行耗时 JNI 调用、同步 Binder 跨进程通信（`IPCThreadState::talkWithDriver`）或内核态不可中断休眠（`state=D`）。
 
@@ -212,13 +212,11 @@ Android 11 引入了 `ActivityManager.getHistoricalProcessExitReasons()`，可�
 
 ### 分析实战
 
-<details>
-<summary>trace.txt</summary>
+</details>
+
+1、系统负载和内存信息：
 
 ```text
-Subject: Input dispatching timed out (Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.)
-ANR in com.example.shop (com.example.shop/.ui.MainActivity)
-PID: 29174
 Reason: Input dispatching timed out (d5a8b12 com.example.shop/com.example.shop.ui.MainActivity (server) is not responding. Waited 5003ms for MotionEvent)
 Parent: com.example.shop/.ui.SplashActivity
 Load: 14.82 / 11.35 / 9.40
@@ -232,85 +230,12 @@ CPU usage from 8420ms to 1205ms ago (2026-12-30 08:10:12.110 to 2026-12-30 08:10
   19% 112/kswapd0: 0% user + 19% kernel
   12% 890/surfaceflinger: 7% user + 5% kernel
 96% TOTAL: 48% user + 31% kernel + 15% iowait + 2% irq
-
------ pid 29174 at 2026-12-30 08:10:20.540 -----
-Cmd line: com.example.shop
-Build fingerprint: 'Xiaomi/venus/venus:14/UKQ1.230804.001/V816.0.5.0:user/release-keys'
-ABI: 'arm64'
-Build type: optimized
-Zygote loaded classes=18420 post zygote classes=6310
-Intern table: 45120 strong; 812 weak
-JNI: CheckJNI is off; globals=642 (plus 38 weak)
-Libraries: /data/app/~~abc==/com.example.shop-xyz==/lib/arm64/libmmkv.so ... (42)
-Heap: 89% free, 28MB/256MB; 412500 objects
-Dumping cumulative GCs since process start
-Total GC count: 142
-Total GC time: 3.84s
-Total blocking GC count: 14
-Total blocking GC time: 1.12s
-suspend all histogram: Sum: 420.5ms 99% C.I. 0.45ms-48.2ms Avg: 2.96ms Max: 65.4ms
-
-DALVIK THREADS (48):
-"main" prio=5 tid=1 Blocked
-  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x71a2b3c0 self=0xb400007a12345678
-  | sysTid=29174 nice=-10 cgrp=default sched=0/0 handle=0x7b12345678
-  | state=S schedstat=( 18450890123 9560123456 14210 ) utm=1240 stm=605 core=7 HZ=100
-  | stack=0x7fc1234000-0x7fc1236000 stackSize=8192KB
-  | held mutexes=
-  at com.example.shop.manager.UserConfigManager.getUserToken(UserConfigManager.java:68)
-  - waiting to lock <0x0528a1b4> (a java.lang.Object) held by thread=19
-  at com.example.shop.ui.MainActivity.dispatchTouchEvent(MainActivity.java:112)
-  at android.app.Activity.dispatchTouchEvent(Activity.java:4382)
-  ...
-  at android.os.Looper.loop(Looper.java:288)
-  at android.app.ActivityThread.main(ActivityThread.java:7892)
-
-"ConfigSyncWorker" daemon prio=5 tid=19 Native
-  | group="main" sCount=0 ucsCount=0 flags=0 obj=0x14c089a0 self=0xb400007a87654321
-  | sysTid=29235 nice=0 cgrp=default sched=0/0 handle=0x7987654321
-  | state=D schedstat=( 420100000 1890000000 640 ) utm=25 stm=17 core=2 HZ=100
-  | stack=0x7987550000-0x7987652000 stackSize=1024KB
-  | held mutexes=
-  native: #00 pc 000000000009a41c  /apex/com.android.runtime/lib64/bionic/libc.so (fsync+12)
-  native: #01 pc 0000000000018b20  /system/lib64/libopenjdk.so (FileDescriptor_sync+32)
-  at java.io.FileDescriptor.sync(Native method)
-  at java.io.FileOutputStream.flush(FileOutputStream.java:285)
-  at com.example.shop.manager.UserConfigManager.saveConfigToDisk(UserConfigManager.java:104)
-  - locked <0x0528a1b4> (a java.lang.Object)
-  at com.example.shop.manager.UserConfigManager\$1.run(UserConfigManager.java:45)
-  at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-
-"HeapTaskDaemon" daemon prio=5 tid=7 Runnable
-  | group="system" sCount=0 ucsCount=0 flags=0 obj=0x14c01120 self=0xb400007a11112222
-  | sysTid=29182 nice=4 cgrp=default sched=0/0 handle=0x7911112222
-  | state=R schedstat=( 6120400000 1240000000 4120 ) utm=480 stm=132 core=5 HZ=100
-  | stack=0x7911010000-0x7911112000 stackSize=1024KB
-  | held mutexes= "mutator lock"(shared held)
-  native: #00 pc 000000000028c110  /apex/com.android.art/lib64/libart.so (art::gc::collector::ConcurrentCopying::Run+412)
-  at dalvik.system.VMRuntime.runHeapTasks(Native method)
-  at java.lang.Daemons\$HeapTaskDaemon.runInternal(Daemons.java:531)
------ end 29174 -----
-```
-
-</details>
-
-1、系统负载和内存信息：
-
-```text
------ Output from /proc/pressure/memory -----
-some avg10=12.40 avg60=8.15 avg300=4.20 total=18943210
-full avg10=3.10 avg60=1.80 avg300=0.95 total=4512300
------ End output from /proc/pressure/memory -----
-CPU usage from 8420ms to 1205ms ago (2026-12-30 08:10:12.110 to 2026-12-30 08:10:19.325):
-  88% 29174/com.example.shop: 52% user + 36% kernel / faults: 1420 minor 38 major
-  24% 1640/system_server: 14% user + 10% kernel / faults: 310 minor 2 major
-  19% 112/kswapd0: 0% user + 19% kernel
-  12% 890/surfaceflinger: 7% user + 5% kernel
-96% TOTAL: 48% user + 31% kernel + 15% iowait + 2% irq
 ```
 
 - `Subject` / `Reason`：ANR 触发的直接原因、组件名称及精确超时时间。
-    - 常见类型：Input dispatching timed out（输入事件分发超时 5s）、executing service（服务启动/绑定超时 前台 20s / 后台 200s）、Broadcast of Intent（广播接收超时 前台 10s / 后台 60s）、ContentProvider not responding（内容提供者超时）。
+    - Input dispatching timed out（输入事件分发超时 5s）
+    - executing service（服务启动/绑定超时 前台 20s / 后台 200s）
+    - Broadcast of Intent（广播接收超时 前台 10s / 后台 60s）、ContentProvider not responding（内容提供者超时）。
 - `ANR in` / `PID`：发生 ANR 的目标包名、组件名及 Linux 进程 ID（需注意区分主进程与子进程）。
 - `Load`：整机过去 1 分钟、5 分钟、15 分钟的平均活跃任务数（包含正在 CPU 运行的队列 + 不可中断磁盘 I/O 等待队列的长度）。
     - 异常原因：数值需结合设备 CPU 核心数判断（如 8 核手机正常值通常小于 8.0）。若 1 分钟负载远超核心数且呈上升趋势，说明整机并发任务过载或存在大量磁盘阻塞，App 极易因抢不到 CPU 时间片而被动超时。
@@ -479,6 +404,6 @@ DALVIK THREADS (48):
 ---
 *参考*  
 
-https://mp.weixin.qq.com/s/3dubi2GVW_rVFZZztCpsKg
-https://mp.weixin.qq.com/s/fWoXprt2TFL1tTapt7esYg
-https://juejin.cn/post/7171684761327370277#heading-28
+[微信Android客户端的卡顿监控方案](https://mp.weixin.qq.com/s/3dubi2GVW_rVFZZztCpsKg)  
+[微信Android客户端的ANR监控方案](https://mp.weixin.qq.com/s/fWoXprt2TFL1tTapt7esYg)  
+[ANR 触发、监控、分析 一网打尽](https://juejin.cn/post/7171684761327370277#heading-28)  
