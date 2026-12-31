@@ -119,7 +119,7 @@ nav:
     - AIDL: pages/android/1-basic/25-aidl.md
     - 虚拟机: pages/android/1-basic/30-virtual-machine.md
   - 性能:
-    - 理论基础: pages/android/2-performance/00-perf.md
+    - 方法论: pages/android/2-performance/00-perf.md
     - 性能优化工具: pages/android/2-performance/00-tools.md
     - 启动优化: pages/android/2-performance/01-startup.md
     - 包大小: pages/android/2-performance/02-apksize.md
