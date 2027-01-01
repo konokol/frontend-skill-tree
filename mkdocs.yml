@@ -301,5 +301,8 @@ markdown_extensions:
       generic: true
 extra_css:
   - css/app.css
+  - https://unpkg.com/katex@0.19.8/dist/katex.min.css
 extra_javascript:
   - javascripts/katex.js
+  - https://unpkg.com/katex@0.19.8/dist/katex.min.js
+  - https://unpkg.com/katex@0.19.8/dist/contrib/auto-render.min.js
