@@ -257,7 +257,9 @@ theme:
     - navigation.tracking
     - navigation.top
     - navigation.instant
+    - navigation.instant.progress
     - navigation.tabs.sticky
+    - navigation.prune
     - content.code.copy
     - content.code.annotate
     - content.tooltips
@@ -266,8 +268,12 @@ plugins:
       lang:
         - zh
         - en
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   - tags:
       enabled: true
+  - minify:
+      minify_html: true
+      minify_css: true
 extra:
   social:
     - icon: fontawesome/brands/github
@@ -284,23 +290,19 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - pymdownx.highlight:
-      anchor_linenums: true
+      anchor_linenums: false
       linenums: true
       stripnl: false
       linenums_style: pymdownx-inline
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.arithmatex:
       generic: true
 extra_css:
   - css/app.css
+  - https://unpkg.com/katex@0.19.8/dist/katex.min.css
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
-  - javascripts/mermaid-config.js
-  - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/katex.js
+  - https://unpkg.com/katex@0.19.8/dist/katex.min.js
+  - https://unpkg.com/katex@0.19.8/dist/contrib/auto-render.min.js
