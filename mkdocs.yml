@@ -257,9 +257,9 @@ theme:
     - navigation.tracking
     - navigation.top
     - navigation.instant
-    - navigation.instant.prefetch
     - navigation.instant.progress
     - navigation.tabs.sticky
+    - navigation.prune
     - content.code.copy
     - content.code.annotate
     - content.tooltips
