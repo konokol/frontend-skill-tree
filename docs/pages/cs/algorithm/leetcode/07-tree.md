@@ -862,6 +862,118 @@ class Solution {
 
 ---
 
+## [117. 填充每个节点的下一个右侧节点指针 II](https://leetcode.cn/problems/populating-next-right-pointers-in-each-node-ii)
+
+难度: 🟡 Medium ⭐⭐⭐
+
+给定一个二叉树：
+
+```c++
+ struct Node {  
+   int val;  
+   Node *left;  
+   Node *right;  
+   Node *next;  
+ }  
+```
+
+填充它的每个 next 指针，让这个指针指向其下一个右侧节点。如果找不到下一个右侧节点，则将 next 指针设置为 `NULL` 。
+
+初始状态下，所有 next 指针都被设置为 `NULL` 。
+
+**示例 1：**
+
+![图片](https://assets.leetcode.com/uploads/2019/02/15/117_sample.png)
+
+> **输入**：root = [1,2,3,4,5,null,7]  
+> **输出：** [1,#,2,3,#,4,5,7,#]  
+> **解释：** 给定二叉树如图 A 所示，你的函数应该填充它的每个 next 指针，以指向其下一个右侧节点，如图 B 所示。序列化输出按层序遍历顺序（由 next 指针连接），'#' 表示每层的末尾。  
+
+**示例 2：**
+
+> **输入：** root = []  
+> **输出：** []  
+
+**提示：**
+
+- 树中的节点数在范围 `[0, 6000]` 内
+- `-100 <= Node.val <= 100`
+
+**进阶：**
+
+- 你只能使用常量级额外空间。
+- 使用递归解题也符合要求，本题中递归程序的隐式栈空间不计入额外空间复杂度。
+
+**解法一** 层序遍历
+
+层序遍历，新增的 next 节点恰好可以形成一个链表，每一层遍历的时候，同时构建下一层的链表。当前层遍历结束后，将指针指向下一层。
+
+**小技巧**：每一层的链表，用 dummy 节点表示链表头，能少很多判断。
+
+时间复杂度：O($n$)  
+空间复杂度：O($1$)  
+
+<details>
+<summary>层序遍历</summary>
+
+```java
+/*
+// Definition for a Node.
+class Node {
+    public int val;
+    public Node left;
+    public Node right;
+    public Node next;
+
+    public Node() {}
+    
+    public Node(int _val) {
+        val = _val;
+    }
+
+    public Node(int _val, Node _left, Node _right, Node _next) {
+        val = _val;
+        left = _left;
+        right = _right;
+        next = _next;
+    }
+};
+*/
+
+class Solution {
+    public Node connect(Node root) {
+        if (root == null) {
+            return null;
+        }
+        Node cur = root;
+        Node dummy = new Node();
+        while (cur != null) {
+            // 下一层的链表
+            dummy.next = null;
+            Node p = dummy;
+
+            // cur level
+            while (cur != null) {
+                if (cur.left != null) {
+                    p.next = cur.left;
+                    p = p.next;
+                }
+                if (cur.right != null) {
+                    p.next = cur.right;
+                    p = p.next;
+                }
+                cur = cur.next;
+            }
+            cur = dummy.next;
+        }
+        return root;
+    }
+}
+```
+
+</details>
+---
+
 ## [124.二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum)
 
 难度: 🔴 Hard ⭐️⭐️⭐️⭐️

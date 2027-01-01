@@ -15,7 +15,7 @@
 直接使用快排，时间复杂度是O(nlogn)，为了减少额外排序的次数，增加一个参数k，每次分割，只排k所在区间的数。
 
 <details>
-  <summary>快排</summary>
+<summary>快排</summary>
 
   ```java
     public int findKthLargest(int[] nums, int k) {
