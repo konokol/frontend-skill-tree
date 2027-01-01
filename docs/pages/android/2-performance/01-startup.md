@@ -158,8 +158,8 @@
 ---
 *参考*  
 
-- <https://blog.csdn.net/IT_Android/article/details/142357904?spm=1001.2014.3001.5502>  
-- <https://juejin.cn/post/6844903710020091917>  
-- <https://juejin.cn/post/6844903705028853767>
-[抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（一）](https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247485522&idx=1&sn=cddfb1c64642b53ee51ca00ce3c696ca&chksm=e9d0c3b0dea74aa60f7c4266b3ff6264702b1042170f7697f1de67f26654e78abb515478a838&token=1566092111&lang=zh_CN#rd)  
-[抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（二）](https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ==&mid=2247485530&idx=1&sn=c6f92a614829215d13aec273cbd1022a&chksm=e9d0c3b8dea74aaed9a458e9711d989c780a87d635e377583cc377cd3553d0a8ccbe4aeaa857&token=1566092111&lang=zh_CN#rd)  
+[1] [支付宝 App 构建优化解析：通过安装包重排布优化 Android 端启动性能](https://juejin.cn/post/6844903710020091917)  
+[2] [支付宝客户端架构解析：Android 客户端启动速度优化之「垃圾回收」](https://juejin.cn/post/6844903705028853767)  
+[3] [抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（一）](https://mp.weixin.qq.com/s/jINCbTJ5qMaD6NdeGBHEwQ)  
+[4] [抖音BoostMultiDex优化实践：Android低版本上APP首次启动时间减少80%（二）](https://mp.weixin.qq.com/s/ILDTykAwR0xIkW-d1YzRHw)  
+[5] [应用启动分析和优化](https://developer.android.google.cn/topic/performance/appstartup/analysis-optimization?hl=zh-cn)  

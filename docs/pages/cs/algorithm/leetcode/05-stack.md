@@ -1,7 +1,5 @@
 # 栈
 
----
-
 ## [20.有效的括号](https://leetcode.cn/problems/valid-parentheses)
 
 难度: 🟢 Easy ⭐️
@@ -79,7 +77,6 @@
   ```
 
 </details>
-
 ---
 
 ### [71. 简化路径](https://leetcode.cn/problems/simplify-path/description)
@@ -149,7 +146,7 @@
 
 使用栈，题目中输入都是合法的路径，根据 `/` 分割字符串，遇到 `..` 出栈一次，遇到 `.` 则不做任何处理，其他情况都入栈，最后将栈中字符用 `/` 拼接起来。
 
-注意，栈中只存路径名，不存分隔符，能简化很多逻辑。
+*注意*，栈中只存路径名，不存分隔符，能简化很多逻辑。
 
 <details>
 <summary>栈</summary>
@@ -183,7 +180,6 @@ class Solution {
 ```
 
 </details>
-
 ---
 
 ## [84. 柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram)
@@ -257,7 +253,7 @@ class Solution {
 </details>
 
 <details>
-    <summary>单调栈 + 常数优化</summary>
+<summary>单调栈 + 常数优化</summary>
 
 ```java
     public int largestRectangleArea(int[] heights) {
@@ -277,7 +273,6 @@ class Solution {
 ```
 
 </details>
-
 ---
 
 ## [155. 最小栈](https://leetcode.cn/problems/min-stack)
@@ -401,7 +396,7 @@ class MinStack {
 也可以不用 Deque，直接用基本的数组来实现，时间复杂度和空间复杂度一样。
 
 <details>
-  <summary>双数组</summary>
+<summary>双数组</summary>
 
 ```java
 class MinStack {
@@ -446,7 +441,7 @@ class MinStack {
 使用链表，头结点表示栈顶，结点同时有值和最小值，每次入栈更新最小值。
 
 <details>
-  <summary>链表</summary>
+<summary>链表</summary>
 
 ```java
 class MinStack {
@@ -493,7 +488,99 @@ class MinStack {
 ```
 
 </details>
+---
 
+## [224. 基本计算器](https://leetcode.cn/problems/basic-calculator)
+
+难度: 🔴 Hard ⭐⭐⭐⭐
+
+给你一个字符串表达式 `s` ，请你实现一个基本计算器来计算并返回它的值。
+
+注意:不允许使用任何将字符串作为数学表达式计算的内置函数，比如 `eval()` 。
+
+**示例 1：**
+
+> **输入：** s = "1 + 1"  
+> **输出：** 2  
+
+**示例 2：**
+
+> **输入：** s = " 2-1 + 2 "  
+> **输出：** 3  
+
+**示例 3：**
+
+> **输入：** s = "(1+(4+5+2)-3)+(6+8)"  
+> **输出：** 23  
+
+**提示：**
+
+- `1 <= s.length <= 3 * 10⁵`
+- `s` 由数字、`'+'`、`'-'`、`'('`、`')'`、和 `' '` 组成
+- `s` 表示一个有效的表达式
+- `'+'` 不能用作一元运算(例如， `"+1"` 和 `"+(2 + 3)"` 无效)
+- `'-'` 可以用作一元运算(即 `"-1"` 和 `"-(2 + 3)"` 是有效的)
+- 输入中不存在两个连续的操作符
+- 每个数字和运行的计算将适合于一个有符号的 32位 整数
+
+**解法一** 栈
+
+遍历字符串，维护：
+
+- sign 当前数字的符号，-1 或 1
+- result 当前的计算结果
+- num 正在累加的数字
+
+遇到 `(`，就把当前计算的结果和符号入栈，三个变量都重置，准备计算括号内的结果；  
+遇到 `)`，先计算出当前的结果，从栈中弹出前一次的结果，再计算一次，赋值给result；  
+遇到 `+` 或者 `-`，累加当前的结果，改变符号；  
+最后将 num 再累加一次。
+
+时间复杂度：O($n$)  
+空间复杂度：O($n$)  
+
+<details>
+<summary>栈</summary>
+
+```java
+class Solution {
+    public int calculate(String s) {
+        int num = 0;
+        int sign = 1;;
+        int result = 0;
+        Deque<Integer> stack = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            if (Character.isDigit(c)) {
+                num = num * 10 + (c - '0');
+            } else if (c == '(') {
+                stack.push(result);
+                stack.push(sign);
+                result = 0;
+                sign = 1;
+            } else if (c == ')') {
+                result += sign * num;
+                int prevSign = stack.pop();
+                int prevResult = stack.pop();
+                result = prevResult + result * prevSign;
+                num = 0;
+                sign = 1;
+            } else if (c == '+') {
+                result += sign * num;
+                num = 0;
+                sign = 1;
+            } else if (c == '-') {
+                result += sign * num;
+                num = 0;
+                sign = -1;
+            }
+        }
+        result += sign * num;
+        return result;
+    }
+}
+```
+
+</details>
 ---
 
 ## [394.字符串解码](https://leetcode.cn/problems/decode-string)
@@ -622,7 +709,6 @@ class Solution {
 ```
 
 </details>
-
 ---
 
 ## [739. 每日温度](https://leetcode.cn/problems/daily-temperatures/description)
