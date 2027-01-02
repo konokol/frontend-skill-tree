@@ -1,6 +1,5 @@
 # CPU 调度策略
 
-
 ## CFS 调度器与优先级权重
 
 Linux 默认使用 CFS（Completely Fair Scheduler，完全公平调度器） 调度普通线程（SCHED_NORMAL）。它不给每个线程分死固定时间片，而是用红黑树维护可运行队列，按虚拟运行时间（vruntime）从小到大挑选下一个上 CPU 的线程：

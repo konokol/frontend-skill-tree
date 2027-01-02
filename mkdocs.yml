@@ -122,7 +122,7 @@ nav:
     - 方法论: pages/android/2-performance/00-perf.md
     - 工具体系: pages/android/2-performance/00-tools.md
     - 启动优化: pages/android/2-performance/01-startup.md
-    - 包大小: pages/android/2-performance/02-apksize.md
+    - 包大小优化: pages/android/2-performance/02-apksize.md
     - 图片优化: pages/android/2-performance/03-image.md
     - ANR: pages/android/2-performance/04-anr.md
     - Crash: pages/android/2-performance/05-crash.md
@@ -195,13 +195,14 @@ nav:
   - 概述: pages/cs/index.md
   - 计算机基础:
     - 敬请期待: pages/cs/cs-basic/none.md
-  - 网络:
+  - 网络与安全:
     - HTTP协议详解: pages/cs/internet/HTTP.md
   - 操作系统:
-    - 进程与线程: pages/cs/os/01-process-thread.md
-    - 内存管理: pages/cs/os/02-memory.md
-    - 文件系统: pages/cs/os/03-file-system.md
-    - CPU调度: pages/cs/os/04-cpu-scheduling.md
+    - 进程与线程: pages/cs/os/10-process-thread.md
+    - 内存管理: pages/cs/os/20-memory.md
+    - Android 内存管理机制: pages/cs/os/21-memory-android.md
+    - 文件系统: pages/cs/os/30-file-system.md
+    - CPU调度: pages/cs/os/40-cpu.md
   - 算法:
     - 数据结构: pages/cs/algorithm/data-structure/index.md
     - Leetcode常见题: 
